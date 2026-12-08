@@ -157,6 +157,7 @@ h1{font-family:var(--fd);font-weight:800;letter-spacing:.05em;margin:0;font-size
 .act:has(.aic),.act:has(.aic):hover,.act:has(.aic):active,.act:has(.aic):focus{background:transparent;box-shadow:none;outline:none}
 .act:has(.aic):focus-visible{outline:3px solid var(--brass)}
 .act:has(.aic) .aic{width:34px;height:30px}
+.act:has(.aic) .ic-livre{width:42px;height:36px;margin:-3px -4px}
 .dustp{position:fixed;z-index:30;width:5px;height:5px;border-radius:50%;background:rgba(150,135,110,.8);pointer-events:none}
 .act{display:inline-flex;align-items:center;gap:6px}
 .act .aic{width:30px;height:28px;flex:none;overflow:visible}
@@ -389,6 +390,16 @@ textarea.fi{min-height:84px;resize:vertical}
 /* Animations */
 @keyframes stamp{0%{transform:scale(2.6) rotate(-30deg);opacity:0}55%{opacity:1}100%{transform:scale(1) rotate(-12deg);opacity:1}}
 @keyframes tagIn{from{opacity:0;transform:rotate(-6deg) scale(1.8)}to{opacity:1}}
+/* Épingler : la fiche se replie en ligne, puis le clou s'enfonce */
+.foldpage{position:fixed;z-index:11;pointer-events:none;border-radius:10px;overflow:hidden;background:linear-gradient(170deg,var(--parch),var(--parch-2));box-shadow:0 10px 30px rgba(0,0,0,.6);display:flex;align-items:center;padding:0 16px;color:var(--ink);font:700 17px var(--fb);white-space:nowrap;text-overflow:ellipsis}
+.foldpage span{overflow:hidden;text-overflow:ellipsis}
+.rowwrap.pinfold{box-shadow:none}
+.rowwrap.pinfold .row,.rowwrap.pinfold .nail{opacity:0}
+.rowwrap.pinfold.land{box-shadow:0 3px 8px rgba(0,0,0,.45)}
+.rowwrap.pinfold.land .row{opacity:1}
+.rowwrap.nailed .nail{opacity:1!important;animation:none!important}
+.hammer{position:fixed;z-index:12;pointer-events:none;width:120px;height:90px;overflow:visible}
+@keyframes hammerIn{0%{transform:translateY(-30px) scale(2.6);opacity:0}55%{opacity:1}80%{transform:translateY(1px) scale(.85)}100%{transform:none;opacity:1}}
 @keyframes thud{30%{transform:translateY(2px) scale(.995)}60%{transform:translateY(-1px)}}
 @keyframes pin{from{transform:translateY(-16px) rotate(-1.5deg);opacity:0}to{transform:none;opacity:1}}
 @keyframes bump{40%{transform:scale(1.4)}}
@@ -397,7 +408,7 @@ textarea.fi{min-height:84px;resize:vertical}
 .rowwrap.pin{animation:pinDrop .35s ease-out}
 .rowwrap.pin .row{animation:unrollRow .85s .15s cubic-bezier(.3,.7,.4,1) both,thud .25s 1.28s ease-out}
 .rowwrap.pin::after{content:"";position:absolute;left:0;right:0;top:0;height:14px;z-index:3;pointer-events:none;border-radius:7px;background:linear-gradient(#f6ebcf,#cfb27a 55%,#8a6a3a);box-shadow:0 3px 5px rgba(0,0,0,.35);animation:rollDown .85s .15s cubic-bezier(.3,.7,.4,1) both}
-.rowwrap.pin .nail{animation:nailIn .3s 1.0s cubic-bezier(.5,0,.9,.5) both}
+.rowwrap.pin .nail{opacity:0}
 @keyframes pinDrop{from{transform:translateY(-12px);opacity:0}to{transform:none;opacity:1}}
 @keyframes unrollRow{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes rollDown{0%{top:0;opacity:1}92%{top:calc(100% - 14px);opacity:1}100%{top:calc(100% - 14px);opacity:0}}
@@ -751,7 +762,7 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
   // ---------- État ----------
   let items = [], tab = "backlog", view = "list", anchor = new Date(), editing = null;
   let sort = {k:"date", d:1}, q = "", fcat = "";
-  let col = null, local = false, ready = false, synced = false, hold = 0, justAdded = null;
+  let col = null, local = false, ready = false, synced = false, hold = 0, justAdded = null, pinF = null;
   const LS = "petites-quetes", CACHE = "pq-cache", prev = {};
   try {
     const v=localStorage.getItem("pq-view"); if(["list","week","month"].includes(v)) view=v;
@@ -895,6 +906,7 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
       }).join("");
     } else body = list.map(row).join("");
     el.innerHTML = th + body;
+    const pw = el.querySelector(".rowwrap.pin"); if(pw) setTimeout(()=>{ const w = el.querySelector(`.rowwrap[data-id="${CSS.escape(pw.dataset.id)}"]`); if(w) hammerNail(w); }, 1000);
     justAdded = null;
   }
   function dateCell(i){
@@ -913,7 +925,7 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
   function row(i){
     const st = stOf(i), c = catOf(i.cat), n = NEXT[st];
     const left = isOpen(i) ? "Abandonner" : "";
-    return `<div class="rowwrap${i.id===justAdded && motion() ? " pin" : ""}" data-id="${esc(i.id)}"><div class="hintR">${esc(n.l)}</div><div class="hintL">${left}</div>
+    return `<div class="rowwrap${i.id===justAdded && motion() ? " pin" : ""}${pinF && i.id===pinF.id ? " pinfold"+(pinF.land?" land":"") : ""}" data-id="${esc(i.id)}"><div class="hintR">${esc(n.l)}</div><div class="hintL">${left}</div>
       <div class="row${isOpen(i)?"":" done"}${st==="annule"?" ab":""}" data-id="${esc(i.id)}" role="button" tabindex="0" style="--cc:${c.c}" aria-label="${esc(i.titre)} (${esc(c.l)})">${st==="annule"?'<i class="web w1" aria-hidden="true"></i><i class="web w2" aria-hidden="true"></i><i class="web w3" aria-hidden="true"></i><i class="web w4" aria-hidden="true"></i><i class="web w5" aria-hidden="true"></i><i class="web w6" aria-hidden="true"></i>':""}
       <i class="nail" aria-hidden="true"></i><span class="ti">${st==="termine"?`<span class="seal">${SEAL}</span>`:""}<span>${esc(i.titre)}</span>${(i.recompense||i.difficulte)?`<span class="rd">${coinH(i.recompense)}${cransH(i.difficulte)}</span>`:""}</span>
       <span class="c-w">${dateCell(i)}</span>
@@ -1247,7 +1259,7 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
       {transform:`translateX(${X(1)})`}
     ], {duration:dur, easing:"linear"}).onfinish = () => h.remove();
     const at = (f, fn) => setTimeout(()=>{ if(h.isConnected) fn(); }, f*dur);
-    const say = (txt, ms) => { const b = document.createElement("div"); b.className = "bubble"; b.textContent = txt; const hr = h.getBoundingClientRect(); b.style.left = Math.min(vw-110, hr.left+hr.width*.7)+"px"; b.style.top = (hr.top-26)+"px"; document.body.appendChild(b);
+    const say = (txt, ms) => { const b = document.createElement("div"); b.className = "bubble"; b.textContent = txt; const hr = h.getBoundingClientRect(); b.style.left = Math.min(vw-110, hr.left+hr.width*.7)+"px"; b.style.top = (hr.top-26)+"px"; document.body.appendChild(b); b.style.left = Math.max(6, Math.min(vw-b.offsetWidth-8, hr.left+hr.width*.7))+"px";
       b.animate([{opacity:0,transform:"scale(.4)"},{opacity:1,transform:"scale(1.08)",offset:.2},{opacity:1,transform:"none",offset:.85},{opacity:0}], {duration:ms, easing:"ease-out"}).onfinish = () => b.remove(); };
     const sweat = n => { for(let i=0;i<n;i++) setTimeout(()=>{ if(!h.isConnected) return; const hr = h.getBoundingClientRect(), d = document.createElement("i"); d.className = "sweat";
       d.style.left = (hr.left+hr.width*.72)+"px"; d.style.top = (hr.top+hr.height*.1)+"px"; document.body.appendChild(d);
@@ -1256,12 +1268,15 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
       d.style.cssText = `width:${sz}px;height:${sz}px;left:${hr.left+20}px;top:${hr.top+hr.height-14+Math.random()*6}px`; document.body.appendChild(d);
       d.animate([{opacity:.7,transform:"scale(.5)"},{opacity:0,transform:"translate(-30px,-16px) scale(1.8)"}], {duration:650, easing:"ease-out"}).onfinish = () => d.remove(); };
     for(let i=0;i<6;i++) at(i*.05, dust);
+    at(.09, ()=>say(ANE_DIT[Math.floor(Math.random()*ANE_DIT.length)], 1500));
     at(.22, ()=>{ h.style.setProperty("--lt",".42s"); h.classList.add("p2"); sweat(2); });
     at(.40, ()=>{ h.style.setProperty("--lt",".7s"); h.classList.add("p3"); sweat(3); say("Pfff…", 900); });
     at(.56, ()=>{ h.style.setProperty("--lt","1.4s"); sweat(4); });
-    at(.64, ()=>{ h.classList.add("trip"); say("Hi… han…", 1000); for(let i=0;i<4;i++) dust(); });
+    at(.64, ()=>{ h.classList.add("trip"); say("Hi... HAN\u00a0!", 1000); for(let i=0;i<4;i++) dust(); });
     at(.75, ()=>{ h.classList.remove("trip"); h.style.setProperty("--lt",".55s"); sweat(2); });
   }
+  // répliques de l'âne, tirées au hasard pendant la traversée
+  const ANE_DIT = ["C'est encore loin ?", "J'suis pas payé pour ça…", "Encore une quête…", "Mes sabots, mes pauvres sabots…", "On fait une pause ?", "Qui c'est qui porte, hein ?", "J'avais dit : pas de bagages !", "Je suis un âne, pas un destrier !", "Elle est quand, ma retraite ?", "Ça sent l'auberge par là…", "Un jour, je mordrai.", "Héros de mes deux…", "Et la carotte promise ?"];
   async function move(id, to){
     const it = items.find(x=>x.id===id); if(!it || stOf(it)===to || busy.has(id)) return;
     busy.add(id); lastAct = Date.now();
@@ -1300,7 +1315,7 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
   // ---------- Icônes animées des boutons Partir / Accomplir / Rouvrir ----------
   const ACT_IC = {
     encours:`<svg class="aic ic-ane" viewBox="0 0 40 30" aria-hidden="true"><g class="sil" fill="#2a1d12" opacity=".85"><ellipse cx="16" cy="16" rx="11" ry="6"/><rect x="8" y="19" width="2.4" height="9" rx="1"/><rect x="11.5" y="19" width="2.4" height="9" rx="1"/><rect x="20" y="19" width="2.4" height="9" rx="1"/><rect x="23.5" y="19" width="2.4" height="9" rx="1"/><path d="M6 14 q-4 3 -3 9 l1.5 0 q0 -5 3 -7z"/><path d="M23 13 L29 5 L33 8 L27 17 Z"/><ellipse cx="33" cy="10" rx="5.5" ry="3.6" transform="rotate(25 33 10)"/><g class="ears"><path d="M29.5 6 L27 -3 L31.5 5 Z"/><path d="M31.5 5 L35.5 -2 L33.5 6 Z"/></g></g></svg>`,
-    termine:`<svg class="aic ic-tampon" viewBox="0 0 24 24" aria-hidden="true"><ellipse class="ink" cx="12" cy="22" rx="9" ry="1.8" fill="#9b2c1f"/><g class="stp"><circle cx="12" cy="4" r="3.2" fill="#6e4320" stroke="#2a1d12" stroke-width="1.2"/><rect x="10.3" y="6.5" width="3.4" height="5" fill="#8a5a2b" stroke="#2a1d12" stroke-width="1"/><rect x="5" y="11" width="14" height="4.2" rx="1" fill="#6e4320" stroke="#2a1d12" stroke-width="1.2"/><rect x="4" y="15.2" width="16" height="3.4" rx=".8" fill="#9b2c1f" stroke="#2a1d12" stroke-width="1"/></g></svg>`,
+    termine:`<svg class="aic ic-tampon" viewBox="0 0 24 24" aria-hidden="true"><g class="ink"><circle cx="12" cy="21.6" r="2.4" fill="none" stroke="#9b2c1f" stroke-width=".9"/><ellipse cx="12" cy="21.6" rx="7.5" ry="1.5" fill="#9b2c1f" opacity=".35"/><path d="M10.8 21.6 l.9 .8 l1.6 -1.6" stroke="#9b2c1f" stroke-width=".7" fill="none"/></g><g class="stp"><path d="M12 .8 c2.4 0 3.9 1.6 3.9 3.4 c0 1.5 -1 2.6 -2.3 3 h-3.2 c-1.3 -.4 -2.3 -1.5 -2.3 -3 c0 -1.8 1.5 -3.4 3.9 -3.4z" fill="#7a4520" stroke="#2a1d12" stroke-width=".8" stroke-linejoin="round"/><path d="M10.2 2.4 q1 -.9 2.4 -.8" stroke="#c48a4e" stroke-width=".7" fill="none" stroke-linecap="round"/><path d="M10.6 7.1 h2.8 l.5 3.3 h-3.8z" fill="#6a3a19" stroke="#2a1d12" stroke-width=".7" stroke-linejoin="round"/><path d="M8.6 10.2 h6.8 v1.7 h-6.8z" fill="#b8862e" stroke="#2a1d12" stroke-width=".7"/><path d="M9.2 10.9 h5.6" stroke="#e0ac33" stroke-width=".45"/><path d="M5 11.9 h14 l.9 3.6 h-15.8z" fill="#8a5a2b" stroke="#2a1d12" stroke-width=".8" stroke-linejoin="round"/><path d="M6.4 13.2 h11.2" stroke="#5c3416" stroke-width=".45"/><path d="M7.2 14.5 h3 M12.5 14.5 h4" stroke="#b07a44" stroke-width=".4"/><path d="M4.6 15.5 h14.8 v2.3 q0 .5 -.5 .5 h-13.8 q-.5 0 -.5 -.5z" fill="#9b2c1f" stroke="#2a1d12" stroke-width=".8"/><path d="M6 16.6 h12" stroke="#c4483a" stroke-width=".45"/></g></svg>`,
     backlog:`<svg class="aic ic-livre" viewBox="0 0 32 24" aria-hidden="true"><g class="bk" transform="translate(-6.5 0)"><path d="M15.4 5.3 h14.5 v15.6 h-14.5z" fill="#3e1c0c" stroke="#2a1d12" stroke-width=".6" stroke-linejoin="round"/><path d="M16.2 5.1 h13.1 v15.2 h-13.1z" fill="#efe0bc" stroke="#9c8358" stroke-width=".35"/><path d="M18 8.2 h9.5 M18 9.8 h9.5 M18 11.4 h8 M18 13 h9.5 M18 14.6 h9.5 M18 16.2 h6.5 M18 17.8 h9" stroke="#b9a37a" stroke-width=".38"/><g class="flip" opacity="0"><path d="M16.2 5.1 h12.8 v15 h-12.8z" fill="#f6ead0" stroke="#9c8358" stroke-width=".3"/><path d="M18 8.6 h9 M18 10.4 h9 M18 12.2 h7" stroke="#c9b58c" stroke-width=".35"/></g><g class="iweb" stroke="#f4f0e8" stroke-width=".4" fill="none" stroke-linecap="round"><path/><path/><path/></g><path d="M15.2 4.6 h1.6 v16.4 h-1.6z" fill="#4f2410" stroke="#2a1d12" stroke-width=".5"/><g class="cov"><g class="out"><path d="M16 4.8 h13.2 v15.4 h-13.2z" fill="#6e3418" stroke="#2a1d12" stroke-width=".7" stroke-linejoin="round"/><path d="M17.4 6.2 h10.4 v12.6 h-10.4z" fill="none" stroke="#a5652a" stroke-width=".45"/><path d="M22.6 9.2 l2.2 3.3 l-2.2 3.3 l-2.2 -3.3z" fill="#b8862e" stroke="#e0ac33" stroke-width=".35"/><circle cx="22.6" cy="12.5" r=".8" fill="#7a1f17"/><path d="M27.4 4.8 h1.8 v1.8z M27.4 20.2 h1.8 v-1.8z" fill="#b8862e"/><path class="dust" d="M16 4.8 h13.2 v15.4 h-13.2z" fill="#cfc4ad" opacity=".42"/><g class="fweb" stroke="#f4f0e8" stroke-width=".35" fill="none" opacity=".95"><path d="M29.2 4.8 L23.6 4.8 M29.2 4.8 L29.2 11 M29.2 4.8 L24.6 9.6 M29.2 4.8 L26.6 11"/><path d="M27.4 4.8 q.2 1.6 1.8 1.9 M26 4.8 q.3 2.8 3.2 3.4 M24.6 4.8 q.5 4 4.6 4.6"/></g></g><g class="inn" opacity="0"><path d="M16 4.8 h13.2 v15.4 h-13.2z" fill="#e6d2a4" stroke="#2a1d12" stroke-width=".6"/><path d="M16.8 5.5 h11.6 v14 h-11.6z" fill="#efe0bc"/><rect x="18" y="7.6" width="2.6" height="2.6" fill="#9b2c1f"/><path d="M21.4 8 h5.6 M21.4 9.6 h5.6 M18 11.4 h9 M18 13 h9 M18 14.6 h7 M18 16.2 h9 M18 17.8 h6" stroke="#b9a37a" stroke-width=".38"/></g></g><g class="oweb" stroke="#f4f0e8" stroke-width=".42" fill="none" stroke-linecap="round"><path/><path/><path/></g></g></svg>`
   };
   function animAct(btn, to){
@@ -1317,12 +1332,13 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
       const dur = Math.min(1900, Math.max(800, dist/.06)), n = Math.max(8, Math.round(dur/120)*2);
       const kf = []; for(let k=0;k<=n;k++){ const f = k/n; kf.push({transform:`translateX(${(f*dist).toFixed(1)}px) translateY(${k%2?-1:1}px) rotate(${k===0?0:(k%2?-5:4)}deg)`}); }
       ic.animate(kf, {duration:dur, delay:520, easing:"linear", fill:"forwards"});
+      snort(); for(let k=1;k<=n;k+=2) hoof(.52+dur*k/n/1000, .1+.06*Math.random());
       return 520+dur; }
     if(to==="termine"){ const ic = btn.querySelector(".ic-tampon"); if(!ic) return 0;
-      const st = ic.querySelector(".stp"); st.style.transformOrigin = "12px 18px";
+      const st = ic.querySelector(".stp"); st.style.transformOrigin = "12px 18px"; stampSnd(.42);
       // le tampon s'abat à 420 ms, pile quand le cachet frappe le billet
       st.animate([{transform:"none",easing:"ease-out"},{transform:"translateY(-7px) rotate(-8deg)",offset:.4,easing:"ease-in"},{transform:"translateY(2px) scaleY(.8)",offset:.6},{transform:"translateY(1px) scaleY(.9)",offset:.72},{transform:"none"}], {duration:700});
-      ic.querySelector(".ink").animate([{opacity:0},{opacity:0,offset:.59},{opacity:1,transform:"scaleX(1.15)",offset:.63},{opacity:.9}], {duration:700, fill:"forwards"});
+      (ic.querySelector(".ink").style.transformOrigin = "12px 21.6px", ic.querySelector(".ink")).animate([{opacity:0},{opacity:0,offset:.59},{opacity:1,transform:"scaleX(1.15)",offset:.63},{opacity:.9}], {duration:700, fill:"forwards"});
       btn.animate([{transform:"none"},{transform:"none",offset:.59},{transform:"translateY(1px)",offset:.62},{transform:"none",offset:.7}], {duration:700});
       return 0; }
     if(to==="backlog"){ const ic = btn.querySelector(".ic-livre"); if(!ic) return 0;
@@ -1359,7 +1375,7 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
       const step = now => { const t = Math.min(1, (now-t0)/D);
         const shake = t>.04 && t<.52 ? Math.sin(t*95)*1.4*(1-t/.52*.5) : 0;
         draw(Math.max(0, ease(t)+shake));
-        if(!landed && t>=.84){ landed = true;
+        if(!landed && t>=.84){ landed = true; bookThump();
           ic.animate([{transform:"none"},{transform:"translateY(.8px) scaleY(.95)",offset:.3},{transform:"none"}], {duration:260});
           puff(16, 11, 7, 18);
           // la première page frémit dans le souffle
@@ -1367,7 +1383,7 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
           const fl = n => { const u = Math.min(1, (n-f0)/560), th2 = 34*Math.sin(u*Math.PI)*(1-u*.35); flip.setAttribute("transform", mx(M(th2))); if(u<1) requestAnimationFrame(fl); else flip.setAttribute("opacity", 0); };
           requestAnimationFrame(fl); }
         if(t<1) requestAnimationFrame(step); };
-      draw(0); setTimeout(()=>dust.animate([{opacity:.42},{opacity:.12}], {duration:700, fill:"forwards"}), 120);
+      creak(D*.84/1000); draw(0); setTimeout(()=>dust.animate([{opacity:.42},{opacity:.12}], {duration:700, fill:"forwards"}), 120);
       requestAnimationFrame(step);
       return D+450; }
     return 0;
@@ -1475,37 +1491,133 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
     const sh = $("#editForm"), gust = !!(fromEl && motion());
     if(gust){ sh.style.transition = "none"; sh.style.visibility = "hidden"; }
     requestAnimationFrame(()=>requestAnimationFrame(()=>{ m.classList.add("open");
-      if(gust) windPage(fromEl.getBoundingClientRect(), sh.getBoundingClientRect()).then(()=>{ sh.style.visibility = ""; sh.animate([{opacity:.4},{opacity:1}], {duration:160}); requestAnimationFrame(()=>{ sh.style.transition = ""; }); if(!it.titre && editing) $("#e_t").focus(); }); }));
+      if(gust) windPage(fromEl.getBoundingClientRect(), sh.getBoundingClientRect()).then(()=>{ sh.style.visibility = ""; sh.animate([{opacity:0},{opacity:1}], {duration:240, easing:"ease-out"}); requestAnimationFrame(()=>{ sh.style.transition = ""; }); if(!it.titre && editing) $("#e_t").focus(); }); }));
     if(!it.titre && !gust) setTimeout(()=>$("#e_t").focus(), 80);
   }
-  // Une page jaillit du bouton, tourbillonne dans un coup de vent, puis se pose et devient la fiche
+  // Une page s'envole du bouton et se pose en fiche
   function windPage(from, to){
     return new Promise(done=>{
       const pg = document.createElement("div"); pg.className = "windpage";
       Object.assign(pg.style, {left:to.left+"px", top:to.top+"px", width:to.width+"px", height:to.height+"px"});
       const dx = (from.left+from.width/2)-(to.left+to.width/2), dy = (from.top+from.height/2)-(to.top+to.height/2);
-      const s0 = Math.max(.06, Math.min(.25, from.width/to.width*.5)), vw = innerWidth, k = Math.min(1, vw/700);
-      const T = (x,y,sc,r,rx,ry,sk) => `perspective(900px) translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${sc}) rotate(${r}deg) rotateX(${rx}deg) rotateY(${ry}deg) skewX(${sk}deg)`;
-      const kf = [
-        {transform:T(dx,dy,s0*.6,-6,70,0,0), opacity:0, offset:0},
-        {transform:T(dx+30*k,dy-70,s0*1.4,22,35,40,-12), opacity:1, offset:.14},
-        {transform:T(dx*.55+120*k,dy*.55-110,.32,-34,55,-35,10), offset:.34},
-        {transform:T(dx*.25-110*k,dy*.25-40,.55,26,20,55,-8), offset:.54},
-        {transform:T(40*k,-30,.82,-12,35,-20,5), offset:.72},
-        {transform:T(-6,6,1.03,3,-6,6,0), offset:.88},
-        {transform:"perspective(900px) none", opacity:1, offset:1}];
+      const s0 = Math.max(.08, Math.min(.3, from.width/to.width*.6));
+      const T = (x,y,sc,r,ry) => `perspective(1000px) translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${r}deg) rotateY(${ry}deg) scale(${sc})`;
+      // un seul envol souple : la page sort du bouton, se soulève dans un souffle et se pose en fiche
       document.body.appendChild(pg);
-      const a = pg.animate(kf, {duration:1050, easing:"cubic-bezier(.45,.05,.55,.95)", fill:"forwards"});
-      // traînées de vent
-      const fx = document.createElementNS("http://www.w3.org/2000/svg","svg"); fx.setAttribute("class","windfx");
-      const cx = to.left+to.width/2, cy = to.top+to.height/2;
-      [-.25,0,.2,.38].forEach((o,i)=>{ const y = cy+dy*.45+o*Math.min(320,to.height); const p = document.createElementNS("http://www.w3.org/2000/svg","path");
-        p.setAttribute("d", `M${-40} ${y} C ${vw*.3} ${y-60-i*15}, ${vw*.55} ${y+50}, ${vw*.75} ${y-20} S ${vw*1.05} ${y-70}, ${vw+40} ${y-40}`);
-        fx.appendChild(p); const L = p.getTotalLength(); p.style.strokeDasharray = `${L*.22} ${L}`;
-        p.animate([{strokeDashoffset:L*.22, opacity:0},{opacity:.9,offset:.3},{strokeDashoffset:-L, opacity:0}], {duration:700+i*90, delay:60+i*110, easing:"ease-in-out", fill:"forwards"}); });
-      document.body.appendChild(fx);
-      a.onfinish = () => { done(); pg.animate([{opacity:1},{opacity:0}], {duration:170, fill:"forwards"}).onfinish = () => pg.remove(); setTimeout(()=>fx.remove(), 600); };
+      const a = pg.animate([
+        {transform:T(dx,dy,s0,-10,0), opacity:0},
+        {transform:T(dx*.6,dy*.6-36,s0+.3*(1-s0),6,-22), opacity:1, offset:.4, easing:"cubic-bezier(.3,0,.3,1)"},
+        {transform:T(0,0,1,0,0), opacity:1}], {duration:560, easing:"cubic-bezier(.35,0,.25,1)", fill:"forwards"});
+      setTimeout(done, 440); a.onfinish = () => pg.animate([{opacity:1},{opacity:0}], {duration:160, fill:"forwards"}).onfinish = () => pg.remove();
     });
+  }
+  // Le marteau enfonce le clou en trois coups
+  // Petits bruits discrets : sabots de l'âne, grincement et bruit sourd du grimoire
+  function sfxCtx(){ try { actx = actx || new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==="suspended") actx.resume(); return actx; } catch(e){ return null; } }
+  function noiseBuf(ac, sec){ const b = ac.createBuffer(1, Math.max(1, ac.sampleRate*sec|0), ac.sampleRate), d = b.getChannelData(0); for(let i=0;i<d.length;i++) d[i] = Math.random()*2-1; return b; }
+  function hoof(at, vol=.16){ const ac = sfxCtx(); if(!ac) return; const t = ac.currentTime+at;
+    [[0,900,vol],[.07,700,vol*.7]].forEach(([dt,f,v])=>{ const o = ac.createOscillator(), g = ac.createGain(), bp = ac.createBiquadFilter();
+      o.type = "triangle"; o.frequency.setValueAtTime(f, t+dt); o.frequency.exponentialRampToValueAtTime(f*.55, t+dt+.05);
+      bp.type = "bandpass"; bp.frequency.value = f; bp.Q.value = 4; g.gain.setValueAtTime(v, t+dt); g.gain.exponentialRampToValueAtTime(.0005, t+dt+.06);
+      o.connect(bp).connect(g).connect(ac.destination); o.start(t+dt); o.stop(t+dt+.07); }); }
+  function snort(){ const ac = sfxCtx(); if(!ac) return; const t = ac.currentTime, n = ac.createBufferSource(), lp = ac.createBiquadFilter(), g = ac.createGain();
+    n.buffer = noiseBuf(ac, .45); lp.type = "bandpass"; lp.frequency.setValueAtTime(500, t); lp.frequency.linearRampToValueAtTime(1100, t+.4); lp.Q.value = 1.5;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.09, t+.06); g.gain.setValueAtTime(.08, t+.15); g.gain.linearRampToValueAtTime(.0, t+.42);
+    n.connect(lp).connect(g).connect(ac.destination); n.start(t); n.stop(t+.45); }
+  function creak(dur){ const ac = sfxCtx(); if(!ac) return; const t = ac.currentTime, o = ac.createOscillator(), bp = ac.createBiquadFilter(), g = ac.createGain(), am = ac.createOscillator(), ag = ac.createGain();
+    o.type = "sawtooth"; o.frequency.setValueAtTime(95, t); o.frequency.linearRampToValueAtTime(140, t+dur*.5); o.frequency.linearRampToValueAtTime(115, t+dur);
+    am.frequency.value = 22; ag.gain.value = .035; am.connect(ag).connect(g.gain);
+    bp.type = "bandpass"; bp.frequency.value = 1300; bp.Q.value = 6;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.045, t+.12); g.gain.setValueAtTime(.045, t+dur*.8); g.gain.linearRampToValueAtTime(0, t+dur);
+    o.connect(bp).connect(g).connect(ac.destination); o.start(t); am.start(t); o.stop(t+dur+.02); am.stop(t+dur+.02); }
+  function bookThump(){ const ac = sfxCtx(); if(!ac) return; const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+    o.type = "sine"; o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(55, t+.12); g.gain.setValueAtTime(.22, t); g.gain.exponentialRampToValueAtTime(.001, t+.16);
+    o.connect(g).connect(ac.destination); o.start(t); o.stop(t+.17);
+    const n = ac.createBufferSource(), lp = ac.createBiquadFilter(), ng = ac.createGain(); n.buffer = noiseBuf(ac, .5); lp.type = "lowpass"; lp.frequency.setValueAtTime(1800, t); lp.frequency.exponentialRampToValueAtTime(300, t+.45);
+    ng.gain.setValueAtTime(.06, t); ng.gain.exponentialRampToValueAtTime(.001, t+.45); n.connect(lp).connect(ng).connect(ac.destination); n.start(t); n.stop(t+.5); }
+  function stampSnd(at){ const ac = sfxCtx(); if(!ac) return; const t = ac.currentTime+at, o = ac.createOscillator(), g = ac.createGain();
+    o.type = "sine"; o.frequency.setValueAtTime(160, t); o.frequency.exponentialRampToValueAtTime(60, t+.1); g.gain.setValueAtTime(.2, t); g.gain.exponentialRampToValueAtTime(.001, t+.13);
+    o.connect(g).connect(ac.destination); o.start(t); o.stop(t+.14);
+    const n = ac.createBufferSource(), lp = ac.createBiquadFilter(), ng = ac.createGain(); n.buffer = noiseBuf(ac, .08); lp.type = "lowpass"; lp.frequency.value = 900;
+    ng.gain.setValueAtTime(.12, t); ng.gain.exponentialRampToValueAtTime(.001, t+.07); n.connect(lp).connect(ng).connect(ac.destination); n.start(t); n.stop(t+.08); }
+  function tok(last){
+    try {
+      actx = actx || new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==="suspended") actx.resume();
+      const t = actx.currentTime+.005, out = actx.createGain(); out.gain.value = .55; out.connect(actx.destination);
+      const n = actx.createBufferSource(), b = actx.createBuffer(1, actx.sampleRate*.06, actx.sampleRate), d = b.getChannelData(0);
+      for(let i=0;i<d.length;i++) d[i] = (Math.random()*2-1)*Math.pow(1-i/d.length, 3);
+      const bp = actx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = last ? 2600 : 1700; bp.Q.value = 1.2;
+      n.buffer = b; n.connect(bp).connect(out); n.start(t);
+      const o = actx.createOscillator(), g = actx.createGain(); o.type = "sine"; o.frequency.setValueAtTime(170, t); o.frequency.exponentialRampToValueAtTime(70, t+.09);
+      g.gain.setValueAtTime(.9, t); g.gain.exponentialRampToValueAtTime(.001, t+.11); o.connect(g).connect(out); o.start(t); o.stop(t+.12);
+      if(last){ const r = actx.createOscillator(), rg = actx.createGain(); r.type = "triangle"; r.frequency.value = 2350;
+        rg.gain.setValueAtTime(.12, t); rg.gain.exponentialRampToValueAtTime(.001, t+.35); r.connect(rg).connect(out); r.start(t); r.stop(t+.36); }
+    } catch(e){}
+  }
+  function hammerNail(wrap){
+    const nail = wrap && wrap.querySelector(".nail"); if(!nail || !motion()){ if(wrap) wrap.classList.add("nailed"); return; }
+    const nr = nail.getBoundingClientRect(), cx = nr.left+nr.width/2, base = nr.top+nr.height/2;
+    const box = document.createElement("div"); box.className = "hammer";
+    // repère : la pointe du clou en (40,70) dans la boîte
+    box.style.left = (cx-40)+"px"; box.style.top = (base-70)+"px";
+    box.innerHTML = `<svg viewBox="0 0 120 90" width="120" height="90" overflow="visible"><defs><radialGradient id="nh" cx=".35" cy=".3"><stop offset="0" stop-color="#d8d2c6"/><stop offset=".55" stop-color="#6b635a"/><stop offset="1" stop-color="#2a241e"/></radialGradient><linearGradient id="hgd" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fbe08a"/><stop offset=".45" stop-color="#d39a26"/><stop offset="1" stop-color="#7a5310"/></linearGradient><linearGradient id="hb" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#6d8fd0"/><stop offset=".45" stop-color="#2f4f97"/><stop offset="1" stop-color="#15264d"/></linearGradient><linearGradient id="hst" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#d9d8d4"/><stop offset=".5" stop-color="#a9a8a3"/><stop offset="1" stop-color="#6e6d69"/></linearGradient><linearGradient id="hss" x1="0" x2="1"><stop offset="0" stop-color="#6a6965"/><stop offset="1" stop-color="#3c3b38"/></linearGradient><linearGradient id="htp" x1="0" x2="1"><stop offset="0" stop-color="#f1f0ec"/><stop offset="1" stop-color="#b9b8b3"/></linearGradient><linearGradient id="hw" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e0a96a"/><stop offset=".35" stop-color="#b57a40"/><stop offset="1" stop-color="#6b4220"/></linearGradient><linearGradient id="hg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8a3b2a"/><stop offset=".4" stop-color="#5e2216"/><stop offset="1" stop-color="#2e0f08"/></linearGradient><linearGradient id="hm" x1="0" x2="1"><stop offset="0" stop-color="#3a3936"/><stop offset=".3" stop-color="#c9c6c0"/><stop offset=".55" stop-color="#8b8984"/><stop offset="1" stop-color="#2f2e2b"/></linearGradient><linearGradient id="hc" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#9c9a95"/><stop offset="1" stop-color="#3b3a37"/></linearGradient><radialGradient id="ht" cx=".4" cy=".4"><stop offset="0" stop-color="#e6e3dc"/><stop offset="1" stop-color="#77756f"/></radialGradient><linearGradient id="hs" x1="0" x2="1"><stop offset="0" stop-color="#8d8a85"/><stop offset=".5" stop-color="#d9d6cf"/><stop offset="1" stop-color="#6d6a65"/></linearGradient></defs>
+      <ellipse class="hole" cx="40" cy="70" rx="5" ry="1.6" fill="rgba(40,25,10,.35)"/>
+      <g class="nl"><rect class="shaft" x="38.6" y="54" width="2.8" height="16" fill="url(#hs)" stroke="#3a342d" stroke-width=".6"/><ellipse class="head" cx="40" cy="54" rx="5.2" ry="2.2" fill="url(#nh)" stroke="#2a241e" stroke-width=".6"/></g>
+      <ellipse class="hsh" cx="44" cy="70.5" rx="9" ry="2" fill="rgba(30,18,8,.35)" opacity="0"/>
+      <g class="hm">
+        <rect x="14" y="-13.4" width="38" height="6.2" rx="2" fill="url(#hw)" stroke="#2a1a0c" stroke-width=".8"/><path d="M15 -10.6 q12 -.8 24 .2" stroke="#7a4a22" stroke-width=".5" fill="none"/>
+        <rect x="42" y="-14.2" width="3.4" height="7.8" rx=".8" fill="url(#hgd)" stroke="#3a2a08" stroke-width=".6"/>
+        <rect x="45.4" y="-13.6" width="13" height="6.8" rx="1.4" fill="url(#hb)" stroke="#0e1a33" stroke-width=".7"/><path d="M47.5 -13 l2.2 6.2 M51 -13 l2.2 6.2 M54.5 -13 l2.2 6.2" stroke="#9fb6e0" stroke-width=".55" opacity=".7"/>
+        <path d="M58.4 -13.8 h3 q1.6 0 1.6 1.6 v4.4 q0 1.6 -1.6 1.6 h-3z" fill="url(#hgd)" stroke="#3a2a08" stroke-width=".6"/>
+        <g transform="scale(1.3)">
+        <path d="M6.6 -14.6 h7 v9.4 h-7z" fill="url(#hgd)" stroke="#3a2a08" stroke-width=".7"/><path d="M8.2 -14.6 v9.4 M12 -14.6 v9.4" stroke="#fff1b0" stroke-width=".45" opacity=".8"/>
+        <path d="M10.1 -12.4 l1.6 2.5 l-1.6 2.5 l-1.6 -2.5z" fill="#f2cf63" stroke="#6b4c0c" stroke-width=".4"/><path d="M10.1 -12.4 l1.6 2.5 h-3.2z" fill="#fff0a8"/>
+        <path d="M7 -20 l3.2 -3 v20.4 l-3.2 2.6z" fill="url(#hss)" stroke="#1d1c1a" stroke-width=".8" stroke-linejoin="round"/>
+        <path d="M-7 -20 h14 l3.2 -3 h-14z" fill="url(#htp)" stroke="#1d1c1a" stroke-width=".8" stroke-linejoin="round"/>
+        <path d="M-7 -20 h14 v20 h-14z" fill="url(#hst)" stroke="#1d1c1a" stroke-width=".9" stroke-linejoin="round"/>
+        <path d="M-5.6 -18.6 h11.2 v17.2 h-11.2z" fill="none" stroke="rgba(255,255,255,.35)" stroke-width=".7"/>
+        <path d="M-7 -3.2 h14 M-7 -16.8 h14" stroke="rgba(0,0,0,.28)" stroke-width=".7"/>
+        <path d="M-4.6 -15.4 l2 1.2 M3 -6 l1.4 1.6" stroke="rgba(30,30,30,.45)" stroke-width=".6" stroke-linecap="round"/>
+        <path d="M-4.4 -18.2 v13" stroke="rgba(255,255,255,.55)" stroke-width="1.2" stroke-linecap="round"/></g></g></svg>`;
+    document.body.appendChild(box);
+    const hsh = box.querySelector(".hsh"), hm = box.querySelector(".hm"), shaft = box.querySelector(".shaft"), head = box.querySelector(".head"), row = wrap.querySelector(".row");
+    const LEN = [16, 9, 3.5, 0], HIT = [260, 560, 880], D = 1150, t0 = performance.now();
+    let k = 0, len = LEN[0];
+    const setNail = L => { shaft.setAttribute("y", (70-L).toFixed(2)); shaft.setAttribute("height", L.toFixed(2)); head.setAttribute("cy", (70-L-.4).toFixed(2)); };
+    const ang = t => { // levé, frappe sèche, petit rebond, on relève
+      for(let i=0;i<HIT.length;i++){ const h = HIT[i], up = i===0 ? 0 : HIT[i-1]+40;
+        if(t < h){ const a0 = i===0 ? 70 : 12, lift = Math.min(1, (t-up)/(h-90-up)); if(t < h-90) return i===0 ? 70-25*Math.min(1,t/(h-90)) : a0+(46-a0)*Math.sin(Math.max(0,lift)*Math.PI/2); const u = (t-(h-90))/90; return (i===0?45:46)*(1-u*u); }
+        if(t < h+40) return 12*Math.sin((t-h)/40*Math.PI/2); }
+      return 12+60*Math.min(1, (t-HIT[2]-40)/220); };
+    setNail(len);
+    const step = now => { const t = now-t0;
+      while(k < HIT.length && t >= HIT[k]){ k++; len = LEN[k]; setNail(len); tok(k===HIT.length);
+        row.animate([{transform:"translateY(0)"},{transform:`translateY(${k===HIT.length?2.5:1.5}px)`},{transform:"none"}], {duration:140, easing:"ease-out"});
+        sparks(cx, base-len-2, k===HIT.length?7:3, k===HIT.length?34:20);
+        if(k===HIT.length){ (document.querySelector(`.rowwrap[data-id="${CSS.escape(wrap.dataset.id)}"]`)||wrap).classList.add("nailed"); box.querySelector(".nl").style.opacity = 0; } }
+      const y = 70-len-2.2, a = ang(t);
+      hm.setAttribute("transform", `translate(40 ${y.toFixed(2)}) rotate(${a.toFixed(2)} 62 -10)`);
+      const near = Math.max(0, 1-a/60); hsh.setAttribute("opacity", (near*.9).toFixed(2)); hsh.setAttribute("rx", (4+6*near).toFixed(2)); hsh.setAttribute("cx", (40+10*(1-near)).toFixed(2));
+      if(t > HIT[2]+60) box.style.opacity = Math.max(0, 1-(t-HIT[2]-60)/200).toFixed(2);
+      if(t < D) requestAnimationFrame(step); else box.remove(); };
+    requestAnimationFrame(step);
+  }
+  // La fiche se replie en une ligne et va se poser à sa place dans la liste ; puis le clou s'enfonce
+  function foldIntoRow(){
+    const f = pinF; if(!f) return;
+    const wrap = document.querySelector(`.rowwrap[data-id="${CSS.escape(f.id)}"]`);
+    if(!wrap){ pinF = null; render(); return; }
+    wrap.scrollIntoView({block:"nearest"});
+    const to = wrap.getBoundingClientRect(), a = f.from;
+    const g = document.createElement("div"); g.className = "foldpage"; g.innerHTML = `<span>${esc(f.title)}</span>`;
+    Object.assign(g.style, {left:a.left+"px", top:a.top+"px", width:a.width+"px", height:a.height+"px"});
+    document.body.appendChild(g);
+    const mid = {left:(a.left+(to.left-a.left)*.25)+"px", top:(a.top+a.height/2-to.height/2+(to.top-(a.top+a.height/2-to.height/2))*.25)+"px", width:(a.width+(to.width-a.width)*.3)+"px", height:to.height+"px", borderRadius:"6px", offset:.45};
+    g.animate([{left:a.left+"px", top:a.top+"px", width:a.width+"px", height:a.height+"px", borderRadius:"10px"}, mid,
+      {left:to.left+"px", top:to.top+"px", width:to.width+"px", height:to.height+"px", borderRadius:"6px"}], {duration:600, easing:"cubic-bezier(.45,0,.25,1)", fill:"forwards"})
+      .onfinish = () => { f.land = true; const w = document.querySelector(`.rowwrap[data-id="${CSS.escape(f.id)}"]`); if(w){ w.classList.add("land"); hammerNail(w); }
+        g.animate([{opacity:1},{opacity:0}], {duration:120, fill:"forwards"}).onfinish = () => g.remove();
+        setTimeout(()=>{ if(pinF===f) pinF = null; }, 1300); };
   }
   function closeSheet(){
     const m = $("#m"); m.classList.remove("open"); editing = null; document.body.classList.remove("lock");
@@ -1534,12 +1646,15 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
     });
     const accomplished = st==="termine" && (isNew || stOf(it)!=="termine"); lastAct = Date.now();
     const r0 = rankIdx(purseTotal());
+    const sh = $("#editForm"), doFold = isNew && !accomplished && view==="list" && motion();
+    if(doFold){ const r = sh.getBoundingClientRect(); pinF = {id:out.id, from:r, title:t}; sh.style.visibility = "hidden"; setTimeout(()=>{ sh.style.visibility = ""; }, 320); }
     closeSheet();
     if(accomplished){ megaSeal(out.recompense); setTimeout(()=>fly(centerRect(), gainOf(out)), 380); }
-    else if(st==="encours" && (isNew || stOf(it)!=="encours")) gallop(null);
-    if(isNew){ $("#newTitle").value = ""; tab = st; savePrefs(); justAdded = view==="list" ? out.id : null; }
+    else if(st==="encours" && (isNew || stOf(it)!=="encours")){ if(doFold) setTimeout(()=>gallop(null), 1900); else gallop(null); } // après l'épinglage (repli + marteau), l'âne part
+    if(isNew){ $("#newTitle").value = ""; tab = st; savePrefs(); justAdded = view==="list" && !doFold ? out.id : null; }
     if(accomplished) quoteAfter(1300);
     save(out);
+    if(doFold) foldIntoRow();
     if(accomplished) toast(`« ${out.titre} » accomplie · +${plural(gainOf(out))}${rankMsg(r0)}`, isNew ? null : it);
     else if(!isNew && stOf(it)!==st) toast(moveMsg(out, st), it);
   });
