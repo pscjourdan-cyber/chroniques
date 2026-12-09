@@ -69,6 +69,7 @@ h1{font-family:var(--fd);font-weight:800;letter-spacing:.05em;margin:0;font-size
 .coin.cuivre{background:radial-gradient(circle at 35% 30%,#f2b48a,#c06a35 55%,#7d3c17)}
 .coin.argent{background:radial-gradient(circle at 35% 30%,#ffffff,#b9bcc0 55%,#6f7378)}
 .coin.or{background:radial-gradient(circle at 35% 30%,#fff1b8,#e0ac33 55%,#94650e)}
+.coin.platine{background:radial-gradient(circle at 35% 30%,#ffffff,#cfe0ee 40%,#8fa6c4 70%,#4c5f7e);box-shadow:inset 0 0 0 2px rgba(60,80,110,.35),0 0 6px rgba(170,215,255,.8)}
 .coin.big{width:24px;height:24px}
 .crans{display:inline-flex;align-items:flex-end;gap:1px;height:18px;vertical-align:middle;--sk:#6a5640;--hole:#fbf4e1}
 .crans .sk{width:15px;height:15px;flex:none;filter:drop-shadow(0 1px 0 rgba(0,0,0,.25))}
@@ -176,6 +177,7 @@ h1{font-family:var(--fd);font-weight:800;letter-spacing:.05em;margin:0;font-size
 .row.thud{animation:thud .28s .56s ease-out}
 .bigseal.sync{animation:stampHit .16s .42s ease-in both}
 .bigseal.sync.m-or{animation:stampHit .16s .42s ease-in both,glowOr 1.2s .6s ease-in-out 2}
+.bigseal.sync.m-platine{animation:stampHit .16s .42s ease-in both,glowPt 1.2s .6s ease-in-out 3}
 .stamptag{animation-delay:.6s!important}
 @keyframes stampHit{0%{transform:scale(1.7) rotate(-20deg);opacity:0}35%{opacity:1}100%{transform:scale(1) rotate(-12deg);opacity:1}}
 .megaseal{position:fixed;left:50%;top:42%;z-index:29;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:6px;transform:translate(-50%,-50%)}
@@ -184,14 +186,17 @@ h1{font-family:var(--fd);font-weight:800;letter-spacing:.05em;margin:0;font-size
 .stamptag.m-cuivre{color:#86421d;border-color:#86421d}
 .stamptag.m-argent{color:#4f5862;border-color:#6f7882;background:rgba(245,248,250,.92)}
 .stamptag.m-or{color:#8a5a06;border-color:#b8860b;background:rgba(255,247,215,.95);box-shadow:0 0 10px rgba(255,210,90,.7)}
+.stamptag.m-platine{color:#33465f;border-color:#6d86a6;background:rgba(240,247,255,.96);box-shadow:0 0 12px rgba(170,215,255,.9)}
 .bigseal.m-argent{border-radius:50%;overflow:hidden}
 .bigseal.m-argent::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.85) 50%,transparent 65%);transform:translateX(-120%);animation:shine .7s .45s ease-in-out forwards}
 .megaseal .bigseal.m-argent{position:relative}
 .bigseal.m-or{animation:stamp .5s cubic-bezier(.2,1.4,.4,1) both,glowOr 1.2s .4s ease-in-out 2}
+.bigseal.m-platine{animation:stamp .5s cubic-bezier(.2,1.4,.4,1) both,glowPt 1.2s .4s ease-in-out 3}
 .megalab{font-family:var(--fd);font-size:14px;letter-spacing:.08em;color:#f5dfb0;text-shadow:0 1px 3px #000}
-.megaseal.m-or .megalab{color:#ffe08a}.megaseal.m-argent .megalab{color:#eef2f5}.megaseal.m-cuivre .megalab{color:#f2b48a}
+.megaseal.m-or .megalab{color:#ffe08a}.megaseal.m-argent .megalab{color:#eef2f5}.megaseal.m-cuivre .megalab{color:#f2b48a}.megaseal.m-platine .megalab{color:#dcefff}
 .spark{position:fixed;z-index:32;width:7px;height:7px;border-radius:50%;background:#ffe08a;box-shadow:0 0 8px #ffd35a;pointer-events:none}
 @keyframes shine{to{transform:translateX(120%)}}
+@keyframes glowPt{50%{filter:drop-shadow(0 0 16px rgba(180,225,255,1)) drop-shadow(0 3px 3px rgba(0,0,0,.45))}}
 @keyframes glowOr{50%{filter:drop-shadow(0 0 14px rgba(255,205,80,.95)) drop-shadow(0 3px 3px rgba(0,0,0,.45))}}
 .megaseal.out{opacity:0;transition:opacity .35s ease}
 .mhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-family:var(--fd);font-weight:600;color:var(--brass);border-bottom:1px solid #5a4330;padding:6px 2px 4px;margin-top:6px}
@@ -269,8 +274,8 @@ h1{font-family:var(--fd);font-weight:800;letter-spacing:.05em;margin:0;font-size
 @media(max-width:520px){.sh-head h2{font-size:17px}.hbtn{padding:4px 8px 4px 10px;font-size:13px}}
 .sh-coin{display:none;width:26px;height:26px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 2px rgba(0,0,0,.18),0 1px 2px rgba(0,0,0,.4)}
 .sh-rw{display:none;font-family:var(--fd);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:2px 10px;white-space:nowrap}
-.sheet.rw-cuivre,.sheet.rw-argent,.sheet.rw-or{transition:background .3s ease,transform .26s cubic-bezier(.2,.9,.3,1),opacity .2s ease}
-.sheet.rw-cuivre .sh-coin,.sheet.rw-argent .sh-coin,.sheet.rw-or .sh-coin,.sheet.rw-cuivre .sh-rw,.sheet.rw-argent .sh-rw,.sheet.rw-or .sh-rw{display:inline-block}
+.sheet.rw-cuivre,.sheet.rw-argent,.sheet.rw-or,.sheet.rw-platine{transition:background .3s ease,transform .26s cubic-bezier(.2,.9,.3,1),opacity .2s ease}
+.sheet.rw-cuivre .sh-coin,.sheet.rw-argent .sh-coin,.sheet.rw-or .sh-coin,.sheet.rw-platine .sh-coin,.sheet.rw-cuivre .sh-rw,.sheet.rw-argent .sh-rw,.sheet.rw-or .sh-rw,.sheet.rw-platine .sh-rw{display:inline-block}
 .sheet.rw-cuivre{--fr:#b56a35;--fr2:rgba(181,106,53,.25);background:linear-gradient(170deg,#f6e2c8,#e6c9a0)}
 .sheet.rw-cuivre .sh-coin{background:radial-gradient(circle at 35% 30%,#f2b48a,#c06a35 55%,#7d3c17)}
 .sheet.rw-cuivre .sh-rw{color:#fbe3cc;background:linear-gradient(#c06a35,#7d3c17)}
@@ -286,6 +291,11 @@ h1{font-family:var(--fd);font-weight:800;letter-spacing:.05em;margin:0;font-size
 .sheet.rw-cuivre .sh-foot{background:rgba(222,190,150,.95)}
 .sheet.rw-argent .sh-foot{background:rgba(214,213,206,.95)}
 .sheet.rw-or .sh-foot{background:rgba(236,205,130,.95)}
+.sheet.rw-platine{--fr:#8fa6c4;--fr2:rgba(200,230,255,.85);background:linear-gradient(170deg,#f3f7fb,#d6e1ec);box-shadow:0 10px 30px #000,0 0 28px rgba(170,215,255,.55)}
+.sheet.rw-platine .sh-coin{background:radial-gradient(circle at 35% 30%,#ffffff,#cfe0ee 40%,#8fa6c4 70%,#4c5f7e);box-shadow:0 0 10px rgba(170,215,255,.9)}
+.sheet.rw-platine .sh-rw{color:#26364b;background:linear-gradient(#f4f9ff,#9fb4cf)}
+.sheet.rw-platine h2{color:#33465f}
+.sheet.rw-platine .sh-foot{background:rgba(214,225,236,.95)}
 .sh-head{display:flex;align-items:center;gap:8px;padding:12px 10px 4px 18px}
 .sh-head h2{flex:1;margin:0;font-family:var(--fd);font-size:20px}
 .x{cursor:pointer;width:42px;height:42px;border-radius:8px;border:none;background:transparent;color:var(--soft);font-size:28px;line-height:1}
@@ -428,7 +438,7 @@ textarea.fi{min-height:84px;resize:vertical}
 .rk-crest .sw1{transform:rotate(-38deg)}.rk-crest .sw2{transform:rotate(38deg)}
 .rk-crest .crown{transform-origin:100px 20px}
 .rankup:not(.crowned) .crown{display:none}
-.rk-tr{position:absolute;top:2%;width:min(44vw,230px);filter:drop-shadow(0 6px 8px rgba(0,0,0,.55))}
+.rk-tr{position:absolute;top:2%;width:min(39vw,230px);filter:drop-shadow(0 6px 8px rgba(0,0,0,.55))}
 .rk-tr svg{width:100%;height:auto;overflow:visible;display:block}
 .rk-tr.l{right:56%;transform-origin:100% 70%}
 .rk-tr.r{left:56%;transform-origin:0 70%}
@@ -474,7 +484,7 @@ textarea.fi{min-height:84px;resize:vertical}
 .horse.p3 .tongue{transform:scaleY(1.5)}
 .horse.trip .bob{animation:dTrip .45s ease-in-out}
 .sweat{position:fixed;z-index:99;width:7px;height:10px;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;background:#8fd0ff;border:1.5px solid #2b5d80;pointer-events:none}
-.bubble{position:fixed;z-index:99;pointer-events:none;background:#fffdf3;color:#1d140c;border:2.5px solid #1d140c;border-radius:16px;padding:3px 10px;font:italic 700 16px var(--fb);white-space:nowrap;box-shadow:2px 3px 0 #1d140c}
+.bubble{position:fixed;z-index:99;pointer-events:none;background:#fffdf3;color:#1d140c;border:2.5px solid #1d140c;border-radius:16px;padding:4px 10px;font:italic 700 16px var(--fb);width:max-content;max-width:min(300px,calc(100vw - 16px));text-align:center;line-height:1.2;box-sizing:border-box;box-shadow:2px 3px 0 #1d140c}
 .bubble::after{content:"";position:absolute;left:14px;bottom:-9px;width:12px;height:12px;background:#fffdf3;border-right:2.5px solid #1d140c;border-bottom:2.5px solid #1d140c;transform:rotate(45deg) skew(10deg,10deg)}
 @keyframes dBob{50%{transform:translateY(-3px) rotate(-2deg)}}
 @keyframes dUp{from{transform:rotate(-30deg)}to{transform:rotate(30deg)}}
@@ -494,6 +504,7 @@ textarea.fi{min-height:84px;resize:vertical}
 #login h2{margin:0;font:700 1.5rem Cinzel,Georgia,serif;letter-spacing:.06em;color:#e6b94d}
 #login p{margin:0;max-width:300px;font:italic 1rem Alegreya,Georgia,serif;color:#c9a96a;line-height:1.4}
 #login button{font:700 1rem Alegreya,Georgia,serif;padding:12px 22px;border-radius:10px;border:1px solid #e6b94d;background:#e6b94d;color:#2a1306;cursor:pointer}
+#login button.essai{background:none;color:#e6b94d}
 #login .err{color:#ff9d8a;font-size:.9rem;min-height:1.2em}
 .foot{display:flex;gap:14px;justify-content:center;align-items:center;margin:22px 0 10px;font:.85rem Alegreya,Georgia,serif;color:#a98f66}
 .qup{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 45%,rgba(20,12,6,.62),rgba(8,4,2,.8) 80%);-webkit-backdrop-filter:blur(2.5px);backdrop-filter:blur(2.5px)}
@@ -585,12 +596,17 @@ html.still *,html.still *::before,html.still *::after{animation:none!important;t
 .qit small{display:block;color:var(--soft);font-size:13px;margin-top:2px}
 .qnone{padding:12px;text-align:center;color:var(--soft);font-size:14px}
 .qedit{display:flex;flex-direction:column;gap:6px;border:1px solid var(--brass);border-radius:8px;padding:10px;background:rgba(255,255,255,.4)}
-.qedit[hidden]{display:none}
+.qedit[hidden],#qe_more[hidden]{display:none}
 .qedit .fl{font-size:13px;font-weight:700;color:var(--soft)}
 .qedit .row2{grid-template-columns:1fr 1fr 1fr}
 @media(max-width:520px){.qedit .row2{grid-template-columns:1fr 1fr}.qedit .row2>div:first-child{grid-column:1/-1}}
 .qmore summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}
 .qmore[open]{display:flex;flex-direction:column;gap:8px}
+.pver{margin:2px 0 0;text-align:center;font-size:12px;color:var(--soft);letter-spacing:.04em}
+.qman{border-top:1px dashed #d9c79d;padding-top:4px}.qman>summary{color:var(--soft);font-size:14px}
+#qm_types[hidden]{display:none}
+.qchk input{border-radius:5px}.qchk input::before{border-radius:2px}
+.qchk label small{margin-left:auto;color:var(--soft);font-size:13px}
 
 /* Lot 2 : fiche */
 .more{min-width:46px;padding:4px 10px;font-size:20px;line-height:1;font-weight:700}
@@ -638,6 +654,19 @@ html.still *,html.still *::before,html.still *::after{animation:none!important;t
 .pmenu{display:flex;flex-direction:column;border-top:1px dashed var(--line);padding-top:6px}
 .pmenu button{background:none;border:none;text-align:left;cursor:pointer;font:600 15px var(--fb);color:var(--ink);padding:6px;min-height:38px;border-radius:6px}
 .pmenu button:hover{background:rgba(201,160,74,.2)}
+.btabs{display:flex;gap:12px;flex-wrap:wrap}
+.btab{flex:1 1 180px;border-collapse:collapse;font-size:15px}
+.btab caption{text-align:left;font:700 14px var(--fd);padding-bottom:4px}
+.btab th{text-align:left;font-weight:600;padding:4px 6px 4px 0;white-space:nowrap}
+.btab td{padding:3px 0;text-align:right}
+.btab tr+tr{border-top:1px dashed var(--line)}
+.btab th .coin{vertical-align:-2px;margin-right:6px}
+.btab select{font:600 15px var(--fb);color:var(--ink);background:rgba(255,255,255,.55);border:1px solid var(--line);border-radius:6px;padding:4px 6px;min-height:36px;min-width:84px}
+.bgrid{display:grid;grid-template-columns:auto repeat(4,1fr);gap:2px;font-size:13px;text-align:center}
+.bgrid>*{padding:4px 2px;border-radius:4px}
+.bgrid .h{font-weight:700;color:var(--soft)}
+.bgrid .v{background:rgba(201,160,74,.18);font-weight:700}
+@media (max-width:520px){#bm_def{flex-basis:100%;order:3}#bm .qfoot .sp{display:none}#bm_no,#bm_ok{flex:1}}
 .who{margin:0;font-size:13px;color:var(--soft);overflow-wrap:anywhere;border-top:1px dashed var(--line);padding-top:6px}
 .who:empty{display:none}
 header{position:relative;z-index:7}
@@ -659,12 +688,38 @@ header{position:relative;z-index:7}
 .row.ab .ti{color:#4f463b}
 .thead button{color:#e3d2aa;text-shadow:0 1px 2px #000}
 .scroll-btn span:last-child{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+
+/* Tout supprimer */
+.wipe{background:none;border:1px solid var(--wax);color:var(--wax);border-radius:6px;font:700 14px var(--fb);padding:6px 10px;min-height:38px;cursor:pointer;margin-top:4px}
+.wbox h3{color:var(--wax)}
+.wbox p{margin:0}
+.btn.danger{background:linear-gradient(#b3261e,#7a130d)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ---------- Tuto de première connexion ---------- */
+.tuto{position:fixed;inset:0;z-index:35;pointer-events:none}
+.tuto[hidden]{display:none}
+.tu-dim{position:absolute;inset:0;background:rgba(8,4,2,.78);pointer-events:auto}
+.tuto.free .tu-dim{pointer-events:none}
+.tu-ring{position:absolute;border:2px solid var(--gold);border-radius:10px;pointer-events:none;box-shadow:0 0 0 3px rgba(224,172,51,.3),0 0 18px rgba(255,211,90,.55);animation:tuPulse 1.6s ease-in-out infinite}
+.tuto.lock .tu-ring{pointer-events:auto}
+.tu-ring[hidden]{display:none}
+@keyframes tuPulse{50%{box-shadow:0 0 0 6px rgba(224,172,51,.15),0 0 26px rgba(255,211,90,.8)}}
+html.still .tu-ring{animation:none}
+.tu-bub{position:absolute;pointer-events:auto;width:min(340px,calc(100vw - 24px));background:linear-gradient(170deg,var(--parch),var(--parch-2));color:var(--ink);border:1px solid #b9a274;border-radius:12px;padding:12px 14px 10px;box-shadow:0 10px 28px rgba(0,0,0,.6),inset 0 0 0 3px rgba(201,160,74,.35)}
+.tu-n{margin:0 0 2px;font:600 12px var(--fd);letter-spacing:.06em;color:var(--soft);text-transform:uppercase}
+.tu-bub h3{margin:0 0 4px;font:700 18px var(--fd);color:var(--wax)}
+.tu-t{margin:0;font-size:16px;line-height:1.35}
+.tu-f{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.tu-f .sp{flex:1}
+.tu-skip{background:none;border:none;color:var(--soft);font:600 14px var(--fb);text-decoration:underline;cursor:pointer;padding:6px 2px;min-height:38px}
+.tu-f .btn,.tu-f .ghost{min-height:40px;padding:6px 14px}
+.tu-f [hidden]{display:none}
+.tu-wait{font-style:italic;color:var(--soft);font-size:14px}
 </style>
 </head>
 <body>
 <div class="decor" aria-hidden="true"></div>
-<div id="login" hidden><i class="limg" role="img" aria-label="Chroniques"></i><h2>Chroniques</h2><p>Ton tableau de quêtes : maison, achats, démarches, lectures, films…</p><p>Connecte-toi pour retrouver tes chroniques sur tous tes appareils.</p><button type="button" id="btnGoogle">Se connecter avec Google</button><div class="err" id="loginErr"></div></div>
+<div id="login" hidden><i class="limg" role="img" aria-label="Chroniques"></i><h2>Chroniques</h2><p>Ton tableau de quêtes : maison, achats, démarches, lectures, films…</p><p>Connecte-toi pour retrouver tes chroniques sur tous tes appareils.</p><button type="button" id="btnGoogle">Se connecter avec Google</button><button type="button" id="btnEssai" class="essai">Essayer sans compte</button><div class="err" id="loginErr"></div></div>
 <div id="splash" aria-hidden="true"><div class="sc"><div class="glow"></div><i class="limg base" aria-hidden="true"></i><div class="fl"><i class="limg" role="img" aria-label="Chroniques"></i></div>
 <i class="sp" style="left:30%;top:20%"></i><i class="sp" style="left:66%;top:25%;animation-delay:.6s"></i><i class="sp" style="left:21%;top:32%;width:7px;height:7px;animation-delay:1.1s"></i><i class="sp" style="left:70%;top:34%;width:7px;height:7px;animation-delay:.3s"></i></div>
 <div class="t">Chroniques</div><div class="d">Le carnet s'ouvre…</div></div>
@@ -685,9 +740,11 @@ header{position:relative;z-index:7}
     <div class="pop profpop" id="pop_prof" hidden>
       <span class="fl">Rangs</span>
       <ol class="ladder" id="ladder"></ol>
-      <div class="pmenu"><button type="button" id="btnQuotes">Citations</button><button type="button" id="btnAnim" aria-pressed="true">Animations : oui</button></div>
+      <div class="pmenu"><button type="button" id="btnQuotes">Citations</button><button type="button" id="btnRepl">Répliques de l'âne</button><button type="button" id="btnPer" hidden>Ajouter les citations de Pérusse</button><button type="button" id="btnBar">Barème des pièces</button><button type="button" id="btnAnim" aria-pressed="true">Animations : oui</button><button type="button" id="btnTuto">Revoir le tuto</button></div>
       <p class="who" id="who"></p>
       <button type="button" class="ghost" id="btnOut" hidden>Se déconnecter</button>
+      <button type="button" class="wipe" id="btnWipe">Tout supprimer</button>
+      <p class="pver">Chroniques V2</p>
     </div>
     </div>
     <button type="button" class="snd" id="sndBtn" aria-pressed="true" aria-label="Sons" title="Sons"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" stroke="none"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M16 9l6 6M22 9l-6 6"/></svg></button>
@@ -730,6 +787,7 @@ header{position:relative;z-index:7}
 </div>
 
 <button type="button" class="fab" id="fab" hidden aria-label="Ajouter une chronique" title="Ajouter une chronique">+</button>
+<div class="tuto" id="tuto" hidden><div class="tu-dim"></div><div class="tu-ring" hidden></div><div class="tu-bub" role="dialog" aria-labelledby="tu_h" aria-live="polite"><p class="tu-n" id="tu_n"></p><h3 id="tu_h"></h3><p class="tu-t" id="tu_t"></p><div class="tu-f"><button type="button" class="tu-skip" id="tu_skip">Quitter le tuto</button><span class="sp"></span><span class="tu-wait" id="tu_wait" hidden></span><button type="button" class="ghost" id="tu_alt" hidden></button><button type="button" class="btn" id="tu_next">Suivant</button></div></div></div>
 <div class="toast" id="toast" hidden role="status"><span id="toastMsg"></span><button type="button" id="toastUndo">Annuler</button></div>
 
 <div class="modal" id="m" hidden>
@@ -780,24 +838,45 @@ header{position:relative;z-index:7}
 
 <div class="qmodal" id="qm" hidden role="dialog" aria-modal="true" aria-labelledby="qm_t"><div class="qbox">
   <div class="qhead"><h3 id="qm_t">Citations</h3><button type="button" class="x" id="qm_x" aria-label="Fermer">×</button></div>
+  <div id="qm_types"><p class="qhelp">Coche les types dans lesquels l'appli pioche une citation à chaque chronique accomplie. Le texte reste une surprise.</p>
+    <fieldset class="qmode qchk" id="qm_tl"><legend>Types de citations</legend></fieldset></div>
+  <details class="qmore qman" id="qm_man"><summary id="qm_ms">Gérer les citations</summary>
   <p class="qhelp" id="qm_n"></p>
   <div class="qtools"><input type="search" class="fi" id="qm_q" placeholder="Chercher une citation, un auteur…" aria-label="Chercher une citation"><button type="button" class="btn" id="qm_new">Ajouter</button></div>
   <div class="qlist" id="qm_list" role="list"></div>
   <form class="qedit" id="qm_edit" hidden autocomplete="off">
     <label class="fl" for="qe_t">Citation</label><textarea class="fi" id="qe_t" rows="3" required></textarea>
-    <div class="row2"><div><label class="fl" for="qe_a">Auteur ou film</label><input class="fi" id="qe_a" placeholder="vide = François Pérusse"></div><div><label class="fl" for="qe_o">Œuvre</label><input class="fi" id="qe_o"></div><div><label class="fl" for="qe_p">Personnage</label><input class="fi" id="qe_p"></div></div>
+    <div class="row2" id="qe_more"><div><label class="fl" for="qe_a">Auteur ou film</label><input class="fi" id="qe_a" placeholder="vide = François Pérusse"></div><div><label class="fl" for="qe_o">Œuvre</label><input class="fi" id="qe_o"></div><div><label class="fl" for="qe_p">Personnage</label><input class="fi" id="qe_p"></div><div><label class="fl" for="qe_k">Type</label><select class="fi" id="qe_k"></select></div></div>
     <div class="qfoot"><button type="button" class="del" id="qe_del">Supprimer</button><span class="sp"></span><button type="button" class="ghost" id="qe_x">Annuler</button><button type="submit" class="btn" id="qe_ok">Enregistrer</button></div>
   </form>
   <details class="qmore"><summary>Importer, exporter</summary>
-    <p class="qhelp">Importe un .xlsx (colonne « Citation », et si présentes « Auteur » ou « Film », « Œuvre », « Personnage ») ou un .txt (une citation par ligne). L'export .xlsx se réimporte tel quel. Tes citations restent dans tes données privées.</p>
+    <p class="qhelp" id="qm_help">Importe un .xlsx (colonne « Citation », et si présentes « Auteur » ou « Film », « Œuvre », « Personnage ») ou un .txt (une citation par ligne). L'export .xlsx se réimporte tel quel. Tes citations restent dans tes données privées.</p>
     <fieldset class="qmode" id="qm_mode"><legend>À l'import</legend>
-      <label><input type="radio" name="qm_mode" value="add" checked><span>Ajouter aux citations existantes</span></label>
-      <label><input type="radio" name="qm_mode" value="replace"><span>Remplacer les citations existantes</span></label>
+      <label><input type="radio" name="qm_mode" value="add" checked><span id="qm_ma">Ajouter aux citations existantes</span></label>
+      <label><input type="radio" name="qm_mode" value="replace"><span id="qm_mr">Remplacer les citations existantes</span></label>
     </fieldset>
     <input type="file" id="qm_file" accept=".xlsx,.txt" hidden>
-    <div class="qfoot"><button type="button" class="ghost" id="qm_clear">Tout effacer</button><span class="sp"></span><button type="button" class="ghost" id="qm_exp">Exporter (.xlsx)</button><button type="button" class="btn" id="qm_imp">Importer un fichier</button></div>
+    <div class="qfoot"><button type="button" class="ghost" id="qm_clear">Remettre celles d'origine</button><span class="sp"></span><button type="button" class="ghost" id="qm_exp">Exporter (.xlsx)</button><button type="button" class="btn" id="qm_imp">Importer un fichier</button></div>
+  </details>
   </details>
   <p class="qhelp" id="qm_msg" role="status"></p>
+</div></div>
+<div class="qmodal" id="bm" hidden role="dialog" aria-modal="true" aria-labelledby="bm_t"><div class="qbox">
+  <div class="qhead"><h3 id="bm_t">Barème des pièces</h3><button type="button" class="x" id="bm_x" aria-label="Fermer">×</button></div>
+  <p class="qhelp">Gain d'une chronique accomplie = pièces de la récompense × multiplicateur de la difficulté (arrondi). Un changement compte pour les prochaines chroniques accomplies ; les gains déjà obtenus ne bougent pas.</p>
+  <div class="btabs">
+    <table class="btab"><caption>Récompense</caption><tbody id="bm_rw"></tbody></table>
+    <table class="btab"><caption>Difficulté</caption><tbody id="bm_dif"></tbody></table>
+  </div>
+  <span class="fl">Aperçu des gains</span>
+  <div class="bgrid" id="bm_grid"></div>
+  <div class="qfoot"><button type="button" class="ghost" id="bm_def">Remettre par défaut</button><span class="sp"></span><button type="button" class="ghost" id="bm_no">Annuler</button><button type="button" class="btn" id="bm_ok">Enregistrer</button></div>
+  <p class="qhelp" id="bm_msg" role="status"></p>
+</div></div>
+<div class="qmodal" id="wm" hidden role="alertdialog" aria-modal="true" aria-labelledby="wm_t" aria-describedby="wm_d"><div class="qbox wbox">
+  <h3 id="wm_t"></h3>
+  <p id="wm_d"></p>
+  <div class="qfoot"><span class="sp"></span><button type="button" class="ghost" id="wm_no"></button><button type="button" class="btn danger" id="wm_ok"></button></div>
 </div></div>
 <footer class="foot"><a class="credit" href="https://pngtree.com" target="_blank" rel="noopener">Fond : Pngtree</a></footer>
 <script type="module">
@@ -867,11 +946,14 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
   const OLD_STAT = {todo:"backlog", doing:"encours", done:"termine", abandon:"annule"};
   const CLOSED = ["termine","annule"];
   const NEXT = {backlog:{to:"encours",l:"Partir ▶",c:"go"}, encours:{to:"termine",l:"Accomplir ✓",c:"ok"}, termine:{to:"backlog",l:"Rouvrir ↺",c:""}, annule:{to:"backlog",l:"Rouvrir ↺",c:""}};
-  const REW = [{id:"",l:"Aucune"},{id:"cuivre",l:"Cuivre"},{id:"argent",l:"Argent"},{id:"or",l:"Or"}];
+  const REW = [{id:"",l:"Aucune"},{id:"cuivre",l:"Cuivre"},{id:"argent",l:"Argent"},{id:"or",l:"Or"},{id:"platine",l:"Platine"}];
   const DIF = [{id:"",l:"Aucune"},{id:"facile",l:"Facile"},{id:"moyen",l:"Moyen"},{id:"difficile",l:"Difficile"},{id:"combattant",l:"Inhumain"}];
   const OLD_DIF = {ardue:"moyen", epique:"difficile"};
-  const RW = {cuivre:1,argent:2,or:3}, DL = {facile:1,moyen:2,difficile:3,combattant:4};
-  const REWV = {cuivre:2,argent:5,or:10}, DIFM = {facile:1,moyen:1.5,difficile:2,combattant:3};
+  const RW = {cuivre:1,argent:2,or:3,platine:4}, DL = {facile:1,moyen:2,difficile:3,combattant:4};
+  const REWV0 = {cuivre:2,argent:5,or:10,platine:20}, DIFM0 = {facile:1,moyen:1.5,difficile:2,combattant:3};
+  // Barème réglable dans Profil (document _bareme) ; REWV0/DIFM0 = barème d'origine
+  let REWV = Object.assign({}, REWV0), DIFM = Object.assign({}, DIFM0);
+  const REWV_CH = [1,2,3,5,8,10,15,20,25,30,50], DIFM_CH = [1,1.25,1.5,2,2.5,3,3.5,4,5,6,7,8,9,10];
   const RANKS = [[0,"Apprenti"],[40,"Écuyer"],[120,"Chevalier"],[300,"Champion"],[600,"Héros"],[1000,"Légende"]];
   const MOIS = ["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
   const MOISL = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
@@ -903,14 +985,24 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
   const stOf = i => STAT.some(s=>s.id===i.statut) ? i.statut : (OLD_STAT[i.statut] || "backlog");
   const isOpen = i => !CLOSED.includes(stOf(i));
   const isLate = i => i.echeance && isOpen(i) && i.echeance < today();
-  const gainOf = i => Math.round((REWV[i.recompense]||1) * (DIFM[i.difficulte]||1));
+  const calcGain = (i, rv, dm) => Math.round(((rv||REWV)[i.recompense]||1) * ((dm||DIFM)[i.difficulte]||1));
+  // Une chronique accomplie garde le gain obtenu ce jour-là (champ gain) ; les anciennes sans gain suivent le barème d'origine
+  const gainOf = i => stOf(i)==="termine" ? (typeof i.gain==="number" ? i.gain : calcGain(i, REWV0, DIFM0)) : calcGain(i);
+  // Fixe le gain d'une chronique enregistrée : figé si rien ne change, recalculé au barème actuel sinon
+  function setGain(out, prev){
+    if(stOf(out)!=="termine"){ delete out.gain; return out; }
+    const same = prev && stOf(prev)==="termine" && prev.recompense===out.recompense && prev.difficulte===out.difficulte;
+    if(same){ if(typeof prev.gain==="number") out.gain = prev.gain; else delete out.gain; }
+    else out.gain = calcGain(out);
+    return out;
+  }
   const rankIdx = t => { let k=0; RANKS.forEach((r,j)=>{ if(t>=r[0]) k=j; }); return k; };
 
   // Sceau de cire (dessiné une fois, réutilisé partout)
   (() => { let d=""; for(let k=0;k<=104;k++){ const a=k/104*Math.PI*2, r=45+Math.sin(a*13)*3.2; d+=(k?"L":"M")+(50+r*Math.cos(a)).toFixed(1)+" "+(50+r*Math.sin(a)).toFixed(1); }
-    document.body.insertAdjacentHTML("afterbegin", `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${[["sealS","#9b2c1f","#8a2418","#c0503c","#f3d9b6"],["seal-cuivre","#a2552a","#86421d","#d68a58","#fde3c8"],["seal-argent","#9199a3","#737b85","#e3e8ec","#ffffff"],["seal-or","#cf9a22","#a9760d","#ffe08a","#fff6d6"]].map(([id,a,b,c,k])=>`<symbol id="${id}" viewBox="0 0 100 100"><path d="${d}Z" fill="${a}"/><circle cx="50" cy="50" r="31" fill="${b}" stroke="${c}" stroke-width="2.5"/><path d="M35 51 L46 62 L66 39" fill="none" stroke="${k}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="36" cy="30" rx="11" ry="6" fill="#fff" opacity=".16"/></symbol>`).join("")}</svg>`); })();
+    document.body.insertAdjacentHTML("afterbegin", `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${[["sealS","#9b2c1f","#8a2418","#c0503c","#f3d9b6"],["seal-cuivre","#a2552a","#86421d","#d68a58","#fde3c8"],["seal-argent","#9199a3","#737b85","#e3e8ec","#ffffff"],["seal-or","#cf9a22","#a9760d","#ffe08a","#fff6d6"],["seal-platine","#a9bccf","#7f93ad","#eef6ff","#ffffff"]].map(([id,a,b,c,k])=>`<symbol id="${id}" viewBox="0 0 100 100"><path d="${d}Z" fill="${a}"/><circle cx="50" cy="50" r="31" fill="${b}" stroke="${c}" stroke-width="2.5"/><path d="M35 51 L46 62 L66 39" fill="none" stroke="${k}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="36" cy="30" rx="11" ry="6" fill="#fff" opacity=".16"/></symbol>`).join("")}</svg>`); })();
   const SEAL = `<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sealS"/></svg>`;
-  const metalOf = r => ["cuivre","argent","or"].includes(r) ? r : "";
+  const metalOf = r => ["cuivre","argent","or","platine"].includes(r) ? r : "";
   const sealOf = m => m ? `<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#seal-${m}"/></svg>` : SEAL;
   // Éclat autour d'un sceau d'or
   function sparks(x, y, n, spread){
@@ -931,7 +1023,9 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
   let items = [], tab = "backlog", view = "list", anchor = new Date(), editing = null;
   let sort = {k:"date", d:1}, q = "", fcat = "", lateOnly = false;
   let col = null, local = false, ready = false, synced = false, hold = 0, justAdded = null, pinF = null;
-  const LS = "petites-quetes", CACHE = "pq-cache", prev = {};
+  // Mode essai : lien ?essai (ou bouton de l'écran de connexion), sans compte, données gardées sur l'appareil.
+  const DEMO = (()=>{ try { if(/[?&]essai(=|&|$)/.test(location.search)){ localStorage.setItem("pq-essai-on","1"); return true; } return localStorage.getItem("pq-essai-on")==="1"; } catch(e){ return /[?&]essai/.test(location.search); } })();
+  const LS = DEMO ? "pq-essai" : "petites-quetes", CACHE = "pq-cache", prev = {};
   try {
     const v=localStorage.getItem("pq-view"); if(["list","week","month"].includes(v)) view=v;
     const t=localStorage.getItem("pq-tab"); if(STAT.some(s=>s.id===t)) tab=t;
@@ -953,7 +1047,31 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
   let needLogin = false, curUid = null, unsub = null;
   const showLogin = on => { needLogin = on; const l=$("#login"); if(l) l.hidden = !on; };
   const fbReady = () => new Promise((res,rej)=>{ if(window.FB) return res(window.FB); const t=setTimeout(()=>rej(new Error("timeout")),12000); window.addEventListener("fb-ready",()=>{clearTimeout(t);res(window.FB);},{once:true}); });
+  function demoSeed(){
+    const d = n => ymd(addDays(new Date(), n)), t = today();
+    const mk = (titre,cat,statut,recompense,difficulte,ech,extra) => Object.assign({id:uid(),titre,cat,statut,recompense,difficulte,echeance:ech===null?"":d(ech),cree:d(-10),fini:"",notes:""},extra||{});
+    return [
+      mk("Réparer le robinet qui fuit","maison","backlog","argent","moyen",3,{lieu:"cuisine",notes:"Penser au joint de 15 mm."}),
+      mk("Renouveler la carte d'identité","demarches","backlog","or","difficile",-2,{organisme:"Mairie"}),
+      mk("Lire « Le Seigneur des anneaux »","lire","encours","or","combattant",20),
+      mk("Acheter une lampe de bureau","achats","backlog","cuivre","facile",null,{prix:"40 €"}),
+      mk("Prendre rendez-vous chez le dentiste","sante","encours","cuivre","facile",1),
+      mk("Regarder « Le Voyage de Chihiro »","regarder","termine","argent","facile",-5,{fini:d(-4)}),
+      mk("Ranger le garage","maison","termine","or","difficile",-8,{fini:t})
+    ];
+  }
+  function initDemo(){
+    let mine = readJSON(LS);
+    if(!mine){ mine = demoSeed(); try { localStorage.setItem(LS, JSON.stringify(mine)); } catch(e){} }
+    local = true; synced = true; ready = true; items = mine; showLogin(false);
+    $("#who").textContent = "Mode essai : tes chroniques restent sur cet appareil.";
+    const o = $("#btnOut"); o.hidden = false; o.textContent = "Quitter l'essai";
+    o.addEventListener("click", ()=>{ try { localStorage.removeItem("pq-essai-on"); } catch(e){} location.href = location.pathname; });
+    render(); tutoMaybe();
+  }
   async function init(){
+    $("#btnEssai").addEventListener("click", ()=>{ location.href = location.pathname + "?essai"; });
+    if(DEMO) return initDemo();
     const cached = readJSON(CACHE);
     if(cached){ items = cached; ready = true; render(); }   // ouverture instantanée
     let FB=null;
@@ -970,13 +1088,17 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
       let migrated = false;
       unsub = c.onSnapshot(snap => {
         const wasReady = ready; synced = true; ready = true; banner("");
-        const qd = snap.docs.find(d => d.id===QDOC); setQuotes(qd ? (qd.data().liste||[]) : []);
-        const next = norm(snap.docs.filter(d => d.id!==QDOC).map(d => Object.assign({id:d.id}, d.data())));
+        const vd = snap.docs.find(d => d.id===VDOC); if(vd) setVu(vd.data());
+        const pd = snap.docs.find(d => d.id===PDOC); setReserve(pd ? pd.data().liste : null);
+        const qd = snap.docs.find(d => d.id===QDOC); setQuotes(qd ? qd.data().liste : null); setOff(qd ? qd.data().off : null); keepReserve(); if(!$("#qm").hidden && qk==="cit") qmTypes();
+        const bd = snap.docs.find(d => d.id===BDOC); setBareme(bd ? bd.data() : null);
+        const rd = snap.docs.find(d => d.id===RDOC); setRepliques(rd ? rd.data().liste : null);
+        const next = norm(snap.docs.filter(d => d.id!==QDOC && d.id!==BDOC && d.id!==RDOC && d.id!==PDOC && d.id!==VDOC).map(d => Object.assign({id:d.id}, d.data())));
         try { localStorage.setItem(CACHE, JSON.stringify(next)); } catch(e){}
         const changed = !wasReady || sig(next)!==sig(items);
         items = next;
         if(changed) render();
-        if(!migrated){ migrated = true; migrateLocal(); }
+        if(!migrated){ migrated = true; migrateLocal(); tutoMaybe(); }
       }, err => banner("Lecture impossible : "+(err&&err.message||err)));
     });
   }
@@ -1159,11 +1281,11 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
     const tick = () => { if(ovOn || quoteDue){ toastTimer = setTimeout(tick, 300); return; } left -= 300; if(left <= 0){ t.hidden = true; undo = null; } else toastTimer = setTimeout(tick, 300); };
     toastTimer = setTimeout(tick, 300);
   }
-  $("#toastUndo").addEventListener("click", ()=>{ if(undo){ save(undo); undo = null; } $("#toast").hidden = true; });
+  $("#toastUndo").addEventListener("click", ()=>{ sfx(sEraser); if(undo){ save(undo); undo = null; } $("#toast").hidden = true; });
   // Pièces d'or qui volent vers la bourse, nombre selon le gain
   let purseFly = 0, lastAct = 0;
-  function fly(r, n){
-    if(!motion()) return;
+  function fly(r, n, metal){
+    if(!motion()){ sfx(sCoins, metal); return; }
     const purse = $("#purse"), pn = $("#purseN"), p = purse.getBoundingClientRect();
     const k = Math.max(2, Math.min(10, Math.ceil(n/3)));
     const x0 = r.left+r.width/2, y0 = r.top+r.height/2;
@@ -1189,6 +1311,7 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
         fr.push({transform:`translate(-50%,-50%) translate(${(bx-sx).toFixed(1)}px,${(by-sy).toFixed(1)}px) scale(${t<.3?1.15:(1.15-.45*u).toFixed(2)},${t<.3?1.15:(1.15-.45*u).toFixed(2)}) rotateY(${Math.round(t*720)}deg)`, opacity:1, offset:t});
       }
       const a = c.animate(fr, {duration:820, delay:i*75, easing:"ease-in", fill:"backwards"});
+      if(i<6) setTimeout(()=>sfx(sfxCoin, {cuivre:1900, argent:2600, or:3300, platine:3900}[metal]||2600, .03), 820+i*75);
       a.onfinish = () => {
         c.remove(); landed++;
         pn.textContent = from + Math.round(n*landed/k);
@@ -1200,17 +1323,17 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
   }
   function megaSeal(rew){
     if(!motion()) return;
-    const mt = metalOf(rew), lab = {cuivre:"Récompense de cuivre", argent:"Récompense d'argent", or:"Récompense d'or"}[mt] || "";
+    const mt = metalOf(rew), lab = {cuivre:"Récompense de cuivre", argent:"Récompense d'argent", or:"Récompense d'or", platine:"Récompense de platine"}[mt] || "";
     const m = document.createElement("div"); m.className = "megaseal"+(mt?" m-"+mt:""); m.setAttribute("aria-hidden","true");
     m.innerHTML = `<span class="bigseal${mt?" m-"+mt:""}">${sealOf(mt)}</span><span class="stamptag${mt?" m-"+mt:""}">Accomplie</span>${lab?`<span class="megalab">${lab}</span>`:""}`;
     document.body.appendChild(m);
-    if(mt==="or") setTimeout(()=>{ const r = m.querySelector(".bigseal").getBoundingClientRect(); sparks(r.left+r.width/2, r.top+r.height/2, 26, 130); }, 330);
+    if(mt==="or"||mt==="platine") setTimeout(()=>{ const r = m.querySelector(".bigseal").getBoundingClientRect(); sparks(r.left+r.width/2, r.top+r.height/2, 26, 130); }, 330);
     setTimeout(()=>m.classList.add("out"), 1000); setTimeout(()=>m.remove(), 1400);
   }
   // ---------- Passage de rang : fanfare et bannière ----------
   let actx = null;
   function fanfare(rk){
-    if(!soundOn) return;
+    if(!soundOn) return; sfxAt = performance.now();
     try {
       actx = actx || new (window.AudioContext||window.webkitAudioContext)();
       if(actx.state==="suspended") actx.resume();
@@ -1313,14 +1436,89 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
     burst(400, st.conf[0]); burst(2300, st.conf[1]); if(rk>=5) burst(3300, 50);
   }
   // ---------- Citations importées par l'utilisateur (gardées dans ses données privées, jamais dans le dépôt) ----------
-  const QDOC = "_citations", QCACHE = "pq-citations";
-  let quotes = []; try { quotes = JSON.parse(localStorage.getItem(QCACHE)||"[]"); if(!Array.isArray(quotes)) quotes = []; } catch(e){ quotes = []; }
-  function setQuotes(l){ quotes = l; try { localStorage.setItem(QCACHE, JSON.stringify(l)); } catch(e){} const n = $("#btnQuotes"); if(n) n.textContent = `Citations (${l.length})`; }
-  async function saveQuotes(l){ setQuotes(l); if(col && !local){ try { await col.doc(QDOC).set({liste:l, maj:today()}); } catch(e){ banner("Enregistrement des citations refusé : "+(e&&e.message||e)); } } }
+  const QDOC = "_citations", QCACHE = DEMO ? "pq-essai-citations" : "pq-citations";
+  // Citations d'origine (penseurs, films, proverbes de taverne écrits pour l'appli), tant que l'utilisateur n'a pas sa propre liste
+  const QUOTES0 = [{"t":"Je pense, donc je suis.","a":"Descartes","o":"Discours de la méthode (1637)"},{"t":"Une vie sans examen ne vaut pas la peine d'être vécue.","a":"Socrate","o":"Platon, Apologie de Socrate","p":"Socrate, dans le dialogue de Platon"},{"t":"L'étonnement est le commencement de la philosophie.","a":"Platon","o":"Théétète"},{"t":"Une hirondelle ne fait pas le printemps.","a":"Aristote","o":"Éthique à Nicomaque, I"},{"t":"L'homme est par nature un animal politique.","a":"Aristote","o":"Politique, I"},{"t":"On ne se baigne jamais deux fois dans le même fleuve.","a":"Héraclite","o":"Fragments"},{"t":"La mort n'est rien pour nous.","a":"Épicure","o":"Lettre à Ménécée"},{"t":"Ce qui trouble les hommes, ce ne sont pas les choses, mais les jugements qu'ils portent sur les choses.","a":"Épictète","o":"Manuel, V"},{"t":"Il y a ce qui dépend de nous, et ce qui ne dépend pas de nous.","a":"Épictète","o":"Manuel, I"},{"t":"Ce n'est pas que nous ayons peu de temps, c'est que nous en perdons beaucoup.","a":"Sénèque","o":"De la brièveté de la vie, I"},{"t":"Pendant qu'on la remet à plus tard, la vie passe.","a":"Sénèque","o":"Lettres à Lucilius, 1"},{"t":"Ne te conduis pas comme si tu devais vivre dix mille ans.","a":"Marc Aurèle","o":"Pensées pour moi-même, IV, 17"},{"t":"Cueille le jour, et ne crois pas au lendemain.","a":"Horace","o":"Odes, I, 11 (« Carpe diem »)"},{"t":"Aime, et fais ce que tu veux.","a":"Saint Augustin","o":"Commentaire de la première épître de Jean, VII"},{"t":"Nous sommes des nains juchés sur des épaules de géants.","a":"Bernard de Chartres","o":"Rapporté par Jean de Salisbury, Metalogicon (1159)"},{"t":"Un voyage de mille lieues commence par un premier pas.","a":"Lao-tseu","o":"Tao-tö-king, 64"},{"t":"Apprendre sans réfléchir est vain ; réfléchir sans apprendre est dangereux.","a":"Confucius","o":"Entretiens, II, 15"},{"t":"Savoir ce que l'on sait, et savoir que l'on ne sait pas ce que l'on ne sait pas : voilà le vrai savoir.","a":"Confucius","o":"Entretiens, II, 17"},{"t":"Que sais-je ?","a":"Montaigne","o":"Essais, II, 12"},{"t":"Philosopher, c'est apprendre à mourir.","a":"Montaigne","o":"Essais, I, 20"},{"t":"Parce que c'était lui, parce que c'était moi.","a":"Montaigne","o":"Essais, I, 28"},{"t":"Le cœur a ses raisons que la raison ne connaît point.","a":"Pascal","o":"Pensées (1670)"},{"t":"L'homme n'est qu'un roseau, le plus faible de la nature ; mais c'est un roseau pensant.","a":"Pascal","o":"Pensées (1670)"},{"t":"Rien ne sert de courir ; il faut partir à point.","a":"La Fontaine","o":"Fables, « Le Lièvre et la Tortue » (1668)"},{"t":"Nous avons tous assez de force pour supporter les maux d'autrui.","a":"La Rochefoucauld","o":"Maximes, 19 (1665)"},{"t":"Qui vit sans folie n'est pas si sage qu'il croit.","a":"La Rochefoucauld","o":"Maximes, 209 (1665)"},{"t":"Tout ce qui est précieux est aussi difficile que rare.","a":"Spinoza","o":"Éthique, V, proposition 42, scolie (1677)"},{"t":"Ne pas railler, ne pas déplorer, ne pas détester, mais comprendre.","a":"Spinoza","o":"Traité politique, I, 4 (1677)"},{"t":"Pour qu'on ne puisse abuser du pouvoir, il faut que, par la disposition des choses, le pouvoir arrête le pouvoir.","a":"Montesquieu","o":"De l'esprit des lois, XI, 4 (1748)"},{"t":"Il faut cultiver notre jardin.","a":"Voltaire","o":"Candide, ch. 30 (1759)","p":"Candide"},{"t":"Le travail éloigne de nous trois grands maux : l'ennui, le vice et le besoin.","a":"Voltaire","o":"Candide, ch. 30 (1759)","p":"le vieillard turc"},{"t":"Le doute n'est pas un état bien agréable, mais l'assurance est un état ridicule.","a":"Voltaire","o":"Lettre à Frédéric II (1770)"},{"t":"La raison est, et ne doit être, que l'esclave des passions.","a":"Hume","o":"Traité de la nature humaine, II, 3, 3 (1739)"},{"t":"L'homme est né libre, et partout il est dans les fers.","a":"Rousseau","o":"Du contrat social, I, 1 (1762)"},{"t":"Aie le courage de te servir de ton propre entendement.","a":"Kant","o":"Qu'est-ce que les Lumières ? (1784) (« Sapere aude »)"},{"t":"Le ciel étoilé au-dessus de moi et la loi morale en moi.","a":"Kant","o":"Critique de la raison pratique, conclusion (1788)"},{"t":"Rien de grand ne s'est accompli dans le monde sans passion.","a":"Hegel","o":"Leçons sur la philosophie de l'histoire"},{"t":"La vie ne peut être comprise qu'en regardant en arrière ; mais elle doit être vécue en regardant en avant.","a":"Kierkegaard","o":"Journal (1843)"},{"t":"Les philosophes n'ont fait qu'interpréter le monde de différentes manières ; ce qui importe, c'est de le transformer.","a":"Marx","o":"Thèses sur Feuerbach, XI (1845)"},{"t":"Ce qui ne me tue pas me rend plus fort.","a":"Nietzsche","o":"Crépuscule des idoles (1888)"},{"t":"Sans la musique, la vie serait une erreur.","a":"Nietzsche","o":"Crépuscule des idoles (1888)"},{"t":"Le pessimisme est d'humeur ; l'optimisme est de volonté.","a":"Alain","o":"Propos sur le bonheur (1928)"},{"t":"Les limites de mon langage signifient les limites de mon monde.","a":"Wittgenstein","o":"Tractatus logico-philosophicus, 5.6 (1921)"},{"t":"L'enfer, c'est les autres.","a":"Sartre","o":"Huis clos (1944)","p":"Garcin"},{"t":"On ne naît pas femme : on le devient.","a":"Simone de Beauvoir","o":"Le Deuxième Sexe (1949)"},{"t":"Il faut imaginer Sisyphe heureux.","a":"Camus","o":"Le Mythe de Sisyphe (1942)"},{"t":"L'attention est la forme la plus rare et la plus pure de la générosité.","a":"Simone Weil","o":"Lettre à Joë Bousquet (1942)"},{"t":"Dans les champs de l'observation, le hasard ne favorise que les esprits préparés.","a":"Pasteur","o":"Discours à la faculté de Lille (1854)"},{"t":"La vie, c'est comme une bicyclette : il faut avancer pour ne pas perdre l'équilibre.","a":"Einstein","o":"Lettre à son fils Eduard (1930)"},{"t":"On ne voit bien qu'avec le cœur. L'essentiel est invisible pour les yeux.","a":"Saint-Exupéry","o":"Le Petit Prince (1943)","p":"le renard"},{"t":"Les cons, ça ose tout. C'est même à ça qu'on les reconnaît.","a":"Les Tontons flingueurs (1963)","p":"Fernand Naudin (Lino Ventura)"},{"t":"Faut reconnaître, c'est du brutal !","a":"Les Tontons flingueurs (1963)"},{"t":"Deux intellectuels assis vont moins loin qu'une brute qui marche.","a":"Un taxi pour Tobrouk (1961)","p":"Théo Dumas (Lino Ventura)"},{"t":"Quand les types de 130 kilos disent certaines choses, ceux de 60 kilos les écoutent.","a":"Cent mille dollars au soleil (1964)"},{"t":"Le jour où on mettra les cons sur orbite, t'as pas fini de tourner.","a":"Le Pacha (1968)","p":"le commissaire Joss (Jean Gabin)"},{"t":"Atmosphère, atmosphère ! Est-ce que j'ai une gueule d'atmosphère ?","a":"Hôtel du Nord (1938)","p":"Raymonde (Arletty)"},{"t":"Moi, j'ai dit bizarre ? Comme c'est bizarre…","a":"Drôle de drame (1937)","p":"Irwin Molyneux (Michel Simon)"},{"t":"T'as d'beaux yeux, tu sais. — Embrassez-moi.","a":"Le Quai des brumes (1938)","p":"Jean (Jean Gabin), puis Nelly (Michèle Morgan)"},{"t":"Il n'y a pas d'hélice, hélas. — C'est là qu'est l'os.","a":"La Grande Vadrouille (1966)","p":"Stanislas Lefort (Louis de Funès), puis Augustin Bouvet (Bourvil)"},{"t":"Ben maintenant, elle va marcher beaucoup moins bien, forcément !","a":"Le Corniaud (1965)","p":"Antoine Maréchal (Bourvil)"},{"t":"Oublie que t'as aucune chance, vas-y, fonce ! On sait jamais !","a":"Les Bronzés font du ski (1979)","p":"Jean-Claude Dusse (Michel Blanc)"},{"t":"Que trépasse si je faiblis !","a":"Les Visiteurs (1993)","p":"Godefroy de Montmirail (Jean Reno)"},{"t":"Il s'appelle Juste Leblanc. — Ah bon, il n'a pas de prénom ?","a":"Le Dîner de cons (1998)","p":"François Pignon (Jacques Villeret), puis Pierre Brochant (Thierry Lhermitte)"},{"t":"Barrez-vous, cons de mimes !","a":"La Cité de la peur (1994)"},{"t":"Jusqu'ici tout va bien… Mais l'important, c'est pas la chute, c'est l'atterrissage.","a":"La Haine (1995)","p":"Hubert (Hubert Koundé), en voix off"},{"t":"C'est une bonne situation, ça, scribe ?","a":"Astérix et Obélix : Mission Cléopâtre (2002)","p":"Otis (Édouard Baer)"},{"t":"Comment est votre blanquette ?","a":"OSS 117 : Le Caire, nid d'espions (2006)","p":"Hubert Bonisseur de La Bath (Jean Dujardin)"},{"t":"Que la Force soit avec toi.","a":"La Guerre des étoiles (1977)","p":"Han Solo à Luke (réplique reprise par d'autres)"},{"t":"Non, je suis ton père.","a":"L'Empire contre-attaque (1980)","p":"Dark Vador"},{"t":"Fais-le, ou ne le fais pas. Il n'y a pas d'essai.","a":"L'Empire contre-attaque (1980)","p":"Yoda"},{"t":"Je reviendrai.","a":"Terminator (1984)","p":"le Terminator (Arnold Schwarzenegger)"},{"t":"Hasta la vista, baby.","a":"Terminator 2 : Le Jugement dernier (1991)","p":"le Terminator (Arnold Schwarzenegger)"},{"t":"Houston, nous avons un problème.","a":"Apollo 13 (1995)","p":"Jim Lovell (Tom Hanks)"},{"t":"Vous ne passerez pas !","a":"Le Seigneur des anneaux : La Communauté de l'anneau (2001)","p":"Gandalf (Ian McKellen)"},{"t":"Tout ce que nous avons à décider, c'est ce que nous devons faire du temps qui nous est imparti.","a":"Le Seigneur des anneaux : La Communauté de l'anneau (2001)","p":"Gandalf (Ian McKellen)"},{"t":"Mon précieux…","a":"Le Seigneur des anneaux : Les Deux Tours (2002)","p":"Gollum (Andy Serkis)"},{"t":"Maman disait toujours : la vie, c'est comme une boîte de chocolats, on ne sait jamais sur quoi on va tomber.","a":"Forrest Gump (1994)","p":"Forrest Gump (Tom Hanks)"},{"t":"Je vais lui faire une offre qu'il ne pourra pas refuser.","a":"Le Parrain (1972)","p":"Vito Corleone (Marlon Brando)"},{"t":"Après tout, demain est un autre jour.","a":"Autant en emporte le vent (1939)","p":"Scarlett O'Hara (Vivien Leigh)"},{"t":"Je crois que c'est le début d'une belle amitié.","a":"Casablanca (1942)","p":"Rick Blaine (Humphrey Bogart)"},{"t":"Personne n'est parfait.","a":"Certains l'aiment chaud (1959)","p":"Osgood Fielding III (Joe E. Brown)"},{"t":"Bienvenue dans le monde réel.","a":"Matrix (1999)","p":"Morpheus (Laurence Fishburne)"},{"t":"Carpe diem. Cueillez le jour, les gars. Rendez vos vies extraordinaires.","a":"Le Cercle des poètes disparus (1989)","p":"John Keating (Robin Williams)"},{"t":"Il va nous falloir un plus gros bateau.","a":"Les Dents de la mer (1975)","p":"Martin Brody (Roy Scheider)"},{"t":"Vers l'infini et au-delà !","a":"Toy Story (1995)","p":"Buzz l'Éclair"},{"t":"Souviens-toi de qui tu es.","a":"Le Roi lion (1994)","p":"Mufasa"},{"t":"Pourquoi tombons-nous ? Pour mieux apprendre à nous relever.","a":"Batman Begins (2005)","p":"Thomas Wayne, le père de Bruce"},{"t":"Un grand pouvoir implique de grandes responsabilités.","a":"Spider-Man (2002)","p":"Oncle Ben (Cliff Robertson)"},{"t":"La première règle du Fight Club est : il est interdit de parler du Fight Club.","a":"Fight Club (1999)","p":"Tyler Durden (Brad Pitt)"},{"t":"Le plus grand tour que le diable ait réussi, c'est de faire croire à tout le monde qu'il n'existait pas.","a":"Usual Suspects (1995)","p":"Verbal Kint (Kevin Spacey)"},{"t":"Si tu le construis, il viendra.","a":"Jusqu'au bout du rêve (1989)","p":"une voix mystérieuse"},{"t":"Des routes ? Là où on va, on n'a pas besoin de routes.","a":"Retour vers le futur (1985)","p":"Doc Brown (Christopher Lloyd)"},{"t":"Des serpents… Pourquoi faut-il que ce soit des serpents ?","a":"Les Aventuriers de l'arche perdue (1981)","p":"Indiana Jones (Harrison Ford)"},{"t":"Le monde se divise en deux catégories : ceux qui ont un pistolet chargé et ceux qui creusent. Toi, tu creuses.","a":"Le Bon, la Brute et le Truand (1966)","p":"Blondin, « le Bon » (Clint Eastwood)"},{"t":"E.T. téléphone maison.","a":"E.T. l'extra-terrestre (1982)","p":"E.T."},{"t":"C'est pas la force de frapper qui compte, c'est la force d'encaisser et de continuer à avancer.","a":"Rocky Balboa (2006)","p":"Rocky Balboa (Sylvester Stallone)"},{"t":"Ce que l'on fait dans la vie résonne dans l'éternité.","a":"Gladiator (2000)","p":"Maximus (Russell Crowe)"},{"t":"Continue de nager.","a":"Le Monde de Nemo (2003)","p":"Dory"},{"t":"La vie trouve toujours un chemin.","a":"Jurassic Park (1993)","p":"Ian Malcolm (Jeff Goldblum)"},{"t":"Je suis désolé, Dave. Je crains de ne pas pouvoir faire ça.","a":"2001 : l'Odyssée de l'espace (1968)","p":"HAL 9000"},{"t":"Quête remise à demain, dragon qui grossit.","a":"Proverbe de taverne"},{"t":"Chope vide ne raconte pas d'exploit.","a":"Proverbe de taverne"},{"t":"Qui part sans carte revient avec des histoires.","a":"Proverbe de taverne"},{"t":"Le héros dort mieux la bourse pleine et les bottes sèches.","a":"Proverbe de taverne"},{"t":"Une tâche accomplie vaut deux quêtes promises.","a":"Proverbe de taverne"},{"t":"L'aubergiste sait tout, mais il fait payer.","a":"Proverbe de taverne"},{"t":"Petit pas sur la route, grand pas dans la légende.","a":"Proverbe de taverne"},{"t":"Avant la gloire, la vaisselle.","a":"Proverbe de taverne"},{"t":"On ne range pas sa chambre avec une épée.","a":"Proverbe de taverne"},{"t":"Qui court après deux lièvres rentre bredouille et en sueur.","a":"Proverbe de taverne"},{"t":"Le parchemin le plus lourd est celui qu'on n'a pas encore ouvert.","a":"Proverbe de taverne"},{"t":"Mieux vaut un âne qui avance qu'un destrier qui dort.","a":"Proverbe de taverne"},{"t":"À chaque jour sa corvée, à chaque soir sa chope.","a":"Proverbe de taverne"},{"t":"L'or brille, mais le cuivre paie la soupe.","a":"Proverbe de taverne"},{"t":"Le courage, c'est de commencer. La sagesse, c'est de finir.","a":"Proverbe de taverne"},{"t":"Le barde chante les victoires, jamais les lessives.","a":"Proverbe de taverne"},{"t":"Taverne pleine, quêtes vides.","a":"Proverbe de taverne"},{"t":"On reconnaît le héros à ses ampoules, pas à son épée.","a":"Proverbe de taverne"},{"t":"Le temps passé à se plaindre ne remplit pas la besace.","a":"Proverbe de taverne"},{"t":"Le dragon n'attend pas que tu sois prêt.","a":"Proverbe de taverne"},{"t":"Rien ne sert de galoper, il faut partir à point.","a":"Proverbe de taverne"},{"t":"Celui qui coche une case dort comme un roi.","a":"Proverbe de taverne"},{"t":"Une bourse se remplit pièce à pièce, une légende quête à quête.","a":"Proverbe de taverne"},{"t":"Mieux vaut une quête facile accomplie qu'une quête épique oubliée.","a":"Proverbe de taverne"},{"t":"Les murs de la taverne ont des oreilles, et les tonneaux une mémoire.","a":"Proverbe de taverne"},{"t":"Le chevalier fatigué trouve toujours un tabouret.","a":"Proverbe de taverne"},{"t":"Bouclier rouillé, héros rouillé.","a":"Proverbe de taverne"},{"t":"Qui sème des quêtes récolte des pièces.","a":"Proverbe de taverne"},{"t":"La lanterne éclaire le chemin, pas la motivation.","a":"Proverbe de taverne"},{"t":"Toute grande aventure commence par « bon, allez ».","a":"Proverbe de taverne"},{"t":"Ne compte pas tes pièces avant d'avoir vaincu le gobelin.","a":"Proverbe de taverne"},{"t":"Même la légende a commencé apprentie.","a":"Proverbe de taverne"},{"t":"L'épée au fourreau ne coupe pas le pain.","a":"Proverbe de taverne"},{"t":"On ne part pas en quête le ventre vide.","a":"Proverbe de taverne"},{"t":"Les bottes neuves font les longues routes courtes.","a":"Proverbe de taverne"},{"t":"Le fainéant trouve dix chemins, le héros n'en prend qu'un.","a":"Proverbe de taverne"},{"t":"Celui qui range son grimoire le retrouve.","a":"Proverbe de taverne"},{"t":"La quête oubliée revient toujours, et avec des intérêts.","a":"Proverbe de taverne"},{"t":"Une chope partagée, c'est une alliance de scellée.","a":"Proverbe de taverne"},{"t":"Trop de cartes et l'on ne part jamais.","a":"Proverbe de taverne"},{"t":"Qui crie victoire trop tôt finit au fond du puits.","a":"Proverbe de taverne"},{"t":"Le crâne de la difficulté ne mord que ceux qui hésitent.","a":"Proverbe de taverne"},{"t":"Chaque pièce a deux faces : la peine et la récompense.","a":"Proverbe de taverne"},{"t":"Le meilleur moment pour partir, c'était hier. Le second, c'est maintenant.","a":"Proverbe de taverne"},{"t":"Un héros sans liste est un héros perdu.","a":"Proverbe de taverne"},{"t":"Les héros passent, l'aubergiste reste.","a":"Proverbe de taverne"},{"t":"Parchemin bien rangé, esprit bien gardé.","a":"Proverbe de taverne"},{"t":"La patience est une épée qu'on aiguise longtemps.","a":"Proverbe de taverne"},{"t":"Plus la colline est haute, meilleure est la bière en haut.","a":"Proverbe de taverne"},{"t":"Le soir venu, on compte les quêtes, pas les heures.","a":"Proverbe de taverne"}];
+  let quotes = null; try { quotes = JSON.parse(localStorage.getItem(QCACHE)||"null"); } catch(e){}
+  if(!Array.isArray(quotes)) quotes = QUOTES0.slice();
+  function setQuotes(l){ if(!Array.isArray(l)) l = QUOTES0.slice(); quotes = l; try { localStorage.setItem(QCACHE, JSON.stringify(l)); } catch(e){} const n = $("#btnQuotes"); if(n) n.textContent = `Citations (${l.length})`; }
+  // ---------- Répliques de l'âne (modifiables dans Profil, document _repliques ; sinon celles d'origine) ----------
+  const ANE0 = ["C'est encore loin ?", "J'suis pas payé pour ça…", "Encore une quête…", "Mes sabots, mes pauvres sabots…", "On fait une pause ?", "Qui c'est qui porte, hein ?", "J'avais dit : pas de bagages !", "Je suis un âne, pas un destrier !", "Elle est quand, ma retraite ?", "Ça sent l'auberge par là…", "Un jour, je mordrai.", "Héros de mes deux…", "Et la carotte promise ?", "Vous avez vu mon dos ?", "Pourquoi c'est toujours moi qui porte ?", "Je vais finir en saucisson…", "Il est lourd, ce barda !", "La prochaine fois, prenez un cheval.", "J'ai pas signé pour ça.", "On aurait pu attendre demain…", "Encore à pied, évidemment.", "Mon grand-père était déjà âne. Pareil.", "Je sens plus mes oreilles.", "Un peu de foin, ce serait trop demander ?", "Vous savez lire une carte, au moins ?", "On est déjà passés par là, non ?", "Je réclame une augmentation en carottes.", "C'est la quête de trop.", "Les héros, ça marche jamais, hein.", "Ça monte, ça monte toujours…", "Pourquoi pas une quête au lit, pour une fois ?", "Mes jambes font des nœuds.", "Je porte la moitié de ta maison, là.", "Et si on rentrait à la taverne ?", "Sûr que c'est par là ?", "Je suis né fatigué.", "La bonne nouvelle : c'est bientôt fini. La mauvaise : non.", "Dur métier, bête de somme.", "Mon syndicat va entendre parler de ça.", "Têtu, moi ? Jamais.", "Encore une pierre dans mon sabot…", "J'ai mal à des endroits que je connaissais pas.", "Allez, encore un petit effort… pour toi.", "Je crois que j'ai vu un dragon. Ou un caillou.", "Un âne qui marche, c'est un âne qui râle.", "C'est quoi la récompense, pour moi ?", "Si c'est de l'or, je veux ma part.", "Vivement l'écurie.", "On aurait dû partir plus tôt.", "Ça sent la pluie. Évidemment.", "Je déteste l'aventure.", "Le dernier qui m'a fait ça, je l'ai mordu.", "Moi aussi j'ai des rêves, tu sais.", "Je voulais être licorne.", "Et pourquoi pas voler, tant qu'on y est ?", "Une pause, ou je m'assois ici.", "Je vais faire semblant d'être malade.", "Hi… non, rien.", "Qui a mis une enclume dans le sac ?", "J'ai faim. Depuis hier.", "Le chemin le plus long, comme d'hab.", "Tu marches, toi ? Ah non, c'est moi.", "C'est bon, je suis réveillé…", "Mes sabots méritent des vacances.", "Il paraît que les chevaux ont des coussins.", "Je compte mes pas. J'en suis à beaucoup.", "Je me plains, donc je suis.", "On arrive quand, exactement ?", "La gloire pour toi, les ampoules pour moi.", "Il fait trop chaud. Ou trop froid. Bref.", "Ça fait trois quêtes que j'ai pas vu de carotte.", "Je pourrais partir, tu sais. Je pourrais.", "Tu me dois une bière.", "Encore un pas, encore une plainte.", "Dans une autre vie, j'étais chat.", "Ce sac fait un bruit bizarre…", "Pas de panique. Enfin, pas trop.", "J'ai entendu un loup. Je dis ça, je dis rien.", "Je marche, mais je proteste.", "Vous n'auriez pas une charrette ?", "Si je tombe, tu me portes.", "Pourquoi les quêtes sont toujours loin ?", "Ça, c'est au-dessus de mes forces. Littéralement.", "J'ai le moral dans les sabots.", "On est perdus. Je le sens.", "Un jour, j'écrirai mes mémoires.", "J'adore ce boulot. C'est faux.", "Encore toi et tes idées…", "Et si on faisait demi-tour ?", "La route, la route, toujours la route.", "Promis, c'est ma dernière quête. Comme hier.", "Laisse-moi deviner : pas de pause ?", "Ma mère disait : méfie-toi des héros.", "Doucement, j'ai plus vingt ans.", "À bout de souffle. Et de patience.", "Un trou ! Non, deux trous !", "Je veux mon avocat.", "On s'arrête à la prochaine auberge, hein ?", "Tant pis, j'y vais. Mais je boude.", "Vas-y, toi, je te regarde."];
+  const RDOC = "_repliques", RCACHE = DEMO ? "pq-essai-repliques" : "pq-repliques";
+  let repliques = null; try { repliques = JSON.parse(localStorage.getItem(RCACHE)||"null"); } catch(e){}
+  function setRepliques(l){ repliques = Array.isArray(l) ? l : ANE0.slice(); try { localStorage.setItem(RCACHE, JSON.stringify(repliques)); } catch(e){} const n = $("#btnRepl"); if(n) n.textContent = `Répliques de l'âne (${repliques.length})`; }
+  async function saveRepliques(l){ setRepliques(l); if(col && !local){ try { await col.doc(RDOC).set({liste:l, maj:today()}); } catch(e){ banner("Enregistrement des répliques refusé : "+(e&&e.message||e)); } } }
+  // ---------- Réserve privée : copie des citations de Pérusse gardée dans le compte (document _reserve, jamais dans le dépôt) ----------
+  const PDOC = "_reserve", PCACHE = DEMO ? "pq-essai-reserve" : "pq-reserve";
+  let reserve = []; try { reserve = JSON.parse(localStorage.getItem(PCACHE)||"[]"); if(!Array.isArray(reserve)) reserve = []; } catch(e){ reserve = []; }
+  const isPer = x => typeof x==="string" || (x && typeof x==="object" && x.a==="François Pérusse");
+  function setReserve(l){ reserve = Array.isArray(l) ? l : []; try { localStorage.setItem(PCACHE, JSON.stringify(reserve)); } catch(e){} const b = $("#btnPer"); if(b){ b.hidden = !reserve.length; b.textContent = `Ajouter les citations de Pérusse (${reserve.length})`; } }
+  // Toute citation de Pérusse présente dans la liste est recopiée dans la réserve (une seule fois)
+  async function keepReserve(){
+    const have = new Set(reserve.map(qText)), add = quotes.filter(x => isPer(x) && !have.has(qText(x))); if(!add.length) return;
+    const l = reserve.concat(add); setReserve(l);
+    if(col && !local){ try { await col.doc(PDOC).set({liste:l, maj:today()}); } catch(e){ banner("Enregistrement de la réserve refusé : "+(e&&e.message||e)); } } }
+  // ---------- Tirage sans répétition : toutes les citations (et répliques) passent une fois avant de reboucler ----------
+  // Déjà vues gardées dans le compte (document _vu), pour que ça suive l'utilisateur d'un appareil à l'autre
+  const VDOC = "_vu", VCACHE = DEMO ? "pq-essai-vu" : "pq-vu";
+  let vu = {cit:[], ane:[]};
+  function setVu(d){ vu = {cit: Array.isArray(d&&d.cit) ? d.cit : [], ane: Array.isArray(d&&d.ane) ? d.ane : []}; try { localStorage.setItem(VCACHE, JSON.stringify(vu)); } catch(e){} }
+  try { setVu(JSON.parse(localStorage.getItem(VCACHE)||"null")); } catch(e){ setVu(null); }
+  function draw(kind, pool){
+    const seen = new Set(vu[kind]); let left = pool.filter(x => !seen.has(qText(x)));
+    if(!left.length){ const last = vu[kind][vu[kind].length-1]; vu[kind] = []; left = pool.filter(x => qText(x)!==last); if(!left.length) left = pool; }
+    const x = left[Math.floor(Math.random()*left.length)];
+    setVu(Object.assign({}, vu, {[kind]: vu[kind].concat(qText(x))}));
+    if(col && !local){ Promise.resolve().then(()=>col.doc(VDOC).set(vu)).catch(()=>{}); }
+    return x;
+  }
+  // ---------- Barème des pièces (Profil) ----------
+  const BDOC = "_bareme", BCACHE = DEMO ? "pq-essai-bareme" : "pq-bareme";
+  const okNum = (v, ch) => typeof v==="number" && ch.includes(v);
+  function setBareme(d){
+    const rv = Object.assign({}, REWV0), dm = Object.assign({}, DIFM0);
+    if(d && typeof d==="object"){ Object.keys(rv).forEach(k=>{ if(d.rew && okNum(d.rew[k], REWV_CH)) rv[k]=d.rew[k]; }); Object.keys(dm).forEach(k=>{ if(d.dif && okNum(d.dif[k], DIFM_CH)) dm[k]=d.dif[k]; }); }
+    REWV = rv; DIFM = dm;
+    try { if(d) localStorage.setItem(BCACHE, JSON.stringify({rew:rv, dif:dm})); else localStorage.removeItem(BCACHE); } catch(e){}
+  }
+  try { setBareme(JSON.parse(localStorage.getItem(BCACHE)||"null")); } catch(e){}
+  const numFr = v => String(v).replace(".", ",");
+  function bmRead(){ const rv = {}, dm = {}; $("#bm_rw").querySelectorAll("select").forEach(s=>rv[s.name]=+s.value); $("#bm_dif").querySelectorAll("select").forEach(s=>dm[s.name]=+s.value); return {rv, dm}; }
+  function bmGrid(){
+    const {rv, dm} = bmRead(), R = REW.filter(r=>r.id), D = DIF.filter(d=>d.id);
+    $("#bm_grid").innerHTML = `<span></span>${R.map(r=>`<span class="h">${coinH(r.id)}</span>`).join("")}` +
+      D.map(d=>`<span class="h">${esc(d.l)}</span>${R.map(r=>`<span class="v">${calcGain({recompense:r.id, difficulte:d.id}, rv, dm)}</span>`).join("")}`).join("");
+  }
+  function bmFill(rv, dm){
+    const sel = (name, v, ch, pre) => `<select name="${name}" aria-label="${name}">${ch.map(c=>`<option value="${c}"${c===v?" selected":""}>${pre}${numFr(c)}</option>`).join("")}</select>`;
+    $("#bm_rw").innerHTML = REW.filter(r=>r.id).map(r=>`<tr><th>${coinH(r.id)}${esc(r.l)}</th><td>${sel(r.id, rv[r.id], REWV_CH, "")}</td></tr>`).join("");
+    $("#bm_dif").innerHTML = DIF.filter(d=>d.id).map(d=>`<tr><th>${esc(d.l)}</th><td>${sel(d.id, dm[d.id], DIFM_CH, "×")}</td></tr>`).join("");
+    bmGrid();
+  }
+  $("#btnBar").addEventListener("click", ()=>{ closePops(); bmFill(REWV, DIFM); $("#bm_msg").textContent = ""; $("#bm").hidden = false; $("#bm_rw select").focus({preventScroll:true}); });
+  $("#bm").addEventListener("change", bmGrid);
+  $("#bm_def").addEventListener("click", ()=>{ bmFill(REWV0, DIFM0); $("#bm_msg").textContent = "Valeurs d'origine remises : enregistre pour les garder."; });
+  const bmClose = () => { $("#bm").hidden = true; };
+  $("#bm_x").addEventListener("click", bmClose); $("#bm_no").addEventListener("click", bmClose);
+  $("#bm").addEventListener("click", e=>{ if(e.target.id==="bm") bmClose(); });
+  document.addEventListener("keydown", e=>{ if(e.key==="Escape" && !$("#bm").hidden) bmClose(); });
+  $("#bm_ok").addEventListener("click", async ()=>{
+    const {rv, dm} = bmRead(), d = {rew:rv, dif:dm, maj:today()};
+    setBareme(d); bmClose(); render(); toast("Barème enregistré");
+    if(col && !local){ try { await col.doc(BDOC).set(d); } catch(e){ banner("Enregistrement du barème refusé : "+(e&&e.message||e)); } }
+  });
+  async function saveQuotes(l){ setQuotes(l); keepReserve(); if(col && !local){ try { await col.doc(QDOC).set({liste:l, off:qOff, maj:today()}); } catch(e){ banner("Enregistrement des citations refusé : "+(e&&e.message||e)); } } }
   // Une citation est soit un texte (ancien format, signé François Pérusse), soit {t: texte, a: auteur ou film}
   const qText = x => typeof x==="string" ? x : (x&&x.t)||"", qAuthor = x => (x&&typeof x==="object"&&x.a) || "François Pérusse";
   // Ligne de source (œuvre · personnage), seulement ce qui est connu
   const qSrc = x => x&&typeof x==="object" ? [x.o, x.p].filter(Boolean).join(" · ") : "";
+  // Types de citations : donné par le champ k, sinon déduit de l'auteur
+  const QTYPES = [["penseurs","Grands penseurs"],["films","Films cultes"],["taverne","Proverbes de taverne"],["perusse","François Pérusse"],["autres","Autres"]];
+  const qType = x => { if(x && typeof x==="object" && x.k) return x.k; if(isPer(x)) return "perusse"; const a = (x&&x.a)||""; if(a==="Proverbe de taverne") return "taverne"; if(/\(\d{4}\)\s*$/.test(a)) return "films"; return "penseurs"; };
+  const qTypeOf = lab => { const f = fold(String(lab||"").trim()); const t = QTYPES.find(([k,l]) => fold(l)===f || k===f); return t ? t[0] : ""; };
+  // Types écartés du tirage (gardés avec la liste, dans le document _citations)
+  let qOff = []; try { qOff = JSON.parse(localStorage.getItem(QCACHE+"-off")||"[]"); if(!Array.isArray(qOff)) qOff = []; } catch(e){ qOff = []; }
+  function setOff(l){ qOff = Array.isArray(l) ? l : []; try { localStorage.setItem(QCACHE+"-off", JSON.stringify(qOff)); } catch(e){} }
   // Garde d'une case ce qui est sûr : on retire les morceaux « à vérifier », « ? » ou un simple tiret
   const known = v => String(v||"").replace(/\s+/g," ").trim().split(/\s+—\s+/).filter(x => x && !/v[ée]rifier|\s\?$/i.test(x) && !/^[—–-]$/.test(x)).join(" — ");
   const cleanQ = t => String(t||"").replace(/\s+/g," ").trim().replace(/^[«"“\s]+|[»"”\s]+$/g,"").trim();
@@ -1343,49 +1541,81 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
     const ss = z["xl/sharedStrings.xml"] ? [...P(z["xl/sharedStrings.xml"]).getElementsByTagName("si")].map(si=>[...si.getElementsByTagName("t")].map(t=>t.textContent).join("")) : [];
     const res = [];
     Object.keys(z).filter(k=>k.includes("worksheets")).sort().forEach(k=>{
-      let colQ = null, colA = null, colO = null, colP = null;
+      let colQ = null, colA = null, colO = null, colP = null, colK = null;
       [...P(z[k]).getElementsByTagName("row")].forEach(r=>{
-        let q = "", a = "", o = "", pe = "";
+        let q = "", a = "", o = "", pe = "", k = "";
         [...r.getElementsByTagName("c")].forEach(c=>{
           const ref = c.getAttribute("r")||"", colL = ref.replace(/\d+/g,""), t = c.getAttribute("t");
           const vEl = c.getElementsByTagName("v")[0], txt = t==="s" ? (ss[+(vEl&&vEl.textContent)]||"") : t==="inlineStr" ? [...c.getElementsByTagName("t")].map(x=>x.textContent).join("") : (vEl?vEl.textContent:"");
-          if(r.getAttribute("r")==="1"){ if(txt.length<60){ if(colQ===null && /citation/i.test(txt)) colQ = colL; else if(colA===null && /auteur|film/i.test(txt)) colA = colL; else if(colO===null && /œuvre|oeuvre/i.test(txt)) colO = colL; else if(colP===null && /personnage/i.test(txt)) colP = colL; } return; }
-          if(colL===colQ) q = cleanQ(txt); else if(colL===colA) a = String(txt||"").replace(/\s+/g," ").trim(); else if(colL===colO) o = known(txt); else if(colL===colP) pe = known(txt);
+          if(r.getAttribute("r")==="1"){ if(txt.length<60){ if(colQ===null && /citation|r[ée]plique/i.test(txt)) colQ = colL; else if(colA===null && /auteur|film/i.test(txt)) colA = colL; else if(colO===null && /œuvre|oeuvre/i.test(txt)) colO = colL; else if(colP===null && /personnage/i.test(txt)) colP = colL; else if(colK===null && /^type/i.test(txt)) colK = colL; } return; }
+          if(colL===colQ) q = cleanQ(txt); else if(colL===colA) a = String(txt||"").replace(/\s+/g," ").trim(); else if(colL===colO) o = known(txt); else if(colL===colP) pe = known(txt); else if(colL===colK) k = qTypeOf(txt);
         });
         // Une citation avec son auteur (ou son film) s'enregistre {t, a} ; sans auteur, en simple texte comme avant
-        if(colQ!==null && q){ const e = {t:q}; if(a) e.a = a; if(o) e.o = o; if(pe) e.p = pe; res.push(Object.keys(e).length>1 ? e : q); }
+        if(colQ!==null && q){ const e = {t:q}; if(a) e.a = a; if(o) e.o = o; if(pe) e.p = pe; if(k && k!==qType(Object.assign({}, e))) e.k = k; res.push(Object.keys(e).length>1 ? e : q); }
       });
     });
     return res;
   }
+  // La même fenêtre gère les citations (qk "cit") et les répliques de l'âne (qk "ane")
+  let qk = "cit";
+  const ANE = () => qk==="ane", curL = () => ANE() ? repliques : quotes, saveCur = l => ANE() ? saveRepliques(l) : saveQuotes(l);
+  const W = (n) => ANE() ? (n>1 ? "répliques" : "réplique") : (n>1 ? "citations" : "citation");
   async function importQuotes(file, add){
     let l = [];
     if(/\.xlsx$/i.test(file.name)) l = await quotesFromXlsx(await file.arrayBuffer());
     else l = (await file.text()).split(/\r?\n/).map(cleanQ).filter(Boolean);
     const vu = new Set(); l = l.filter(x => { const t = qText(x); if(vu.has(t)) return false; vu.add(t); return true; });
-    if(!l.length) throw new Error("aucune citation trouvée (il faut une colonne dont l'en-tête contient « Citation », ou un .txt avec une citation par ligne)");
-    if(!add){ await saveQuotes(l); return {n:l.length, maj:0}; }
+    if(ANE()) l = l.map(qText);
+    if(!l.length) throw new Error(ANE() ? "aucune réplique trouvée (il faut une colonne dont l'en-tête contient « Réplique », ou un .txt avec une réplique par ligne)" : "aucune citation trouvée (il faut une colonne dont l'en-tête contient « Citation », ou un .txt avec une citation par ligne)");
+    if(!add){ await saveCur(l); return {n:l.length, maj:0}; }
+    const quotes = curL();
     // Ajout : on garde la liste actuelle, on ajoute les nouveaux textes et on complète l'auteur ou la source des citations déjà là
     const par = new Map(l.map(x => [qText(x), x])); let maj = 0;
     const liste = quotes.map(x => { const y = par.get(qText(x)); if(!y || typeof y!=="object") return x;
       const m = Object.assign(typeof x==="object" ? {...x} : {t:x}, y); if(JSON.stringify(m)!==JSON.stringify(x)){ maj++; return m; } return x; });
     const deja = new Set(quotes.map(qText)), neuves = l.filter(x => !deja.has(qText(x)));
-    if(neuves.length || maj) await saveQuotes(liste.concat(neuves)); return {n:neuves.length, maj};
+    if(neuves.length || maj) await saveCur(liste.concat(neuves)); return {n:neuves.length, maj};
   }
   let lastQ = "", quoteTimer = null;
-  setQuotes(quotes);
-  const qmCount = () => { $("#qm_n").textContent = quotes.length ? `${quotes.length} citations en réserve. Une s'affiche au hasard à chaque chronique accomplie.` : "Aucune citation pour l'instant."; };
-  $("#btnQuotes").addEventListener("click", ()=>{ qmCount(); $("#qm_msg").textContent = ""; $("#qm_q").value = ""; qeClose(); qmList(); $("#qm").hidden = false; $("#qm_q").focus({preventScroll:true}); });
+  setQuotes(quotes); setRepliques(repliques); setReserve(reserve); keepReserve();
+  $("#btnPer").addEventListener("click", async ()=>{ closePops();
+    const have = new Set(quotes.map(qText)), add = reserve.filter(x => !have.has(qText(x)));
+    if(!add.length){ toast("Les citations de Pérusse sont déjà toutes dans ta liste."); return; }
+    await saveQuotes(quotes.concat(add)); toast(`${add.length} citation${add.length>1?"s":""} de Pérusse ajoutée${add.length>1?"s":""}.`); });
+  const qmCount = () => { const n = curL().length; $("#qm_n").textContent = ANE() ? (n ? `${n} ${W(n)}. L'âne en dit une au hasard quand il part en route.` : "Aucune réplique : l'âne part en silence.") : n ? `${n} citations en réserve. Une s'affiche au hasard à chaque chronique accomplie.` : "Aucune citation pour l'instant."; };
+  function qmOpen(k){ qk = k; const a = ANE();
+    $("#qm_t").textContent = a ? "Répliques de l'âne" : "Citations";
+    $("#qm_q").placeholder = a ? "Chercher une réplique…" : "Chercher une citation, un auteur…"; $("#qm_q").setAttribute("aria-label", a ? "Chercher une réplique" : "Chercher une citation");
+    $("label[for=qe_t]").textContent = a ? "Réplique" : "Citation"; $("#qe_more").hidden = a;
+    $("#qm_help").textContent = a ? "Importe un .xlsx (colonne « Réplique ») ou un .txt (une réplique par ligne). L'export .xlsx se réimporte tel quel. Tes répliques restent dans tes données privées." : "Importe un .xlsx (colonne « Citation », et si présentes « Auteur » ou « Film », « Œuvre », « Personnage ») ou un .txt (une citation par ligne). L'export .xlsx se réimporte tel quel. Tes citations restent dans tes données privées.";
+    $("#qm_ma").textContent = `Ajouter aux ${W(2)} existantes`; $("#qm_mr").textContent = `Remplacer les ${W(2)} existantes`;
+    $("#qm_types").hidden = a; $("#qm_man").open = a; $("#qm_ms").textContent = a ? "Gérer les répliques" : `Gérer les citations (${quotes.length})`; if(!a) qmTypes();
+    const c = $("#qm_clear"); delete c.dataset.c; c.textContent = "Remettre celles d'origine";
+    qmCount(); $("#qm_msg").textContent = ""; $("#qm_q").value = ""; qeClose(); qmList(); $("#qm").hidden = false; $("#qm_q").focus({preventScroll:true}); }
+  $("#btnQuotes").addEventListener("click", ()=>qmOpen("cit"));
+  // Cases à cocher des types (seulement ceux qui ont des citations)
+  function qmTypes(){
+    const n = {}; quotes.forEach(x => { const t = qType(x); n[t] = (n[t]||0)+1; });
+    const l = QTYPES.filter(([k]) => n[k]);
+    $("#qm_tl").innerHTML = `<legend>Types de citations</legend>` + (l.length ? l.map(([k,lab]) => `<label><input type="checkbox" data-k="${k}"${qOff.includes(k)?"":" checked"}><span>${esc(lab)}</span><small>${n[k]}</small></label>`).join("") : `<span class="qhelp">Aucune citation pour l'instant.</span>`);
+    $("#qm_ms").textContent = `Gérer les citations (${quotes.length})`;
+  }
+  $("#qm_tl").addEventListener("change", async e=>{ const k = e.target.dataset.k; if(!k) return;
+    setOff(e.target.checked ? qOff.filter(x=>x!==k) : qOff.concat(k));
+    const on = $("#qm_tl").querySelectorAll("input:checked").length;
+    $("#qm_msg").textContent = on ? "" : "Aucun type coché : plus de citation après une chronique accomplie.";
+    await saveQuotes(quotes); });
+  $("#btnRepl").addEventListener("click", ()=>qmOpen("ane"));
   // Liste des citations : chercher, corriger, ajouter, supprimer
   let qeIdx = -1;
-  function qmList(){
-    const f = fold($("#qm_q").value.trim()), el = $("#qm_list");
-    const rows = quotes.map((x,i)=>[x,i]).filter(([x]) => !f || fold([qText(x), qAuthor(x), qSrc(x)].join(" ")).includes(f));
-    el.innerHTML = !quotes.length ? "" : rows.length ? rows.map(([x,i]) => `<button type="button" class="qit" role="listitem" data-i="${i}"><q>${esc(qText(x))}</q><small>${esc(qAuthor(x))}${qSrc(x) ? " · "+esc(qSrc(x)) : ""}</small></button>`).join("") : `<div class="qnone">Aucune citation ne correspond.</div>`;
+  function qmList(){ if(!ANE() && !$("#qm").hidden) qmTypes();
+    const f = fold($("#qm_q").value.trim()), el = $("#qm_list"), quotes = curL(), a = ANE();
+    const rows = quotes.map((x,i)=>[x,i]).filter(([x]) => !f || fold(a ? qText(x) : [qText(x), qAuthor(x), qSrc(x)].join(" ")).includes(f));
+    el.innerHTML = !quotes.length ? "" : rows.length ? rows.map(([x,i]) => `<button type="button" class="qit" role="listitem" data-i="${i}"><q>${esc(qText(x))}</q>${a ? "" : `<small>${esc(qAuthor(x))}${qSrc(x) ? " · "+esc(qSrc(x)) : ""}</small>`}</button>`).join("") : `<div class="qnone">Aucune ${W(1)} ne correspond.</div>`;
   }
   function qeOpen(i){
-    qeIdx = i; const x = i>=0 ? quotes[i] : null, o = x && typeof x==="object" ? x : {};
-    $("#qe_t").value = x ? qText(x) : ""; $("#qe_a").value = o.a||""; $("#qe_o").value = o.o||""; $("#qe_p").value = o.p||"";
+    qeIdx = i; const x = i>=0 ? curL()[i] : null, o = x && typeof x==="object" ? x : {};
+    $("#qe_t").value = x ? qText(x) : ""; $("#qe_a").value = o.a||""; $("#qe_o").value = o.o||""; $("#qe_p").value = o.p||""; $("#qe_k").innerHTML = `<option value="">${x ? "Auto ("+esc((QTYPES.find(t=>t[0]===qType(Object.assign({}, o, {k:""})))||[,""])[1])+")" : "Auto"}</option>` + QTYPES.map(([k,l]) => `<option value="${k}">${esc(l)}</option>`).join(""); $("#qe_k").value = o.k||"";
     $("#qe_del").hidden = i<0; delete $("#qe_del").dataset.c; $("#qe_del").textContent = "Supprimer";
     $("#qm_edit").hidden = false; $("#qm_list").hidden = true; $("#qe_t").focus();
   }
@@ -1396,14 +1626,15 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
   $("#qe_x").addEventListener("click", qeClose);
   $("#qm_edit").addEventListener("submit", async e=>{ e.preventDefault();
     const t = cleanQ($("#qe_t").value); if(!t){ $("#qe_t").focus(); return; }
-    const y = {t}; [["a","#qe_a"],["o","#qe_o"],["p","#qe_p"]].forEach(([k,id])=>{ const v = $(id).value.replace(/\s+/g," ").trim(); if(v) y[k] = v; });
-    const item = Object.keys(y).length>1 ? y : t, l = quotes.slice();
-    if(l.some((x,j) => j!==qeIdx && qText(x)===t)){ $("#qm_msg").textContent = "Cette citation est déjà dans ta liste."; return; }
+    const y = {t}; [["a","#qe_a"],["o","#qe_o"],["p","#qe_p"],["k","#qe_k"]].forEach(([k,id])=>{ const v = $(id).value.replace(/\s+/g," ").trim(); if(v) y[k] = v; });
+    if(ANE()) Object.keys(y).forEach(k => { if(k!=="t") delete y[k]; });
+    const item = Object.keys(y).length>1 ? y : t, l = curL().slice(), Wd = ANE() ? "Réplique" : "Citation";
+    if(l.some((x,j) => j!==qeIdx && qText(x)===t)){ $("#qm_msg").textContent = `Cette ${W(1)} est déjà dans ta liste.`; return; }
     if(qeIdx>=0) l[qeIdx] = item; else l.unshift(item);
-    await saveQuotes(l); $("#qm_msg").textContent = qeIdx>=0 ? "Citation corrigée." : "Citation ajoutée."; qeClose(); qmCount(); qmList(); });
+    await saveCur(l); $("#qm_msg").textContent = qeIdx>=0 ? Wd+" corrigée." : Wd+" ajoutée."; qeClose(); qmCount(); qmList(); });
   $("#qe_del").addEventListener("click", async e=>{ const b = e.currentTarget; if(qeIdx<0) return;
     if(!b.dataset.c){ b.dataset.c = "1"; b.textContent = "Confirmer la suppression"; return; }
-    const l = quotes.slice(); l.splice(qeIdx,1); await saveQuotes(l); $("#qm_msg").textContent = "Citation supprimée."; qeClose(); qmCount(); qmList(); });
+    const l = curL().slice(); l.splice(qeIdx,1); await saveCur(l); $("#qm_msg").textContent = (ANE() ? "Réplique" : "Citation")+" supprimée."; qeClose(); qmCount(); qmList(); });
   // Export .xlsx sans bibliothèque (zip non compressé), réimportable tel quel
   function crc32(u8){ let c, crc = -1; for(let i=0;i<u8.length;i++){ c = (crc ^ u8[i]) & 255; for(let k=0;k<8;k++) c = c & 1 ? (c>>>1) ^ 0xEDB88320 : c>>>1; crc = (crc>>>8) ^ c; } return (crc ^ -1)>>>0; }
   function zipStore(files){
@@ -1422,19 +1653,19 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
   function quotesXlsx(){
     const X = v => String(v||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,"");
     const cell = (col,r,v) => `<c r="${col}${r}" t="inlineStr"><is><t xml:space="preserve">${X(v)}</t></is></c>`;
-    const rows = [["Citation","Auteur","Œuvre","Personnage"]].concat(quotes.map(x => { const o = typeof x==="object" ? x : {}; return [qText(x), o.a||"", o.o||"", o.p||""]; }));
-    const sheet = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>${rows.map((r,i)=>`<row r="${i+1}">${r.map((v,j)=>cell("ABCD"[j],i+1,v)).join("")}</row>`).join("")}</sheetData></worksheet>`;
+    const rows = ANE() ? [["Réplique"]].concat(repliques.map(x => [qText(x)])) : [["Citation","Auteur","Œuvre","Personnage","Type"]].concat(quotes.map(x => { const o = typeof x==="object" ? x : {}; return [qText(x), o.a||"", o.o||"", o.p||"", (QTYPES.find(t=>t[0]===qType(x))||[,""])[1]]; }));
+    const sheet = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>${rows.map((r,i)=>`<row r="${i+1}">${r.map((v,j)=>cell("ABCDE"[j],i+1,v)).join("")}</row>`).join("")}</sheetData></worksheet>`;
     return zipStore([
       ["[Content_Types].xml",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>'],
       ["_rels/.rels",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
-      ["xl/workbook.xml",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Citations" sheetId="1" r:id="rId1"/></sheets></workbook>'],
+      ["xl/workbook.xml",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="'+(ANE() ? "Répliques" : "Citations")+'" sheetId="1" r:id="rId1"/></sheets></workbook>'],
       ["xl/_rels/workbook.xml.rels",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>'],
       ["xl/worksheets/sheet1.xml", sheet]]);
   }
   $("#qm_exp").addEventListener("click", ()=>{
-    if(!quotes.length){ $("#qm_msg").textContent = "Aucune citation à exporter."; return; }
-    const a = document.createElement("a"); a.href = URL.createObjectURL(quotesXlsx()); a.download = `citations-${today()}.xlsx`; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-    $("#qm_msg").textContent = `${quotes.length} citations exportées.`; });
+    const n = curL().length; if(!n){ $("#qm_msg").textContent = `Aucune ${W(1)} à exporter.`; return; }
+    const a = document.createElement("a"); a.href = URL.createObjectURL(quotesXlsx()); a.download = `${ANE() ? "repliques-ane" : "citations"}-${today()}.xlsx`; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    $("#qm_msg").textContent = `${n} ${W(n)} exportées.`; });
   $("#qm_x").addEventListener("click", ()=>{ $("#qm").hidden = true; });
   $("#qm").addEventListener("click", e=>{ if(e.target.id==="qm") $("#qm").hidden = true; });
   $("#qm_imp").addEventListener("click", ()=>$("#qm_file").click());
@@ -1442,19 +1673,18 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
     $("#qm_msg").textContent = "Lecture…";
     const add = $("#qm_mode input[value=add]").checked;
     try { const {n, maj} = await importQuotes(f, add);
-      $("#qm_msg").textContent = !add ? `${n} citations importées, l'ancienne liste est remplacée.` : (n||maj) ? [n ? `${n} citations ajoutées` : "", maj ? `${maj} complétées (auteur ou source)` : ""].filter(Boolean).join(", ")+"." : "Aucune nouvelle citation : elles sont toutes déjà dans ta liste."; qmCount(); }
+      $("#qm_msg").textContent = !add ? `${n} ${W(n)} importées, l'ancienne liste est remplacée.` : (n||maj) ? [n ? `${n} ${W(n)} ajoutées` : "", maj ? `${maj} complétées (auteur ou source)` : ""].filter(Boolean).join(", ")+"." : `Aucune nouvelle ${W(1)} : elles sont toutes déjà dans ta liste.`; qmCount(); }
     catch(err){ $("#qm_msg").textContent = "Import impossible : "+((err&&err.message)||err); } qmList(); });
-  $("#qm_clear").addEventListener("click", async e=>{ const b = e.currentTarget; if(!b.dataset.c){ b.dataset.c = "1"; b.textContent = "Confirmer l'effacement"; setTimeout(()=>{ delete b.dataset.c; b.textContent = "Tout effacer"; }, 4000); return; }
-    delete b.dataset.c; b.textContent = "Tout effacer"; await saveQuotes([]); qmCount(); qmList(); $("#qm_msg").textContent = "Citations effacées."; });
+  $("#qm_clear").addEventListener("click", async e=>{ const b = e.currentTarget, lab = () => "Remettre celles d'origine";
+    if(!b.dataset.c){ b.dataset.c = "1"; b.textContent = `Confirmer (tes ${W(2)} seront remplacées)`; setTimeout(()=>{ delete b.dataset.c; b.textContent = lab(); }, 4000); return; }
+    delete b.dataset.c; b.textContent = lab(); await saveCur(ANE() ? ANE0.slice() : QUOTES0.slice()); qmCount(); qmList(); $("#qm_msg").textContent = ANE() ? "Répliques d'origine remises." : "Citations d'origine remises."; });
   // Ordre : la citation d'abord, puis l'éventuelle montée en rang
   let quoteDue = false, pendingRank = null;
   function flushRank(){ quoteDue = false; if(pendingRank!==null){ const lvl = pendingRank; pendingRank = null; queueOv(d=>rankUp(lvl, d)); } }
   function quoteAfter(ms){ quoteDue = true; setTimeout(showQuote, ms); }
   function showQuote(){
-    const pool = quotes; if(!pool.length) return flushRank();
-    let line = pool[Math.floor(Math.random()*pool.length)];
-    if(qText(line)===lastQ && pool.length>1) line = pool[(pool.indexOf(line)+1)%pool.length];
-    lastQ = qText(line);
+    const pool = quotes.filter(x => !qOff.includes(qType(x))); if(!pool.length) return flushRank();
+    const line = draw("cit", pool);
     queueOv(done => quoteScreen(qText(line), qAuthor(line), done, qSrc(line))); flushRank();
   }
   function quoteScreen(text, author, done, src){
@@ -1496,7 +1726,7 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
       {transform:`translateX(${X(1)})`}
     ], {duration:dur, easing:"linear"}).onfinish = () => h.remove();
     const at = (f, fn) => setTimeout(()=>{ if(h.isConnected) fn(); }, f*dur);
-    const say = (txt, ms) => { const b = document.createElement("div"); b.className = "bubble"; b.textContent = txt; const hr = h.getBoundingClientRect(); b.style.left = Math.min(vw-110, hr.left+hr.width*.7)+"px"; b.style.top = (hr.top-26)+"px"; document.body.appendChild(b); b.style.left = Math.max(6, Math.min(vw-b.offsetWidth-8, hr.left+hr.width*.7))+"px";
+    const say = (txt, ms) => { const b = document.createElement("div"); b.className = "bubble"; b.textContent = txt; const hr = h.getBoundingClientRect(); b.style.left = Math.min(vw-110, hr.left+hr.width*.7)+"px"; b.style.top = (hr.top-26)+"px"; document.body.appendChild(b); b.style.left = Math.max(6, Math.min(vw-b.offsetWidth-8, hr.left+hr.width*.7))+"px"; b.style.top = (hr.top+4-b.offsetHeight)+"px";
       b.animate([{opacity:0,transform:"scale(.4)"},{opacity:1,transform:"scale(1.08)",offset:.2},{opacity:1,transform:"none",offset:.85},{opacity:0}], {duration:ms, easing:"ease-out"}).onfinish = () => b.remove(); };
     const sweat = n => { for(let i=0;i<n;i++) setTimeout(()=>{ if(!h.isConnected) return; const hr = h.getBoundingClientRect(), d = document.createElement("i"); d.className = "sweat";
       d.style.left = (hr.left+hr.width*.72)+"px"; d.style.top = (hr.top+hr.height*.1)+"px"; document.body.appendChild(d);
@@ -1505,21 +1735,19 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
       d.style.cssText = `width:${sz}px;height:${sz}px;left:${hr.left+20}px;top:${hr.top+hr.height-14+Math.random()*6}px`; document.body.appendChild(d);
       d.animate([{opacity:.7,transform:"scale(.5)"},{opacity:0,transform:"translate(-30px,-16px) scale(1.8)"}], {duration:650, easing:"ease-out"}).onfinish = () => d.remove(); };
     for(let i=0;i<6;i++) at(i*.05, dust);
-    at(.09, ()=>say(ANE_DIT[Math.floor(Math.random()*ANE_DIT.length)], 1500));
     at(.22, ()=>{ h.style.setProperty("--lt",".42s"); h.classList.add("p2"); sweat(2); });
-    at(.40, ()=>{ h.style.setProperty("--lt",".7s"); h.classList.add("p3"); sweat(3); say("Pfff…", 900); });
+    at(.40, ()=>{ h.style.setProperty("--lt",".7s"); h.classList.add("p3"); sweat(3); });
     at(.56, ()=>{ h.style.setProperty("--lt","1.4s"); sweat(4); });
-    at(.64, ()=>{ h.classList.add("trip"); say("Hi... HAN\u00a0!", 1000); for(let i=0;i<4;i++) dust(); });
+    if(repliques.length) at(.58, ()=>say(qText(draw("ane", repliques)), 1600)); // réplique au hasard juste avant qu'il trébuche
+    at(.64, ()=>{ h.classList.add("trip"); for(let i=0;i<4;i++) dust(); });
     at(.75, ()=>{ h.classList.remove("trip"); h.style.setProperty("--lt",".55s"); sweat(2); });
   }
-  // répliques de l'âne, tirées au hasard pendant la traversée
-  const ANE_DIT = ["C'est encore loin ?", "J'suis pas payé pour ça…", "Encore une quête…", "Mes sabots, mes pauvres sabots…", "On fait une pause ?", "Qui c'est qui porte, hein ?", "J'avais dit : pas de bagages !", "Je suis un âne, pas un destrier !", "Elle est quand, ma retraite ?", "Ça sent l'auberge par là…", "Un jour, je mordrai.", "Héros de mes deux…", "Et la carotte promise ?"];
   async function move(id, to){
     const it = items.find(x=>x.id===id); if(!it || stOf(it)===to || busy.has(id)) return;
-    busy.add(id); lastAct = Date.now();
+    busy.add(id); lastAct = Date.now(); if(to==="annule") sfx(sCrumple);
     const goRow = document.querySelector(`.rowwrap[data-id="${id}"]`), goBtn = goRow && goRow.querySelector(".act");
     if(to==="encours" && !(motion() && goBtn && goBtn.querySelector(".ic-ane"))) gallop(goRow);
-    const out = Object.assign({}, it, {statut:to, fini: CLOSED.includes(to) ? today() : ""});
+    const out = setGain(Object.assign({}, it, {statut:to, fini: CLOSED.includes(to) ? today() : ""}), it);
     const g = gainOf(out), r0 = rankIdx(purseTotal());
     const wrap = [...document.querySelectorAll(".rowwrap")].find(w=>w.dataset.id===id);
     if(motion() && wrap){
@@ -1533,10 +1761,10 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
           const mt = metalOf(out.recompense);
           const s = document.createElement("span"); s.className = "bigseal sync"+(mt?" m-"+mt:""); s.innerHTML = sealOf(mt); row.appendChild(s);
           const tg = document.createElement("span"); tg.className = "stamptag"+(mt?" m-"+mt:""); tg.textContent = "Accomplie"; row.appendChild(tg);
-          if(mt==="or") setTimeout(()=>{ const r = s.getBoundingClientRect(); sparks(r.left+r.width/2, r.top+r.height/2, 14, 60); }, 580);
+          if(mt==="or"||mt==="platine") setTimeout(()=>{ const r = s.getBoundingClientRect(); sparks(r.left+r.width/2, r.top+r.height/2, 14, 60); }, 580);
           row.classList.add("thud");
           const btn = wrap.querySelector(".act");
-          setTimeout(()=>fly((btn||wrap).getBoundingClientRect(), g), 620);
+          setTimeout(()=>fly((btn||wrap).getBoundingClientRect(), g, mt), 620);
           await wait(1150);
         }
         wrap.style.height = wrap.offsetHeight+"px"; void wrap.offsetHeight; wrap.classList.add("leaving");
@@ -1544,9 +1772,12 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
       } finally { hold--; }
     }
     busy.delete(id);
+    if(to==="termine" && !(motion() && wrap)) sfx(sCoins, metalOf(out.recompense));
     if(to==="termine") quoteAfter(350);
     save(out);
+    if(to==="backlog") reopenShow(out.id);
     toast(to==="termine" ? `« ${it.titre} » accomplie · +${plural(g)}${rankMsg(r0)}` : moveMsg(it,to), it);
+    tutoEv("moved", {id, to});
   }
 
   // ---------- Icônes animées des boutons Partir / Accomplir / Rouvrir ----------
@@ -1643,15 +1874,15 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
   }
   function sheetRw(){
     const r = metalOf(getPill("p_rw")), f = $("#editForm");
-    f.classList.remove("rw-cuivre","rw-argent","rw-or"); if(r) f.classList.add("rw-"+r);
+    f.classList.remove("rw-cuivre","rw-argent","rw-or","rw-platine"); if(r) f.classList.add("rw-"+r);
     const st = getPill("p_st") || "backlog", sb = $("#b_st"); sb.dataset.v = st; sb.textContent = lbl(STAT, st); sb.setAttribute("aria-label", "Statut : "+lbl(STAT, st));
   }
   function updGain(){
     sheetRw();
     if(!editing) return;
     if(!getPill("p_rw") || !getPill("p_dif")){ $("#e_gain").innerHTML = ""; return; }
-    const g = gainOf({recompense:getPill("p_rw"), difficulte:getPill("p_dif")});
     const was = stOf(editing.it)==="termine" && !editing.isNew;
+    const g = setGain({statut:"termine", recompense:getPill("p_rw"), difficulte:getPill("p_dif")}, was ? editing.it : null).gain ?? gainOf(editing.it);
     $("#e_gain").innerHTML = `<span class="coin or"></span>${was ? "A rapporté" : "Rapportera"} <b>${plural(g)}</b>${was ? "" : " une fois accomplie"}`;
   }
   ["p_rw","p_dif","p_st","p_cat"].forEach(id => $("#"+id).addEventListener("click", e=>{ const b=e.target.closest(".pill"); if(!b) return; setPill(id, b.dataset.v); updGain(); if(id==="p_st"){ closePops(true); syncNext(); } if(id==="p_rw"||id==="p_dif") clearMissing(); }));
@@ -1711,7 +1942,7 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
   $("#p_cat").addEventListener("click", e=>{ if(!e.target.closest(".pill")) return; readFields(); renderFields(getPill("p_cat")); if(editing) setFold($("#editForm").classList.contains("fold")); });
 
   function openSheet(it, isNew, fromEl){
-    editing = {it, isNew}; closePops();
+    editing = {it, isNew}; closePops(); sfx(sScroll);
     $("#mt").textContent = isNew ? "Nouvelle chronique" : "Fiche de chronique";
     $("#e_ok").textContent = isNew ? "Ajouter une chronique" : "Enregistrer";
     $("#editForm").classList.toggle("is-new", !!isNew); $("#leave").hidden = true;
@@ -1734,6 +1965,7 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
     requestAnimationFrame(()=>requestAnimationFrame(()=>{ m.classList.add("open");
       if(gust) windPage(fromEl.getBoundingClientRect(), sh.getBoundingClientRect()).then(()=>{ sh.style.visibility = ""; sh.animate([{opacity:0},{opacity:1}], {duration:240, easing:"ease-out"}); requestAnimationFrame(()=>{ sh.style.transition = ""; }); if(!it.titre && editing) $("#e_t").focus(); }); }));
     if(!it.titre && !gust) setTimeout(()=>$("#e_t").focus(), 80);
+    tutoEv("open");
   }
   // Une page s'envole du bouton et se pose en fiche
   function windPage(from, to){
@@ -1754,7 +1986,78 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
   }
   // Le marteau enfonce le clou en trois coups
   // Petits bruits discrets : sabots de l'âne, grincement et bruit sourd du grimoire
-  function sfxCtx(){ if(!soundOn) return null; try { actx = actx || new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==="suspended") actx.resume(); return actx; } catch(e){ return null; } }
+  let sfxAt = 0;
+  function sfxCtx(){ if(!soundOn) return null; sfxAt = performance.now(); try { actx = actx || new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==="suspended") actx.resume(); return actx; } catch(e){ return null; } }
+  // Crayon qui écrit : léger grattement sur le papier à chaque clic utile (respecte l'interrupteur son)
+  function pencilBuf(ac, sec){ const b = ac.createBuffer(1, Math.max(1, ac.sampleRate*sec|0), ac.sampleRate), d = b.getChannelData(0), n = d.length;
+    let grain = 1, k = 0, lp = 0; const gl = ac.sampleRate/90|0;
+    for(let i=0;i<n;i++){ if(--k<=0){ k = gl*(.5+Math.random()); grain = .35+.65*Math.random(); }
+      const w = Math.random()*2-1; lp += (w-lp)*.5; const x = i/n;
+      d[i] = (w*.6+lp*.4)*grain*Math.sin(Math.PI*Math.min(1, x*1.15))*(Math.random()<.004 ? 2.2 : 1); }
+    return b; }
+  function pencil(){ const ac = sfxCtx(); if(!ac) return; const t = ac.currentTime+.005;
+    const strokes = Math.random()<.4 ? [[0,.075],[.095,.06]] : [[0,.12+.05*Math.random()]];
+    strokes.forEach(([at,dur])=>{ const n = ac.createBufferSource(), hp = ac.createBiquadFilter(), bp = ac.createBiquadFilter(), g = ac.createGain(), f0 = 3000+900*Math.random();
+      n.buffer = pencilBuf(ac, dur); hp.type = "highpass"; hp.frequency.value = 1500;
+      bp.type = "bandpass"; bp.Q.value = .9; bp.frequency.setValueAtTime(f0, t+at); bp.frequency.linearRampToValueAtTime(f0*1.25, t+at+dur);
+      g.gain.value = 0; g.gain.setValueAtTime(0, t+at); g.gain.linearRampToValueAtTime(.11, t+at+.012); g.gain.setValueAtTime(.09, t+at+dur*.7); g.gain.linearRampToValueAtTime(0, t+at+dur);
+      n.connect(hp).connect(bp).connect(g).connect(ac.destination); n.start(t+at); n.stop(t+at+dur+.01); }); }
+  // Sons d'ambiance (papier, encre, pièces) : chaque fonction reçoit (ac, t, out) ; sfx(fn, ...) les joue si le son est activé
+  function sfxNz(ac, sec, shape){ const b = ac.createBuffer(1, Math.max(1, ac.sampleRate*sec|0), ac.sampleRate), d = b.getChannelData(0), n = d.length;
+    for(let i=0;i<n;i++) d[i] = (Math.random()*2-1)*(shape ? shape(i/n, i) : 1); return b; }
+  function sfxPl(ac, buf, t, out, chain, gainPts){ const s = ac.createBufferSource(); s.buffer = buf; let node = s;
+    chain.forEach(f=>{ node.connect(f); node = f; }); const g = ac.createGain(); g.gain.value = 0; g.gain.setValueAtTime(0, t);
+    gainPts.forEach(([dt,v,lin])=> lin===false ? g.gain.exponentialRampToValueAtTime(Math.max(v,.0001), t+dt) : g.gain.linearRampToValueAtTime(v, t+dt));
+    node.connect(g).connect(out); s.start(t); return s; }
+  function sfxF(ac, type, f, q){ const b = ac.createBiquadFilter(); b.type = type; b.frequency.value = f; if(q!=null) b.Q.value = q; return b; }
+  // Page qu'on tourne : souffle qui monte, froissement, puis la page qui retombe
+  function sPage(ac, t, out){ const D = .42;
+    const crack = (x)=> (Math.random()<.012 ? 3 : 1);
+    const bp = sfxF(ac,"bandpass",900,.7); bp.frequency.setValueAtTime(700,t); bp.frequency.exponentialRampToValueAtTime(3200,t+D*.55); bp.frequency.exponentialRampToValueAtTime(1400,t+D);
+    sfxPl(ac, sfxNz(ac,D,crack), t, out, [sfxF(ac,"highpass",350), bp], [[.04,.05],[D*.55,.16],[D*.8,.07],[D,0]]);
+    // retombée : petit claquement doux
+    sfxPl(ac, sfxNz(ac,.07,x=>Math.pow(1-x,3)), t+D*.82, out, [sfxF(ac,"bandpass",1800,1)], [[.004,.14],[.07,0]]);
+    const o = ac.createOscillator(), g = ac.createGain(); o.frequency.setValueAtTime(140,t+D*.82); o.frequency.exponentialRampToValueAtTime(70,t+D*.82+.08);
+    g.gain.setValueAtTime(.06,t+D*.82); g.gain.exponentialRampToValueAtTime(.001,t+D*.82+.1); o.connect(g).connect(out); o.start(t+D*.82); o.stop(t+D);
+  }
+  // Parchemin qu'on déroule (ouvrir une fiche)
+  function sScroll(ac, t, out){ const D = .5; let k=0, gr=1;
+    const sh = (x)=>{ if(--k<=0){ k = 300+Math.random()*900; gr = .3+Math.random(); } return gr*(Math.random()<.01?2.5:1); };
+    const bp = sfxF(ac,"bandpass",1100,.8); bp.frequency.setValueAtTime(800,t); bp.frequency.linearRampToValueAtTime(1600,t+D);
+    sfxPl(ac, sfxNz(ac,D,sh), t, out, [sfxF(ac,"highpass",300), bp], [[.05,.12],[D*.7,.1],[D,0]]); }
+  // Livre qu'on referme doucement (fermer la fiche)
+  function sClose(ac, t, out){ sfxPl(ac, sfxNz(ac,.15), t, out, [sfxF(ac,"lowpass",2200)], [[.1,.06],[.14,0]]);
+    const o = ac.createOscillator(), g = ac.createGain(); const T = t+.12; o.frequency.setValueAtTime(110,T); o.frequency.exponentialRampToValueAtTime(55,T+.1);
+    g.gain.setValueAtTime(0,t); g.gain.setValueAtTime(.0001,T); g.gain.linearRampToValueAtTime(.22,T+.005); g.gain.exponentialRampToValueAtTime(.001,T+.15); o.connect(g).connect(out); o.start(T); o.stop(T+.16);
+    sfxPl(ac, sfxNz(ac,.25,x=>Math.pow(1-x,2)), T, out, [sfxF(ac,"lowpass",900)], [[.005,.08],[.25,0]]); }
+  // Pièces qui tintent dans la bourse (Accomplir) : n pièces, hauteur selon le métal
+  function sfxCoin(ac, t, out, f, v){ [[1,1],[2.76,.5],[5.4,.25],[8.9,.12]].forEach(([m,a])=>{ const o = ac.createOscillator(), g = ac.createGain(); g.gain.value = 0; o.frequency.value = f*m*(1+Math.random()*.004);
+    g.gain.setValueAtTime(v*a,t); g.gain.exponentialRampToValueAtTime(.0005,t+.5/m+.08); o.connect(g).connect(out); o.start(t); o.stop(t+.7); });
+    sfxPl(ac, sfxNz(ac,.01), t, out, [sfxF(ac,"highpass",5000)], [[.001,v*.6],[.01,0]]); }
+  function sCoins(ac, t, out, metal){ const f = {cuivre:1900, argent:2600, or:3300, platine:3900}[metal]||2600, n = {cuivre:2, argent:3, or:5, platine:6}[metal]||3;
+    for(let i=0;i<n;i++) sfxCoin(ac, t+i*.075+Math.random()*.03, out, f*(.92+Math.random()*.16), .035); }
+  // Plume trempée dans l'encrier (Enregistrer) : tintement de verre + goutte
+  function sInk(ac, t, out){ sfxCoin(ac, t, out, 3100, .05);
+    const o = ac.createOscillator(), g = ac.createGain(); const T = t+.12; o.type = "sine"; o.frequency.setValueAtTime(500,T); o.frequency.exponentialRampToValueAtTime(1500,T+.05);
+    g.gain.setValueAtTime(.0001,t); g.gain.setValueAtTime(.0001,T); g.gain.linearRampToValueAtTime(.14,T+.008); g.gain.exponentialRampToValueAtTime(.001,T+.07); o.connect(g).connect(out); o.start(T); o.stop(T+.08); }
+  // Papier déchiré (Supprimer)
+  function sTear(ac, t, out){ const D = .38; let k=0, gr=1; const sh = (x)=>{ if(--k<=0){ k = 40+Math.random()*220; gr = Math.random()<.5 ? .15 : 1.2; } return gr; };
+    const bp = sfxF(ac,"bandpass",2200,.6); bp.frequency.setValueAtTime(1500,t); bp.frequency.linearRampToValueAtTime(3500,t+D);
+    sfxPl(ac, sfxNz(ac,D,sh), t, out, [bp], [[.02,.18],[D*.85,.16],[D,0]]); }
+  // Feuille froissée (Abandonner)
+  function sCrumple(ac, t, out){ for(let i=0;i<7;i++){ const T = t+i*.06+Math.random()*.04, d = .03+Math.random()*.05;
+    sfxPl(ac, sfxNz(ac,d,x=>Math.pow(1-x,2)), T, out, [sfxF(ac,"bandpass",1200+Math.random()*2500,.9)], [[.003,.12+Math.random()*.08],[d,0]]); } }
+  // Gomme (Annuler)
+  function sEraser(ac, t, out){ const D = .45, g = ac.createGain(), lfo = ac.createOscillator(), lg = ac.createGain(); lfo.frequency.value = 11; lg.gain.value = .5;
+    lfo.connect(lg).connect(g.gain); g.gain.value = .5; g.connect(out); lfo.start(t); lfo.stop(t+D);
+    sfxPl(ac, sfxNz(ac,D), t, g, [sfxF(ac,"bandpass",700,1.4)], [[.04,.22],[D*.8,.2],[D,0]]); }
+  // Bourse de cuir (menu Profil) : frottement + petit cliquetis
+  function sPurse(ac, t, out){ sfxPl(ac, sfxNz(ac,.18), t, out, [sfxF(ac,"lowpass",900)], [[.04,.1],[.18,0]]); sfxCoin(ac, t+.1, out, 2400, .035); sfxCoin(ac, t+.16, out, 2900, .025); }
+  function sfx(fn, ...a){ const ac = sfxCtx(); if(!ac) return; try { fn(ac, ac.currentTime+.005, ac.destination, ...a); } catch(e){} }
+  const CLIC_UTILE = "button, a[href], [role=button], [role=tab], [role=switch], [role=menuitem], [role=radio], .pill, .row, .ev, [data-sort], [data-nav], [data-clear], summary, select, input[type=checkbox], input[type=radio]";
+  window.addEventListener("click", e=>{ const el = e.target.closest && e.target.closest(CLIC_UTILE); if(!el || el.disabled || el.getAttribute("aria-disabled")==="true") return;
+    const t0 = performance.now(); const page = el.matches("[data-tab], [data-view], [data-nav]");
+    setTimeout(()=>{ if(soundOn && sfxAt < t0-5) (page ? sfx(sPage) : pencil()); }, 0); }, true);
   function noiseBuf(ac, sec){ const b = ac.createBuffer(1, Math.max(1, ac.sampleRate*sec|0), ac.sampleRate), d = b.getChannelData(0); for(let i=0;i<d.length;i++) d[i] = Math.random()*2-1; return b; }
   function hoof(at, vol=.16){ const ac = sfxCtx(); if(!ac) return; const t = ac.currentTime+at;
     [[0,900,vol],[.07,700,vol*.7]].forEach(([dt,f,v])=>{ const o = ac.createOscillator(), g = ac.createGain(), bp = ac.createBiquadFilter();
@@ -1767,22 +2070,22 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
     n.connect(lp).connect(g).connect(ac.destination); n.start(t); n.stop(t+.45); }
   function creak(dur){ const ac = sfxCtx(); if(!ac) return; const t = ac.currentTime, o = ac.createOscillator(), bp = ac.createBiquadFilter(), g = ac.createGain(), am = ac.createOscillator(), ag = ac.createGain();
     o.type = "sawtooth"; o.frequency.setValueAtTime(95, t); o.frequency.linearRampToValueAtTime(140, t+dur*.5); o.frequency.linearRampToValueAtTime(115, t+dur);
-    am.frequency.value = 22; ag.gain.value = .035; am.connect(ag).connect(g.gain);
+    am.frequency.value = 22; ag.gain.value = .07; am.connect(ag).connect(g.gain);
     bp.type = "bandpass"; bp.frequency.value = 1300; bp.Q.value = 6;
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.045, t+.12); g.gain.setValueAtTime(.045, t+dur*.8); g.gain.linearRampToValueAtTime(0, t+dur);
+    g.gain.value = 0; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.1, t+.12); g.gain.setValueAtTime(.1, t+dur*.8); g.gain.linearRampToValueAtTime(0, t+dur);
     o.connect(bp).connect(g).connect(ac.destination); o.start(t); am.start(t); o.stop(t+dur+.02); am.stop(t+dur+.02); }
   function bookThump(){ const ac = sfxCtx(); if(!ac) return; const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
-    o.type = "sine"; o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(55, t+.12); g.gain.setValueAtTime(.22, t); g.gain.exponentialRampToValueAtTime(.001, t+.16);
+    o.type = "sine"; o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(55, t+.12); g.gain.setValueAtTime(.32, t); g.gain.exponentialRampToValueAtTime(.001, t+.16);
     o.connect(g).connect(ac.destination); o.start(t); o.stop(t+.17);
-    const n = ac.createBufferSource(), lp = ac.createBiquadFilter(), ng = ac.createGain(); n.buffer = noiseBuf(ac, .5); lp.type = "lowpass"; lp.frequency.setValueAtTime(1800, t); lp.frequency.exponentialRampToValueAtTime(300, t+.45);
-    ng.gain.setValueAtTime(.06, t); ng.gain.exponentialRampToValueAtTime(.001, t+.45); n.connect(lp).connect(ng).connect(ac.destination); n.start(t); n.stop(t+.5); }
+    const n = ac.createBufferSource(), lp = ac.createBiquadFilter(), ng = ac.createGain(); n.buffer = noiseBuf(ac, .5); lp.type = "lowpass"; lp.frequency.setValueAtTime(2500, t); lp.frequency.exponentialRampToValueAtTime(300, t+.45);
+    ng.gain.setValueAtTime(.15, t); ng.gain.exponentialRampToValueAtTime(.001, t+.45); n.connect(lp).connect(ng).connect(ac.destination); n.start(t); n.stop(t+.5); }
   function stampSnd(at){ const ac = sfxCtx(); if(!ac) return; const t = ac.currentTime+at, o = ac.createOscillator(), g = ac.createGain();
     o.type = "sine"; o.frequency.setValueAtTime(160, t); o.frequency.exponentialRampToValueAtTime(60, t+.1); g.gain.setValueAtTime(.2, t); g.gain.exponentialRampToValueAtTime(.001, t+.13);
     o.connect(g).connect(ac.destination); o.start(t); o.stop(t+.14);
     const n = ac.createBufferSource(), lp = ac.createBiquadFilter(), ng = ac.createGain(); n.buffer = noiseBuf(ac, .08); lp.type = "lowpass"; lp.frequency.value = 900;
     ng.gain.setValueAtTime(.12, t); ng.gain.exponentialRampToValueAtTime(.001, t+.07); n.connect(lp).connect(ng).connect(ac.destination); n.start(t); n.stop(t+.08); }
   function tok(last){
-    if(!soundOn) return;
+    if(!soundOn) return; sfxAt = performance.now();
     try {
       actx = actx || new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==="suspended") actx.resume();
       const t = actx.currentTime+.005, out = actx.createGain(); out.gain.value = .55; out.connect(actx.destination);
@@ -1861,6 +2164,15 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
         g.animate([{opacity:1},{opacity:0}], {duration:120, fill:"forwards"}).onfinish = () => g.remove();
         setTimeout(()=>{ if(pinF===f) pinF = null; }, 1300); };
   }
+  // Après « Rouvrir » : on passe sur l'onglet À l'affiche et on ouvre la fiche de la chronique rouverte
+  function reopenShow(id){
+    if(tuto) return;
+    tab = "backlog"; savePrefs(); render();
+    setTimeout(()=>{ const it = items.find(x=>x.id===id); if(!it || editing || stOf(it)!=="backlog") return;
+      const row = document.querySelector(`.rowwrap[data-id="${CSS.escape(id)}"]`);
+      if(row) row.scrollIntoView({block:"nearest", behavior: motion() ? "smooth" : "auto"});
+      openSheet(it, false, row); }, motion() ? 450 : 0);
+  }
   // Bouton d'étape suivante (Partir, Accomplir, Rouvrir) dans le pied de fiche
   function syncNext(){ const b = $("#e_next"); if(!editing || editing.isNew){ b.hidden = true; return; } const n = NEXT[getPill("p_st")||"backlog"]; b.hidden = false; b.textContent = n.l; b.className = "ghost next "+n.c; b.dataset.to = n.to; }
   $("#e_next").addEventListener("click", e=>{ if(!editing) return; setPill("p_st", e.currentTarget.dataset.to); $("#editForm").requestSubmit(); });
@@ -1876,14 +2188,14 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
   let sig0 = "";
   function formSig(){ readFields(); return JSON.stringify([$("#e_t").value.trim(), getPill("p_rw"), getPill("p_dif"), getPill("p_st"), getPill("p_cat"), $("#e_d").value, $("#e_n").value, draft]); }
   function askClose(){
-    if(!editing) return closeSheet();
+    if(!editing){ sfx(sClose); return closeSheet(); }
     if(!$("#leave").hidden){ $("#leave").hidden = true; return; }
-    if(formSig() === sig0) return closeSheet();
+    if(formSig() === sig0){ sfx(sClose); return closeSheet(); }
     closePops(); $("#leave").hidden = false; $("#leave_no").focus();
   }
-  function closeSheet(){
+  function closeSheet(saved){
     $("#leave").hidden = true;
-    const m = $("#m"); m.classList.remove("open"); editing = null; document.body.classList.remove("lock");
+    const m = $("#m"); m.classList.remove("open"); editing = null; document.body.classList.remove("lock"); if(!saved) tutoEv("close");
     if(motion()) setTimeout(()=>{ if(!m.classList.contains("open")) m.hidden = true; }, 260); else m.hidden = true;
   }
   const openById = id => { const it = items.find(x=>x.id===id); if(it) openSheet(it, false); };
@@ -1906,13 +2218,14 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
       cat, notes:$("#e_n").value,
       ...fields,
       fini: CLOSED.includes(st) ? (stOf(it)===st && it.fini && !isNew ? it.fini : today()) : ""
-    });
+    }); setGain(out, isNew ? null : it);
     const accomplished = st==="termine" && (isNew || stOf(it)!=="termine"); lastAct = Date.now();
     const r0 = rankIdx(purseTotal());
     const sh = $("#editForm"), doFold = isNew && !accomplished && view==="list" && motion();
     if(doFold){ const r = sh.getBoundingClientRect(); pinF = {id:out.id, from:r, title:t}; sh.style.visibility = "hidden"; setTimeout(()=>{ sh.style.visibility = ""; }, 320); }
-    closeSheet();
-    if(accomplished){ megaSeal(out.recompense); setTimeout(()=>fly(centerRect(), gainOf(out)), 380); }
+    if(st==="annule" && (isNew || stOf(it)!=="annule")) sfx(sCrumple); else if(!accomplished && (isNew || stOf(it)===st)) sfx(sInk);
+    closeSheet(true);
+    if(accomplished){ megaSeal(out.recompense); setTimeout(()=>fly(centerRect(), gainOf(out), metalOf(out.recompense)), 380); }
     else if(st==="encours" && (isNew || stOf(it)!=="encours")){ if(doFold) setTimeout(()=>gallop(null), 1900); else gallop(null); } // après l'épinglage (repli + marteau), l'âne part
     if(isNew){ $("#newTitle").value = ""; tab = st; savePrefs(); justAdded = view==="list" && !doFold ? out.id : null; }
     if(accomplished) quoteAfter(1300);
@@ -1920,10 +2233,12 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
     if(doFold) foldIntoRow();
     if(accomplished) toast(`« ${out.titre} » accomplie · +${plural(gainOf(out))}${rankMsg(r0)}`, isNew ? null : it);
     else if(!isNew && stOf(it)!==st) toast(moveMsg(out, st), it);
+    if(!isNew && st==="backlog" && CLOSED.includes(stOf(it))) reopenShow(out.id);
+    tutoEv("saved", {id:out.id, isNew, st});
   });
   $("#e_del").addEventListener("click", e=>{
     const d = e.currentTarget; if(!editing || editing.isNew) return;
-    if(d.dataset.confirm){ const it = editing.it; remove(it.id); closeSheet(); toast(`« ${it.titre} » supprimée`, it); }
+    if(d.dataset.confirm){ const it = editing.it; sfx(sTear); remove(it.id); closeSheet(); toast(`« ${it.titre} » supprimée`, it); }
     else { d.dataset.confirm = "1"; d.textContent = "Confirmer la suppression"; }
   });
   $("#e_ab").addEventListener("click", ()=>{ if(!editing || editing.isNew) return; setPill("p_st","annule"); $("#editForm").requestSubmit(); });
@@ -1931,7 +2246,7 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
   $("#e_x").addEventListener("click", askClose);
   $("#m").addEventListener("click", e=>{ if(e.target.id==="m") askClose(); });
   $("#leave_no").addEventListener("click", ()=>{ $("#leave").hidden = true; });
-  $("#leave_ok").addEventListener("click", closeSheet);
+  $("#leave_ok").addEventListener("click", ()=>{ sfx(sClose); closeSheet(); });
   // Téléphone : glisser la fiche vers le bas pour la refermer
   (()=>{
     const sheet = $("#editForm"), body = $("#shBody"), m = $("#m"), phone = matchMedia("(max-width:600px)");
@@ -1990,20 +2305,41 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
     savePrefs(); render(); });
   $("#fchips").addEventListener("click", e=>{ const b = e.target.closest("[data-unf]"); if(!b) return; const k = b.dataset.unf;
     if(k==="late") lateOnly = false; else if(k==="cat"){ fcat = ""; renderCats(); } else { q = ""; $("#q").value = ""; } render(); });
-  $("#rank").addEventListener("click", e=>{ e.stopPropagation(); const pop = $("#pop_prof"), open = pop.hidden; closePops(); if(!open) return; pop.hidden = false; $("#rank").setAttribute("aria-expanded","true"); });
-  $("#pop_prof").addEventListener("click", e=>{ if(e.target.closest("#btnQuotes")) closePops(); });
+  $("#rank").addEventListener("click", e=>{ e.stopPropagation(); const pop = $("#pop_prof"), open = pop.hidden; closePops(); if(!open) return; sfx(sPurse); pop.hidden = false; $("#rank").setAttribute("aria-expanded","true"); });
+  $("#pop_prof").addEventListener("click", e=>{ if(e.target.closest("#btnQuotes,#btnRepl")) closePops(); });
   document.addEventListener("keydown", e=>{ if(e.key==="Escape" && !$("#pop_prof").hidden) closePops(true); });
   { const fab = $("#fab"), add = $("#addForm"), bar = document.querySelector(".bar");
     const onScroll = () => { const r = add.getBoundingClientRect(); fab.hidden = r.bottom > 0; bar.classList.toggle("stuck", bar.getBoundingClientRect().top <= 0 && window.scrollY > 0); };
     addEventListener("scroll", onScroll, {passive:true}); onScroll();
     fab.addEventListener("click", ()=>{ window.scrollTo({top:0, behavior: motion() ? "smooth" : "auto"}); setTimeout(()=>$("#newTitle").focus({preventScroll:true}), motion() ? 350 : 0); }); }
 
+  // ---------- Tout supprimer : deux confirmations ----------
+  function wipeStep(k){
+    const n = items.length, m = $("#wm");
+    if(k===1){ $("#wm_t").textContent = "Attention"; $("#wm_d").textContent = `Toutes tes chroniques (${n}) vont être supprimées définitivement, sur tous tes appareils. Ta bourse et ton rang repartiront de zéro.`; $("#wm_no").textContent = "Annuler"; $("#wm_ok").textContent = "Continuer"; }
+    else { $("#wm_t").textContent = "Vous êtes vraiment sûr ?"; $("#wm_d").textContent = "Cette action ne peut pas être annulée."; $("#wm_no").textContent = "Non"; $("#wm_ok").textContent = "Oui, tout supprimer"; }
+    m.dataset.k = k; m.hidden = false; $("#wm_no").focus();
+  }
+  $("#btnWipe").addEventListener("click", ()=>{ closePops(); if(!items.length){ toast("Le carnet est déjà vide."); return; } wipeStep(1); });
+  $("#wm_no").addEventListener("click", ()=>{ $("#wm").hidden = true; });
+  $("#wm").addEventListener("click", e=>{ if(e.target.id==="wm") $("#wm").hidden = true; });
+  document.addEventListener("keydown", e=>{ if(e.key==="Escape" && !$("#wm").hidden) $("#wm").hidden = true; });
+  $("#wm_ok").addEventListener("click", async ()=>{
+    if($("#wm").dataset.k==="1") return wipeStep(2);
+    $("#wm").hidden = true;
+    const ids = items.map(i=>i.id), n = ids.length; items = []; render();
+    if(local || !col){ try { localStorage.setItem(LS, "[]"); } catch(e){} }
+    else { let ko = 0; for(const id of ids){ try { await col.doc(id).delete(); } catch(e){ ko++; } } if(ko) banner(`Suppression incomplète : ${ko} chronique(s) n'ont pas pu être supprimées.`); }
+    try { localStorage.setItem(CACHE, "[]"); } catch(e){}
+    toast(`${n} chronique${n>1?"s":""} supprimée${n>1?"s":""}.`);
+  });
+
   // ---------- Interactions ----------
   $("#addForm").addEventListener("submit", e=>{
     e.preventDefault();
     openSheet({id:uid(), titre:$("#newTitle").value.trim(), statut: tab==="encours" ? "encours" : "backlog", cat: fcat || DEF_CAT, recompense:"cuivre", difficulte:"facile", cree:today()}, true, e.submitter || $("#addForm .btn"));
   });
-  $("#tabs").addEventListener("click", e=>{ const b=e.target.closest("[data-tab]"); if(!b) return; tab = b.dataset.tab; savePrefs(); render(); b.scrollIntoView({block:"nearest", inline:"nearest"}); });
+  $("#tabs").addEventListener("click", e=>{ const b=e.target.closest("[data-tab]"); if(!b) return; tab = b.dataset.tab; savePrefs(); render(); b.scrollIntoView({block:"nearest", inline:"nearest"}); tutoEv("tab", {tab}); });
   document.querySelector(".views").addEventListener("click", e=>{ const b=e.target.closest("[data-view]"); if(!b) return; view = b.dataset.view; savePrefs(); render(); });
   $("#sortSel").addEventListener("change", e=>{ const [k,d] = e.target.value.split(":"); sort = {k, d:+d}; savePrefs(); render(); });
   $("#searchBtn").addEventListener("click", ()=>{ const f=$("#filters"), open=f.hidden; f.hidden = !open; $("#searchBtn").setAttribute("aria-expanded", open); if(open) $("#q").focus(); });
@@ -2059,6 +2395,141 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
   }
   $("#list").addEventListener("pointerup", endSwipe);
   $("#list").addEventListener("pointercancel", endSwipe);
+
+  // ---------- Tuto de première connexion (relançable depuis le profil) ----------
+  const TUTO_K = DEMO ? "pq-essai-tuto" : "pq-tuto";
+  let tuto = null, tutoAsked = false;
+  function tutoEv(t, d){ if(tuto) tuto.ev.forEach(f=>f(Object.assign({t}, d||{}))); }
+  function tutoSeen(){ try { return localStorage.getItem(TUTO_K)==="1"; } catch(e){ return true; } }
+  // Lancement automatique : premier passage sur un carnet vide (ou premier essai), ou lien ?tuto
+  function tutoMaybe(){
+    if(tutoAsked) return; tutoAsked = true;
+    const force = /[?&]tuto(=|&|$)/.test(location.search);
+    if(!force && (tutoSeen() || (!DEMO && items.length))) return;
+    const go = () => { if(needLogin || tuto) return; if(!$("#m").hidden || !$("#wm").hidden || !$("#qm").hidden){ return setTimeout(go, 1500); } tutoStart(); };
+    setTimeout(go, document.getElementById("splash") ? 2600 : 400);
+  }
+  $("#btnTuto").addEventListener("click", ()=>{ closePops(); tutoStart(); });
+
+  function tutoStart(){
+    if(tuto) return;
+    closePops(); if(!$("#m").hidden) closeSheet();
+    tuto = {stop:false, ev:new Set(), get:null, raf:0};
+    const T = tuto, box = $("#tuto"); box.hidden = false;
+    const loop = () => { if(T.stop) return; tutoPlace(); T.raf = requestAnimationFrame(loop); }; loop();
+    tutoRun(T).catch(()=>{}).finally(()=>tutoEnd(T));
+  }
+  function tutoEnd(T){
+    if(T.stop && tuto!==T) return;
+    T.stop = true; cancelAnimationFrame(T.raf); T.ev.clear();
+    try { localStorage.setItem(TUTO_K, "1"); } catch(e){}
+    $("#tuto").hidden = true; tuto = null;
+  }
+  // Place le voile (avec un trou autour de l'élément montré), l'anneau et la bulle
+  function tutoPlace(){
+    const T = tuto; if(!T) return;
+    const W = innerWidth, H = innerHeight, dim = $("#tuto .tu-dim"), ring = $("#tuto .tu-ring"), bub = $("#tuto .tu-bub");
+    let el = T.get ? T.get() : null, r = el && el.getBoundingClientRect();
+    if(r && (!r.width || !r.height)) r = null;
+    const bw = bub.offsetWidth, bh = bub.offsetHeight, m = 12;
+    if(!r){
+      dim.style.clipPath = ""; ring.hidden = true;
+      bub.style.left = Math.max(m, (W-bw)/2)+"px"; bub.style.top = Math.max(m, (H-bh)/2)+"px"; return;
+    }
+    const p = 6, x = Math.max(2, r.left-p), y = Math.max(2, r.top-p), w = Math.min(W-2, r.right+p)-x, h = Math.min(H-2, r.bottom+p)-y;
+    dim.style.clipPath = `path(evenodd, "M0 0H${W}V${H}H0Z M${x} ${y}h${w}v${h}h${-w}Z")`;
+    ring.hidden = false; Object.assign(ring.style, {left:x+"px", top:y+"px", width:w+"px", height:h+"px"});
+    let top;
+    if(y+h+m+bh <= H-m) top = y+h+m;                 // en dessous
+    else if(y-m-bh >= m) top = y-m-bh;               // au-dessus
+    else top = (y+h/2 < H/2) ? H-bh-m : m;           // l'élément est grand : bulle à l'opposé
+    const left = Math.min(W-bw-m, Math.max(m, r.left + r.width/2 - bw/2));
+    bub.style.left = left+"px"; bub.style.top = Math.max(m, top)+"px";
+  }
+  // Une étape : texte + élément montré ; se termine sur « Suivant », sur un geste attendu, ou sur « Quitter »
+  function tutoStep(T, o){
+    if(T.stop) return Promise.reject("stop");
+    return new Promise((res, rej)=>{
+      const sel = o.el;
+      T.get = !sel ? null : typeof sel==="function" ? sel : () => document.querySelector(sel);
+      const box = $("#tuto"); box.classList.toggle("lock", !o.wait); box.classList.toggle("free", !!o.free); box.style.visibility = "";
+      $("#tu_n").textContent = o.n||""; $("#tu_h").textContent = o.title||""; $("#tu_t").textContent = o.text||"";
+      const nx = $("#tu_next"), alt = $("#tu_alt"), wt = $("#tu_wait");
+      nx.hidden = !o.next; nx.textContent = o.next||""; alt.hidden = !o.alt; alt.textContent = o.alt||"";
+      wt.hidden = !o.hint; wt.textContent = o.hint||"";
+      const el = T.get && T.get();
+      if(el && o.scroll!==false){ const r = el.getBoundingClientRect(); if(r.top < 60 || r.bottom > innerHeight-160) el.scrollIntoView({block:"center", behavior: motion() ? "smooth" : "auto"}); }
+      const done = v => { nx.onclick = alt.onclick = $("#tu_skip").onclick = null; if(fn) T.ev.delete(fn); res(v); };
+      nx.onclick = () => { if(o.check && !o.check()) return; sfx(sPage); done("next"); };
+      alt.onclick = () => done("alt");
+      $("#tu_skip").onclick = () => { if(fn) T.ev.delete(fn); T.stop = true; rej("stop"); };
+      const fn = o.wait ? e => { if(o.wait(e)) done(e); } : null;
+      if(fn) T.ev.add(fn);
+      if(!o.wait) setTimeout(()=>{ if(!nx.hidden) nx.focus({preventScroll:true}); }, 50);
+    });
+  }
+  const tutoHide = on => { $("#tuto").style.visibility = on ? "hidden" : ""; };
+  const tutoPause = async (T, ms) => { tutoHide(true); T.get = null; await wait(ms); if(T.stop) throw "stop"; tutoHide(false); };
+  const tutoEvent = (T, pred) => new Promise(res=>{ const f = e => { if(pred(e)){ T.ev.delete(f); res(e); } }; T.ev.add(f); });
+  async function tutoRun(T){
+    const phone = matchMedia("(max-width:600px)").matches;
+    view = "list"; tab = "backlog"; q = ""; fcat = ""; lateOnly = false; $("#q").value = ""; $("#filters").hidden = true; renderCats(); savePrefs(); render();
+    window.scrollTo({top:0});
+    const P = "Présentation", C = "Première chronique";
+    await tutoStep(T, {n:P+" · 1/7", title:"Bienvenue, aventurier !", text:"Chroniques est ton tableau de quêtes : tâches, achats, démarches, livres, films… Un petit tour de l'interface, puis tu mènes ta première chronique de bout en bout.", next:"C'est parti"});
+    await tutoStep(T, {n:P+" · 2/7", el:"#addForm", title:"Ajouter une chronique", text: phone ? "Écris un titre ici puis touche « + » pour créer une chronique. Plus bas dans la liste, le bouton rond « + » fait pareil." : "Écris un titre ici puis « Ajouter une chronique » pour créer une chronique.", next:"Suivant"});
+    await tutoStep(T, {n:P+" · 3/7", el:"#tabs", title:"Le parcours d'une chronique", text:"À l'affiche : ce qui t'attend. En route : ce que tu as commencé. Accomplies : tes exploits. Abandonnées : ce que tu as laissé tomber.", next:"Suivant"});
+    await tutoStep(T, {n:P+" · 4/7", el:".tools", title:"Chercher, trier, regarder", text:"La loupe cherche et filtre par catégorie, ↕ trie, et tu choisis la vue : liste, semaine ou mois.", next:"Suivant"});
+    await tutoStep(T, {n:P+" · 5/7", el:"#purse", title:"Ta bourse", text:"Chaque chronique accomplie y verse des pièces, selon sa récompense (cuivre, argent, or, platine) et sa difficulté. Le détail est dans le barème des pièces, depuis ton profil.", next:"Suivant"});
+    await tutoStep(T, {n:P+" · 6/7", el:"#rank", title:"Ton rang", text:"Plus ta bourse grossit, plus tu montes : Apprenti, Écuyer, Chevalier, Champion, Héros, Légende. Touche ton rang pour ouvrir ton profil : citations, barème des pièces, animations… et ce tuto.", next:"Suivant"});
+    await tutoStep(T, {n:P+" · 7/7", el:"#sndBtn", title:"Les sons", text:"Ils sont coupés au départ. Touche ici pour entendre la plume, le parchemin et les pièces.", next:"À toi de jouer"});
+
+    // ---- Première chronique de bout en bout ----
+    let id = null;
+    while(!id){
+      window.scrollTo({top:0, behavior: motion() ? "smooth" : "auto"});
+      await tutoStep(T, {n:C+" · 1/6", el:"#addForm", scroll:false, title:"Ta première chronique", text:`Écris un titre, par exemple « Arroser les plantes », puis touche ${phone ? "« + »" : "« Ajouter une chronique »"}.`, hint:"J'attends ton titre…", wait:e=>e.t==="open"});
+      await tutoPause(T, motion() ? 950 : 120);
+      const shut = e => e.t==="close" || e.t==="saved";
+      const fiche = [
+        {el:"#e_t", title:"La fiche de chronique", text:"Voici sa fiche. Le titre se modifie ici.", check:()=>{ if($("#e_t").value.trim()) return true; $("#e_t").focus(); $("#e_t").placeholder = "Donne un titre à ta chronique"; return false; }},
+        {el:"#w_rw", title:"La récompense", text:"Choisis ce que vaut la chronique : cuivre, argent, or ou platine. Plus c'est précieux, plus ta bourse se remplit."},
+        {el:"#w_dif", title:"La difficulté", text:"Facile, Moyen, Difficile ou Inhumain : les crânes multiplient la récompense. Le gain s'affiche juste en dessous."},
+        {el:()=>document.querySelector("#p_date").parentElement, title:"La date prévue", text:"Aujourd'hui, demain, ce week-end… ou une date précise. Les chroniques en retard sont signalées en haut."},
+        {el:()=>document.querySelector("#p_cat").parentElement, title:"La catégorie", text:"Maison, Achats, Démarches, Lire, Regarder… Chaque catégorie ajoute ses propres champs (budget, auteur, plateforme…)."}
+      ];
+      let closed = false;
+      for(let k=0; k<fiche.length && !closed; k++){
+        const r = await tutoStep(T, Object.assign({n:C+" · 2/6", next:"Suivant", free:true, wait:shut}, fiche[k]));
+        if(r!=="next"){ closed = true; if(r.t==="saved") id = r.id; }
+      }
+      if(closed) continue;
+      const r = await tutoStep(T, {n:C+" · 3/6", el:"#e_ok", free:true, title:"Épingle-la au tableau", text:`Touche « ${$("#e_ok").textContent} » : ta chronique rejoint À l'affiche.`, hint:"J'attends ton geste…", wait:e=>e.t==="saved"||e.t==="close"});
+      if(r.t==="saved") id = r.id;
+    }
+    const itOf = () => items.find(x=>x.id===id);
+    const rowAct = () => document.querySelector(`.rowwrap[data-id="${CSS.escape(id)}"] .act`);
+    await tutoPause(T, motion() ? 2900 : 250);
+    const gone = e => e.t==="moved" && e.id===id;
+    let it = itOf();
+    if(it && stOf(it)==="backlog"){
+      if(tab!=="backlog"){ tab = "backlog"; render(); }
+      await tutoStep(T, {n:C+" · 4/6", el:rowAct, title:"Partir à l'aventure", text:"Ta chronique est À l'affiche. Quand tu t'y mets, touche l'âne « Partir » : elle passe En route.", hint:"Touche « Partir »…", wait:gone});
+      await tutoPause(T, motion() ? 1800 : 250);
+    }
+    it = itOf();
+    if(it && stOf(it)==="encours"){
+      if(tab!=="encours") await tutoStep(T, {n:C+" · 5/6", el:'[data-tab="encours"]', title:"Elle est en route", text:"Ouvre l'onglet En route pour la retrouver.", hint:"Touche l'onglet…", wait:e=>e.t==="tab" && e.tab==="encours"});
+      await tutoStep(T, {n:C+" · 5/6", el:rowAct, title:"Mission accomplie ?", text:"Une fois la chronique faite, touche le tampon « Accomplir » pour encaisser ta récompense.", hint:"Touche « Accomplir »…", wait:gone});
+      // laisser passer le tampon, les pièces, la citation et un éventuel nouveau rang
+      tutoHide(true); T.get = null; await wait(900);
+      for(let calm=0; calm<4;){ if(T.stop) throw "stop"; await wait(400); calm = (quoteDue || ovOn || document.querySelector(".qup,.rankup")) ? 0 : calm+1; }
+      tutoHide(false);
+    }
+    it = itOf();
+    await tutoStep(T, {n:C+" · 6/6", el:"#purse", title:"Bravo !", text:`${it && stOf(it)==="termine" ? `Les pièces de « ${it.titre} » sont tombées dans ta bourse, et la chronique rejoint les Accomplies.` : "Tu as fait le tour du parcours d'une chronique."} Tu peux revoir ce tuto à tout moment : touche ton rang, puis « Revoir le tuto ».`, next:"Garder ma chronique", alt: it ? "La supprimer" : ""})
+      .then(v => { if(v==="alt" && itOf()){ const x = itOf(); sfx(sTear); remove(x.id); toast(`« ${x.titre} » supprimée`, x); } });
+  }
 
   renderCats();
   render();
