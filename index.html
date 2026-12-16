@@ -751,14 +751,14 @@ html[data-theme="fl"] .sqfin{background:rgba(232,185,35,.16);border-color:rgba(1
 .np textarea{width:100%;box-sizing:border-box;min-height:200px;max-height:50vh;resize:vertical;background:rgba(255,251,238,.72);border:none;border-radius:6px;padding:10px 12px;font:17.5px/1.6 var(--fb);color:#2a1d12;outline:none;box-shadow:inset 0 1px 4px rgba(90,60,20,.22);overflow-wrap:anywhere;tab-size:4;scroll-padding:12px}
 .np textarea::placeholder{color:rgba(106,86,64,.6);font-style:italic}
 .np-foot{align-items:center;gap:8px}
-.np-tools{display:flex;gap:6px;margin-right:auto;flex:none}
 .np-foot .btn{min-width:0;flex:0 1 auto}
-.np-tools button{white-space:nowrap;cursor:pointer;min-width:40px;min-height:38px;padding:4px 10px;border:1px solid rgba(106,86,64,.45);border-radius:8px;background:rgba(255,251,238,.6);color:var(--ink);font:700 15px var(--fb)}
-.np-tools button:active{transform:scale(.94)}
 .np-cnt{font:12.5px var(--fb);color:var(--soft);white-space:nowrap}
-html[data-theme="fl"] .np-tools button{border-radius:3px;border-color:#5a5046;background:#e6e1d6;font-family:"Barlow Condensed",var(--fb)}
 .np textarea:focus-visible{box-shadow:0 0 0 2px rgba(124,33,23,.35)}
 .np-foot{display:flex;justify-content:flex-end}
+/* Téléphone : le parchemin des notes prend tout l'écran visible (clavier compris) */
+.np.vv{inset:auto;position:absolute;border-radius:12px;background:rgba(20,12,6,.7)}
+.np.vv .np-scroll{width:100%;height:100%}
+.np.vv .np-rod{margin:0 -4px}
 
 /* Couleurs des crans (après les règles de pastilles, pour rester visibles) */
 .crans.l1{--sk:#d4a10f}
@@ -1242,7 +1242,8 @@ html.still *,html.still *::before,html.still *::after{animation:none!important;t
 /* A6 : catégorie repliée (seule la choisie, ▾ pour changer), liste dépliée sur plusieurs lignes */
 #p_cat.cf .pill:not([aria-pressed="true"]){display:none}#p_cat.cf .pill[aria-pressed="true"]::after{content:"▾";margin-left:6px;opacity:.7}
 #p_cat:not(.cf){flex-wrap:wrap!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important;margin-right:0!important;padding-right:0!important}
-@media(max-width:600px){#p_dif{display:grid!important;grid-template-columns:1fr 1fr;gap:6px;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important;margin-right:0!important;padding-right:0!important}#p_dif .pill{justify-content:center;min-width:0}}
+/* Difficulté sur une seule ligne (téléphone compris) : 4 cases égales, crânes/jauge au-dessus du libellé */
+#p_dif{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important;margin-right:0!important;padding-right:0!important}#p_dif .pill{flex-direction:column;justify-content:center;gap:3px!important;min-width:0;min-height:54px!important;padding:5px 3px!important;font-size:13.5px!important;line-height:1.1;text-align:center;border-radius:12px;white-space:nowrap}html[data-theme="fl"] #p_dif .pill{border-radius:3px}
 /* Récompense en tuiles (choix A, tous thèmes) */
 #p_rw.rwt{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important;padding:6px 0 0!important;margin-right:0!important}
 #p_rw .rwt-t{--mc:#b9a274;position:relative;flex-direction:column;justify-content:flex-start!important;gap:3px;min-height:0!important;padding:8px 2px 6px!important;border-radius:12px;border:1.5px solid rgba(0,0,0,.14);opacity:.78;font-weight:400;transition:transform .15s,box-shadow .15s,opacity .15s,background .15s}
@@ -1593,8 +1594,13 @@ html[data-theme="fl"] #cxm .cxlift{border-radius:2px}
 #editForm.live #sqSec .sqadd{display:none}
 #editForm.live #sqSec .sqadd.on{display:flex}
 #editForm.live #sq_ul .sqx{display:none}
-#sq_add2{display:none;margin-left:auto;width:34px;height:34px;border-radius:50%;border:1.5px dashed currentColor;background:transparent;color:inherit;font-size:20px;line-height:1;cursor:pointer;opacity:.85}
-#editForm.live #sq_add2{display:inline-grid;place-items:center}
+#sqSec .sqadd{display:none!important}
+/* Fiche épurée : difficulté en icônes seules, sablier à côté des notes */
+#p_dif .pill{min-height:46px!important}
+#p_dif .crans{height:26px;zoom:1.5}
+.notes-row{flex-wrap:nowrap}
+.notes-row .waitbtn{position:static;transform:none;flex:none}
+#sq_add2{display:inline-grid;place-items:center;flex:none;width:34px;height:34px;padding:0;border-radius:50%;border:1.5px dashed currentColor;background:transparent;color:inherit;font-size:20px;line-height:1;cursor:pointer;opacity:.85}
 #editForm.live #sqSec .sqh{display:flex;align-items:center}
 #e_saved{display:none;font-size:13px;opacity:.65;margin-right:8px;white-space:nowrap;transition:opacity .3s}
 #editForm.live #e_saved{display:inline}
@@ -1696,6 +1702,82 @@ html[data-theme="fl"] .wsec{font-family:"Barlow Condensed",sans-serif;letter-spa
 html[data-theme="fl"] .wsec .wr{font-family:Barlow,sans-serif;text-transform:none;letter-spacing:0;color:#e8b923}
 html[data-theme="fl"] .wchip{background:#2a241e;color:#e8d9a8}
 html[data-theme="fl"] .wchip.hot{background:#e8b923;color:#1e1a16}
+/* ---------- Plus tard (sommeil) et chroniques qui reviennent ---------- */
+.wic.lune{color:#3b4a7a}
+.wsec .wic.lune{color:#b9c6ff}
+#cx .wic.lune{color:inherit;width:20px;height:20px}
+.wchip.slc{background:#dfe2f0;color:#2e3a66}
+.wchip.wkc{background:#f6e3a8;color:#6b4a00;animation:wkIn .6s ease-out}
+.wchip.wkc .wic.lune{color:#b07a12}
+@keyframes wkIn{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08)}100%{transform:none;opacity:1}}
+html[data-theme="fl"] .wchip.slc{background:#1d2a33;color:#8fe9ff}
+html[data-theme="fl"] .wchip.slc .wic.lune,html[data-theme="fl"] .wsec .wic.lune{color:#35e0ff}
+html[data-theme="fl"] .wchip.wkc{background:#ff8a1e;color:#1b0d02}
+html[data-theme="fl"] .wchip.wkc .wic.lune{color:#1b0d02}
+.recb{display:inline-block;margin-left:5px;font-size:12.5px;font-weight:700;white-space:nowrap;border-radius:999px;padding:1px 7px;color:#5a3a1a;background:rgba(176,136,80,.22)}
+html[data-theme="fl"] .recb{color:#0b6a80;background:rgba(53,224,255,.18)}
+.datebar{display:flex;align-items:center;gap:8px}
+.datebar #p_date{flex:1 1 auto;min-width:0}
+.recbtn{flex:none;position:relative;width:42px;height:34px;border-radius:10px;display:grid;place-items:center;cursor:pointer;padding:0;background:transparent;border:1.5px dashed #a8875a;color:var(--ink);transition:background .2s,box-shadow .2s}
+.recbtn svg{opacity:.45;width:20px;height:20px}
+.recbtn.on{background:#6e4510;border:1.5px solid #6e4510;color:#f6e3a8;box-shadow:0 0 0 3px rgba(110,69,16,.25)}
+.recbtn.on svg{opacity:1}
+.recbtn .tg{position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:10.5px;font-weight:800;padding:0 5px;border-radius:999px;background:var(--ink);color:var(--parch);line-height:1.35;pointer-events:none}
+.datebar:has(.recbtn.on){padding-bottom:6px}
+html[data-theme="fl"] .recbtn{border-color:#8a7a5a;border-radius:4px}
+html[data-theme="fl"] .recbtn.on{background:#e8b923;border-color:#e8b923;color:#1e1a16;box-shadow:0 0 0 3px rgba(232,185,35,.35)}
+.rq{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(20,12,6,.55);border-radius:inherit}
+.rq[hidden]{display:none}
+.rq-box{width:100%;max-width:400px;background:linear-gradient(170deg,var(--parch),var(--parch-2));color:var(--ink);border:1px solid #b9a274;border-radius:16px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.55)}
+html[data-theme="fl"] .rq-box{border:3px solid #3a332b;border-radius:8px}
+.rq-box h3{margin:0 0 10px;text-align:center;font-family:var(--fd);font-size:20px}
+.rq-quick{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:4px}
+.rq-quick .pill{min-height:34px;padding:4px 10px;font-size:14px;white-space:nowrap}
+.rq-wh{position:relative;display:flex;gap:10px;justify-content:center;align-items:center;margin:2px 0}
+.rq-wh::before{content:"";position:absolute;left:0;right:0;top:42px;height:42px;border-top:2px solid #6e4510;border-bottom:2px solid #6e4510;background:rgba(110,69,16,.12);border-radius:8px;pointer-events:none}
+html[data-theme="fl"] .rq-wh::before{border-color:#e8b923;background:rgba(232,185,35,.16)}
+.rq-lbl{position:relative;font-size:17px;font-weight:700;white-space:nowrap;min-width:64px;text-align:right}
+.rq-w{position:relative;height:126px;width:64px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;text-align:center;overscroll-behavior:contain;-webkit-mask-image:linear-gradient(transparent,#000 35%,#000 65%,transparent);mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);outline:none}
+.rq-w::-webkit-scrollbar{display:none}
+.rq-w.big{width:124px}
+.rq-w::before,.rq-w::after{content:"";display:block;height:42px}
+.rq-w div{height:42px;line-height:42px;font-size:17px;opacity:.5;scroll-snap-align:center;cursor:pointer;transition:opacity .15s,font-size .15s}
+.rq-w div.on{font-size:22px;font-weight:800;opacity:1}
+.rq-w:focus-visible{box-shadow:0 0 0 2px var(--ink);border-radius:8px}
+#rq_dep{margin-top:8px}
+#rq_dep .fl{display:block}
+.rq-seg{display:flex;border:1px solid #b9a274;border-radius:999px;overflow:hidden}
+.rq-seg button{flex:1;cursor:pointer;border:0;padding:8px 6px;font-size:14px;background:#fbf4e1;color:var(--ink);min-height:38px}
+.rq-seg button[aria-pressed="true"]{background:var(--ink);color:var(--parch);font-weight:800}
+html[data-theme="fl"] .rq-seg{border-radius:6px}
+html[data-theme="fl"] .rq-seg button{background:#e2dccd}
+html[data-theme="fl"] .rq-seg button[aria-pressed="true"]{background:#1e1a16;color:#e8b923}
+.rq-nx{margin:10px 2px 0;font-size:14px;opacity:.85;min-height:1.2em}
+.rq-f{display:flex;gap:10px;margin-top:12px}
+.rq-f > *{flex:1}
+.recnx{margin:6px 2px 0;font-size:13px;opacity:.75}
+#cxp .g.lt .c{justify-content:space-between}
+#cxp .g.lt .c small{font-size:12px;margin-left:auto;opacity:.75}
+#cxp .g.lt .c.wk{grid-column:1/-1;justify-content:center}
+#cxp .g.lt [data-cxdate]{position:relative}
+#cxDate{position:absolute;inset:0;opacity:0;width:100%;height:100%;pointer-events:none;border:0;padding:0}
+/* Saisie magique */
+.add{position:relative}
+.mgbk{position:absolute;pointer-events:none;overflow:hidden;white-space:pre;color:transparent;z-index:2;box-sizing:border-box;border:1px solid transparent}
+.mgbk .mk{border-radius:4px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.mk.d{background:rgba(70,130,220,.28)}.mk.r{background:rgba(230,180,30,.38)}.mk.f{background:rgba(200,50,40,.26)}.mk.c{background:rgba(60,160,70,.28)}
+#mg{position:fixed;z-index:1200;box-sizing:border-box;padding:10px 12px;border-radius:10px;background:linear-gradient(170deg,#f6ead0,#e4cc98);border:2px solid #6b4320;color:#2a1d12;box-shadow:0 8px 24px rgba(0,0,0,.55);animation:cxIn .14s ease-out}
+#mg .mgt{font-size:13px;opacity:.75;margin:0 2px 7px}
+#mg .mgc{display:flex;flex-wrap:wrap;gap:7px}
+#mg .mgp{display:inline-flex;align-items:center;gap:6px;padding:5px 6px 5px 10px;border-radius:16px;background:#fff6e0;border:1.5px solid #b08850;font:inherit;font-weight:700;font-size:14.5px;color:#3a2614;cursor:pointer}
+#mg .mgp .coin{width:20px;height:20px}
+#mg .mgp .dot{width:10px;height:10px;border-radius:50%}
+#mg .mgp .x{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:12px;opacity:.55;background:rgba(0,0,0,.08)}
+#mg .mgh{margin:9px 2px 0;font-size:12.5px;opacity:.7}
+html[data-theme="fl"] #mg{background:linear-gradient(170deg,#30363b,#22272b);border:2px solid #4a5258;border-radius:6px;color:#e9edf0}
+html[data-theme="fl"] #mg .mgp{background:#1a1e21;border-color:#4a5258;color:#e9edf0;border-radius:4px}
+html[data-theme="fl"] #mg .mgp .x{background:rgba(255,255,255,.1)}
+html[data-theme="fl"] .mk.d{background:rgba(53,224,255,.3)}html[data-theme="fl"] .mk.r{background:rgba(255,200,40,.38)}html[data-theme="fl"] .mk.f{background:rgba(255,90,60,.34)}html[data-theme="fl"] .mk.c{background:rgba(120,230,130,.3)}
 html[data-theme="fl"] .waitbtn{border-color:#8a7a5a}
 html[data-theme="fl"] .waitbtn[aria-pressed="true"]{background:#e8b923;border-color:#e8b923;box-shadow:0 0 0 3px rgba(232,185,35,.35)}
 html[data-theme="fl"] .waitbtn.flip .wic{animation:wPing .6s ease-out}
@@ -1734,6 +1816,13 @@ html[data-theme="fl"] .waitbtn.flip .wic{animation:wPing .6s ease-out}
 .lbt.del{margin-left:auto;color:#9e2a1f;border-color:transparent}
 .lbt.y{background:#9e2a1f;color:#fff;border-color:#9e2a1f}
 .lq{font-size:14px;font-weight:700}
+.lchip[data-lch],.lul li{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.lul input.ledit{font:inherit;font-size:16px;color:inherit;background:rgba(255,255,255,.45);border:0;border-bottom:1.5px solid currentColor;border-radius:4px 4px 0 0;padding:6px 6px;outline:none}
+.lchip.lpon,.lul li.lpon{position:relative;z-index:2001;transform:scale(1.03);box-shadow:0 8px 22px rgba(0,0,0,.45);transition:transform .14s,box-shadow .14s}
+.lul li.lpon{background:rgba(255,255,255,.55);border-radius:6px;padding-left:6px;padding-right:6px}
+#cxm .cxbg.ls{background:rgba(12,6,2,.18);-webkit-backdrop-filter:none;backdrop-filter:none}
+#cx .it:disabled{opacity:.4;cursor:default}
+#cxp .c .lic{font-size:16px}
 html[data-theme="fl"] .lchip{font-family:Barlow,sans-serif;background:#2a241e;color:#e8d9a8;border-color:#5a4a3a}
 html[data-theme="fl"] .lchip.on{background:#e8b923;color:#1e1a16;border-color:#e8b923}
 html[data-theme="fl"] .lcard{background:#d8d2c4;color:#1e1a16;border-color:#5a4a3a;font-family:Barlow,sans-serif;border-radius:4px}
@@ -1741,6 +1830,29 @@ html[data-theme="fl"] .lul li,html[data-theme="fl"] .ladd{border-top-color:#9a92
 html[data-theme="fl"] .lul .lck{border-color:rgba(30,26,22,.6)}
 html[data-theme="fl"] .lul li.ok .lck{background:#8fae4a;border-color:#8fae4a}
 /* Lignes plus denses (choix de Pascal, maquette A) : titre sur toute la largeur, en dessous valeur en pièces, date et bouton compact */
+/* Sous-quêtes dépliées sous la ligne (v195) : suite de la carte (même fond, même liseré de catégorie), case alignée sous le titre, lignes compactes, poignée ≡ à droite */
+.board .sqdrop{background:linear-gradient(170deg,var(--parch-2),var(--parch));border-left:6px solid var(--cc,var(--c-autre));border-top:0;padding:0 8px 6px 14px;box-shadow:inset 0 7px 6px -6px rgba(60,40,20,.35)}
+.board .sqdrop .squl{margin-left:0}
+.board .sqdrop .sqli{gap:9px;min-height:34px;border-bottom:0;background-image:linear-gradient(90deg,rgba(106,86,64,.28),rgba(106,86,64,.28));background-size:calc(100% - 31px) 1px;background-position:31px 100%;background-repeat:no-repeat}
+.board .sqdrop .sqli:last-child{background-image:none}
+.board .sqdrop .sqck{width:22px;height:22px;font-size:12px;border-width:1.5px}
+.board .sqdrop .sqtx{font:15px/1.3 var(--fb);padding:6px 0}
+.board .sqdrop .sqx{width:30px;height:30px;font-size:17px;opacity:.4;margin-right:-4px}
+.board .sqdrop .sqgrip{order:9;width:30px;margin:0 -4px 0 0;opacity:.45}
+.board .sqdrop .sqgrip i{width:14px}
+html.sqgel,html.sqgel body{overflow:hidden!important;overscroll-behavior:none}html.sqgel .wrap{overflow-y:hidden!important}
+.sqgrip{position:relative;-webkit-touch-callout:none}.sqgrip::after{content:"";position:absolute;inset:-4px -8px}/* poignée plus facile à attraper au doigt */
+.board .sqdrop .sqadd{min-height:34px;gap:9px}
+.board .sqdrop .sqadd .sqplus{width:22px;height:22px;font-size:20px;text-align:center}
+.board .sqdrop .sqadd input{font-size:14.5px;border-bottom:1px dashed rgba(106,86,64,.3);margin-right:56px;padding:4px 0}
+.board .sqdrop .sqfin{margin:4px 0 2px}
+.board .sqdrop .sqli.sqlift{background:linear-gradient(170deg,#fffaf0,#f3e3bd)}
+html[data-theme="fl"] .board .sqdrop{background:linear-gradient(170deg,var(--parch-2),#b7b0a1);box-shadow:inset 0 7px 6px -6px rgba(0,0,0,.45)}
+html[data-theme="fl"] .board .sqdrop .sqli{background-image:linear-gradient(90deg,rgba(30,26,22,.22),rgba(30,26,22,.22))}
+html[data-theme="fl"] .board .sqdrop .sqli:last-child{background-image:none}
+html[data-theme="fl"] .board .sqdrop .sqli.sqlift{background:linear-gradient(170deg,#f1eee6,#d8d2c4)}
+html[data-theme="fl"] .board .sqdrop .sqck{border-width:1.5px}
+html[data-theme="fl"] .board .sqdrop .sqadd input{border-bottom-color:rgba(30,26,22,.3)}
 .board .row{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"ti ti ti" "rd w a";row-gap:0;column-gap:12px;padding:5px 8px 2px 14px;min-height:0}
 .board .row .ti{grid-area:ti;line-height:1.25}
 .board .row>.rd{grid-area:rd;display:inline-flex;align-items:center;gap:5px;margin:0;white-space:nowrap}
@@ -1756,6 +1868,16 @@ html[data-theme="fl"] .lul li.ok .lck{background:#8fae4a;border-color:#8fae4a}
 .board{gap:6px}
 @media(min-width:601px){.thead{display:flex;gap:14px;padding:0 14px 0 20px}.thead>span:last-child{display:none}}
 .board .row .nail{top:3px;left:3px}
+/* Pastille au métal sur les lignes (maquette C) : valeur + crânes/jauge, fond couleur de la récompense */
+.board .row .gn.mp{gap:5px;padding:1px 8px 1px 8px;border-radius:999px;min-height:21px;border:1px solid rgba(0,0,0,.2);opacity:1;font-size:13.5px}
+.board .row .gn.mp b{font-weight:800}
+.board .row .gn.mp .crans{--hole:rgba(255,255,255,.75)}
+.board .row .gn.mp.cuivre{background:linear-gradient(#e7a879,#b96a3a);color:#2a1508}
+.board .row .gn.mp.argent{background:linear-gradient(#f2f4f6,#aeb5bc);color:#1e1e22}
+.board .row .gn.mp.or{background:linear-gradient(#ffe48f,#d5a019);color:#3a2700}
+.board .row .gn.mp.platine{background:linear-gradient(#f6fbff,#a9c3e0);color:#14243a;box-shadow:0 0 6px rgba(170,215,255,.8)}
+.board .row .gn.mp.got{opacity:.55;filter:saturate(.6)}
+.board .row .gn.nom{opacity:.85}
 /* En-tête resserré (maquette C) : « + Liste » rejoint la barre d'outils, onglets, saisie et vues moins hauts */
 .tools .lchip{padding:4px 12px;min-height:34px;font-size:14.5px}
 .lists:empty{display:none}
@@ -1876,14 +1998,13 @@ html[data-theme="fl"] .lul li.ok .lck{background:#8fae4a;border-color:#8fae4a}
         <div><label class="fl" for="e_t">Titre</label><input class="fi" id="e_t" maxlength="140"></div>
         <div id="w_rw"><span class="fl">Récompense <span class="req" aria-hidden="true">*</span></span><div class="pills rwt" id="p_rw" role="group" aria-label="Récompense (obligatoire)"></div></div>
         <div id="w_dif"><span class="fl">Difficulté <span class="req" aria-hidden="true">*</span></span><div class="pills" id="p_dif" role="group" aria-label="Difficulté (obligatoire)"></div></div>
-        <div class="gainrow"><p class="gain" id="e_gain"></p><button type="button" class="waitbtn" id="e_wait" aria-pressed="false"></button></div>
         <div class="waitbox" id="waitBox" hidden><p class="wsub" id="w_sub"></p><div class="wf"><label class="fl" for="e_qui">Qui ou quoi</label><input class="fi" id="e_qui" maxlength="80" placeholder="facultatif" autocomplete="off"></div><div class="wf"><span class="fl">Relancer</span><div class="pills sm" id="p_rel" role="group" aria-label="Relancer"></div></div><input class="fi" type="date" id="e_rel" aria-label="Date de relance" hidden></div>
         <p class="err" id="e_err" role="alert" hidden></p>
-        <div class="notes-row"><span class="fl">Notes</span><button type="button" class="scroll-btn" id="e_nb" aria-haspopup="dialog" aria-controls="np"><span class="scroll-ic" aria-hidden="true"></span><span id="e_nprev"><span class="np-t">Dérouler le parchemin</span><span class="np-more" hidden></span></span></button></div>
+        <div class="notes-row"><button type="button" class="scroll-btn" id="e_nb" aria-haspopup="dialog" aria-controls="np" aria-label="Notes"><span class="scroll-ic" aria-hidden="true"></span><span id="e_nprev"><span class="np-t">Dérouler le parchemin</span><span class="np-more" hidden></span></span></button><button type="button" class="waitbtn" id="e_wait" aria-pressed="false"></button></div>
       </section>
-      <section class="sec sq" id="sqSec"><div class="sqh"><span class="fl" id="sq_l">Sous-quêtes</span><span class="sqn" id="sq_n"></span><span class="sqbar" aria-hidden="true"><i id="sq_bar"></i></span><button type="button" id="sq_add2" aria-label="Ajouter">+</button></div><ul class="squl" id="sq_ul"></ul><div class="sqadd"><button type="button" class="sqplus" id="sq_plus" aria-label="Ajouter">+</button><input id="sq_new" maxlength="140" enterkeyhint="done" autocomplete="off"></div><div class="sqfin" id="sq_fin" hidden><span id="sq_fint"></span><button type="button" class="btn" id="sq_finok"></button><button type="button" class="ghost" id="sq_finno">Plus tard</button></div></section>
+      <section class="sec sq" id="sqSec"><div class="sqh"><span class="fl" id="sq_l">Sous-quêtes</span><button type="button" id="sq_add2" aria-label="Ajouter">+</button><span class="sqn" id="sq_n"></span><span class="sqbar" aria-hidden="true"><i id="sq_bar"></i></span></div><ul class="squl" id="sq_ul"></ul><div class="sqadd" hidden><button type="button" class="sqplus" id="sq_plus" aria-label="Ajouter">+</button><input id="sq_new" maxlength="140" enterkeyhint="done" autocomplete="off"></div><div class="sqfin" id="sq_fin" hidden><span id="sq_fint"></span><button type="button" class="btn" id="sq_finok"></button><button type="button" class="ghost" id="sq_finno">Plus tard</button></div></section>
       <section class="sec">
-        <div><span class="fl">Date prévue</span><div class="pills sm" id="p_date"></div><input class="fi" type="date" id="e_d" aria-label="Date précise" hidden style="margin-top:6px"></div>
+        <div><span class="fl">Date prévue</span><div class="datebar"><button type="button" class="recbtn" id="e_rec" aria-haspopup="dialog" aria-controls="rq" aria-label="Revient : non" title="Revient"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.6-4.5"/><path d="M4.6 2.8v4.1h4.1"/><path d="M4 13a8 8 0 0 0 14.6 4.5"/><path d="M19.4 21.2v-4.1h-4.1"/></svg><span class="tg" id="e_rectg" hidden></span></button><div class="pills sm" id="p_date"></div></div><input class="fi" type="date" id="e_d" aria-label="Date précise" hidden style="margin-top:6px"><p class="recnx" id="recNx" hidden></p></div>
       </section>
       <section class="sec">
         <div class="catsel"><span class="fl">Catégorie</span><div class="pills" id="p_cat"></div></div>
@@ -1893,13 +2014,23 @@ html[data-theme="fl"] .lul li.ok .lck{background:#8fae4a;border-color:#8fae4a}
       <p class="meta" id="e_date"></p>
       </section>
     </div>
+    <div class="rq" id="rq" hidden role="dialog" aria-modal="true" aria-labelledby="rq_h">
+      <div class="rq-box">
+        <h3 id="rq_h">↻ Elle revient…</h3>
+        <div class="rq-quick"><button type="button" class="pill" data-rq="">Jamais</button><button type="button" class="pill" data-rq="1s">Chaque semaine</button><button type="button" class="pill" data-rq="1m">Chaque mois</button></div>
+        <div class="rq-wh"><span class="rq-lbl" id="rq_tl">tous les</span><div class="rq-w" id="rq_n" tabindex="0" role="listbox" aria-label="Nombre"></div><div class="rq-w big" id="rq_u" tabindex="0" role="listbox" aria-label="Unité"></div></div>
+        <div id="rq_dep"><span class="fl">Compter depuis</span><div class="rq-seg" role="group" aria-label="Compter depuis"><button type="button" data-de="ech">la date prévue</button><button type="button" data-de="fin" id="rq_fin">l'accomplissement</button></div></div>
+        <p class="rq-nx" id="rq_nx"></p>
+        <div class="rq-f"><button type="button" class="ghost" id="rq_no">Annuler</button><button type="button" class="btn" id="rq_ok">Valider</button></div>
+      </div>
+    </div>
     <div class="np" id="np" hidden role="dialog" aria-modal="true" aria-labelledby="np_t">
       <div class="np-scroll">
         <div class="np-rod" aria-hidden="true"></div>
         <div class="np-paper">
           <div class="np-head"><h3 id="np_t">Notes</h3><button type="button" class="x" id="np_x" aria-label="Fermer les notes">×</button></div>
           <textarea id="e_n" aria-labelledby="np_t" placeholder="Idées, auteur, réalisateur, matériel à prévoir…"></textarea>
-          <div class="np-foot"><span class="np-tools"><button type="button" id="np_li" title="Met une case à cocher (☐) au début des lignes ; Entrée ajoute la case suivante ; touche une case pour la cocher" aria-label="Liste à cocher">☐ Cases à cocher</button></span><button class="btn" type="button" id="np_ok" data-t="notes.fermer">Refermer le parchemin</button></div>
+          <div class="np-foot"><button class="btn" type="button" id="np_ok" data-t="notes.fermer">Refermer le parchemin</button></div>
         </div>
         <div class="np-rod" aria-hidden="true"></div>
       </div>
@@ -2022,7 +2153,7 @@ html[data-theme="fl"] .lul li.ok .lck{background:#8fae4a;border-color:#8fae4a}
       <button type="button" class="pf-r pf-dg" data-ic="🗑️" id="btnWipe">Tout supprimer<span class="v"></span></button>
       <button type="button" class="pf-r pf-dg" data-ic="⚠️" id="btnDelAcc" hidden>Supprimer mon compte<span class="v"></span></button>
     </div>
-    <p class="pver">Chroniques V3.8</p>
+    <p class="pver">Chroniques V3.9</p>
   </div>
 </div>
 </div>
@@ -2142,7 +2273,39 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
   const isWait = i => !!i.attente && isOpen(i);
   const waitDue = i => isWait(i) && !!i.relance && i.relance <= today();   // relance arrivée : elle remonte dans la liste
   const waitHid = i => isWait(i) && !waitDue(i);                          // rangée dans la section repliée
-  const isLate = i => i.echeance && isOpen(i) && !isWait(i) && i.echeance < today();
+  // Plus tard (champ dort = "AAAA-MM-JJTHH:MM", heure locale) : la chronique dort à part, puis revient en tête de liste (3 jours au plus)
+  const nowL = () => { const d = new Date(); return ymd(d)+"T"+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); };
+  const isSleep = i => !!i.dort && isOpen(i) && i.dort > nowL();
+  const isWoke = i => !!i.dort && isOpen(i) && i.dort <= nowL() && i.dort.slice(0,10) >= ymd(addDays(new Date(), -3));
+  const isLate = i => i.echeance && isOpen(i) && !isWait(i) && !isSleep(i) && i.echeance < today();
+  // Chroniques qui reviennent (champ rec = N + unité : "1j", "2s", "3m", "1a"… ; recDe = "ech" date prévue / "fin" accomplissement)
+  const RECU = {j:["jour","jours","Chaque jour","Tous les","j"], s:["semaine","semaines","Chaque semaine","Toutes les","sem."], m:["mois","mois","Chaque mois","Tous les","mois"], a:["an","ans","Chaque année","Tous les","an"]};
+  function recLbl(r){ const m = /^(\d+)([jsma])$/.exec(r||""); if(!m) return null; const n = +m[1], u = RECU[m[2]];
+    return {n, u:m[2], l: n===1 ? u[2] : `${u[3]} ${n} ${u[1]}`, c: `${n} ${m[2]==="a" && n>1 ? "ans" : u[4]}`}; }
+  function recAdd(s, r){ const d = parse(s), n = parseInt(r,10)||1, u = r.slice(-1);
+    if(u==="j") return ymd(addDays(d, n)); if(u==="s") return ymd(addDays(d, 7*n));
+    const t = new Date(d.getFullYear(), d.getMonth()+(u==="a" ? 12*n : n), 1), last = new Date(t.getFullYear(), t.getMonth()+1, 0).getDate();
+    return ymd(new Date(t.getFullYear(), t.getMonth(), Math.min(d.getDate(), last))); }
+  function recNextDate(it){ const t = today(); if(it.recDe==="fin" || !it.echeance) return recAdd(t, it.rec);
+    let d = recAdd(it.echeance, it.rec); for(let k=0; d<=t && k<800; k++) d = recAdd(d, it.rec); return d; }
+  let recNote = null;
+  // À l'enregistrement : une chronique qui revient et vient d'être accomplie fait naître la suivante ; rouverte (ou Annuler), la suivante encore intacte disparaît
+  function recPre(it){
+    const p = items.find(x=>x.id===it.id), r = {add:[], del:[]};
+    if(it.dort && !isSleep(it)) delete it.dort;   // réveillée puis touchée : elle redevient normale
+    if(it.rec && stOf(it)==="termine" && (!p || stOf(p)!=="termine")){
+      if(!(it.recNext && items.some(x=>x.id===it.recNext))){
+        const c = Object.assign({}, it, {id:uid(), statut:"backlog", cree:today(), fini:"", echeance:recNextDate(it), attente:"", attQui:"", relance:"", etapes:sqOf(it).map(x=>({id:uid(), t:x.t, ok:false}))});
+        delete c.gain; delete c.recNext; delete c.dort; if(!it.attente){ delete c.attente; delete c.attQui; delete c.relance; }
+        it.recNext = c.id; r.add.push(c); recNote = {t:Date.now(), txt:` · ↻ revient le ${fmtShort(c.echeance)}`};
+      }
+    } else if(p && stOf(p)==="termine" && stOf(it)!=="termine"){
+      const nx = p.recNext || it.recNext, c = nx && items.find(x=>x.id===nx);
+      if(c && stOf(c)==="backlog" && !sqDone(sqOf(c))) r.del.push(nx);
+      delete it.recNext;
+    }
+    return r;
+  }
   const calcGain = (i, rv, dm) => Math.round(((rv||REWV)[i.recompense]||1) * ((dm||DIFM)[i.difficulte]||1));
   // Une chronique accomplie garde le gain obtenu ce jour-là (champ gain) ; les anciennes sans gain suivent le barème d'origine
   const gainOf = i => stOf(i)==="termine" ? (typeof i.gain==="number" ? i.gain : calcGain(i, REWV0, DIFM0)) : calcGain(i);
@@ -2378,6 +2541,8 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
   }
   async function save(it){
     delete it.horizon;
+    const rc = recPre(it); rc.del.forEach(id=>remove(id));
+    if(rc.add.length) setTimeout(()=>rc.add.forEach(c=>save(c)), 0);
     const i = items.findIndex(x=>x.id===it.id);
     if(i>=0) items[i]=it; else items.push(it);
     render();
@@ -2543,7 +2708,8 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
         const name = +m ? cap(MOISL[+m-1])+" "+y : "Sans date";
         return `<div class="mhead"><span>${name}</span><small>${g.length} chronique${g.length>1?"s":""} · <span class="coin or"></span>${pts}</small></div>` + g.map(row).join("");
       }).join("");
-    } else { const main = list.filter(i=>!waitHid(i)), wl = list.filter(waitHid); body = main.map(row).join("") + (wl.length ? waitSec(wl) : ""); }
+    } else { const sl = list.filter(isSleep), main = list.filter(i=>!waitHid(i) && !isSleep(i)), wl = list.filter(i=>waitHid(i) && !isSleep(i));
+      body = main.filter(isWoke).concat(main.filter(i=>!isWoke(i))).map(row).join("") + (sl.length ? sleepSec(sl) : "") + (wl.length ? waitSec(wl) : ""); }
     el.innerHTML = th + body;
     const pw = el.querySelector(".rowwrap.pin"); if(pw) requestAnimationFrame(()=>pw.scrollIntoView({block:"nearest", behavior:"smooth"})); // l'écran va à la nouvelle ligne pendant qu'elle se déroule
     if(pw) setTimeout(()=>{ const w = el.querySelector(`.rowwrap[data-id="${CSS.escape(pw.dataset.id)}"]`); if(w) hammerNail(w); }, 1000);
@@ -2551,6 +2717,21 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
   }
   // Chroniques en attente : un bandeau repliable en bas de l'onglet (état mémorisé), lignes grisées dessous
   let waitOpen = (()=>{ try { return localStorage.getItem("pq-wopen")==="1"; } catch(e){ return false; } })();
+  let sleepOpen = pref("pq-sopen", false);
+  const sleepL = () => TT("En sommeil", "En veille");
+  const IC_LUNE = `<svg class="wic lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 3.2a8.6 8.6 0 1 0 7.3 13.1A7.2 7.2 0 0 1 13.5 3.2z" fill="currentColor"/><path d="M16 4.5h3.6l-3.6 4h3.6M20.2 9.6h2.4l-2.4 2.7h2.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const dortTxt = s => { const d = s.slice(0,10), h = +s.slice(11,13), mn = s.slice(14,16), hh = h+" h"+(mn!=="00" ? " "+mn : ""), n = daysTo(d);
+    return n<=0 ? (h>=17 ? "ce soir " : "aujourd'hui ")+hh : n===1 ? "demain "+hh : n<=6 ? JOURS[(parse(d).getDay()+6)%7]+" "+hh : fmtShort(d)+" "+hh; };
+  const sleepChip = i => isSleep(i) ? `<span class="wchip slc" title="${esc(sleepL())}">${IC_LUNE}<span>jusqu'à ${esc(dortTxt(i.dort))}</span></span>`
+    : isWoke(i) ? `<span class="wchip wkc" title="Revenue de « Plus tard »">${IC_LUNE}<span>${esc(TT("Réveillée","Sortie de veille"))}</span></span>` : "";
+  const recB = i => { const L = i.rec && isOpen(i) && recLbl(i.rec); return L ? `<span class="recb" title="${esc(TT("Revient","Mission récurrente")+" : "+L.l.toLowerCase())}">↻ ${esc(L.c)}</span>` : ""; };
+  function sleepSec(sl){
+    const nx = sl.map(i=>i.dort).sort()[0];
+    return `<button type="button" class="wsec ssec" data-ssec aria-expanded="${sleepOpen}">${IC_LUNE}<span class="wl">${esc(sleepL())}</span><span class="wn">${sl.length}</span>${!sleepOpen ? `<span class="wr" title="Prochain réveil"><span class="lg">prochaine </span>${esc(dortTxt(nx))}</span>` : ""}<span class="wch" aria-hidden="true">${sleepOpen?"▾":"▸"}</span></button>` + (sleepOpen ? sl.map(row).join("") : "");
+  }
+  // Toutes les 30 s : une chronique qui se réveille (ou s'endort) remet la liste à jour
+  { let sig = ""; const tick = () => { if(!ready) return; const s2 = items.filter(i=>i.dort).map(i=>i.id+(isSleep(i)?1:isWoke(i)?2:0)).join(); if(s2!==sig){ const first = !sig; sig = s2; if(!first) render(); } };
+    setInterval(tick, 30000); document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) tick(); }); }
   function waitSec(wl){
     const nx = wl.map(i=>i.relance).filter(Boolean).sort()[0];
     return `<button type="button" class="wsec" data-wsec aria-expanded="${waitOpen}">${waitIc()}<span class="wl">${esc(waitL())}</span><span class="wn">${wl.length}</span>${!waitOpen && nx ? `<span class="wr" title="Prochaine relance"><span class="lg">relance </span>⟳ ${esc(relTxt(nx))}</span>` : ""}<span class="wch" aria-hidden="true">${waitOpen?"▾":"▸"}</span></button>` + (waitOpen ? wl.map(row).join("") : "");
@@ -2569,13 +2750,17 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
     return `<span class="due ${c}" title="${esc(fmt(i.echeance))}">${esc(t)}</span>`;
   }
   // Gain en pièces sur la ligne : à venir (pièce + montant au barème actuel) ou obtenu (+N)
-  const gainH = (i, st) => st==="termine" ? `<span class="gn got" title="${esc(cap(tr("unites")))} gagnées"><span class="coin or" aria-hidden="true"></span>+${gainOf(i)}</span>` : st==="annule" || !RW[i.recompense] ? "" : `<span class="gn" title="Valeur : ${calcGain(i)} ${esc(tr("unites"))} (${esc(lbl(REW,i.recompense))}, ${esc(lbl(DIF,i.difficulte))})"><span class="coin or" aria-hidden="true"></span><b>${calcGain(i)}</b></span>`;
+  // Pastille au métal (choix de Pascal, maquette C) : valeur + difficulté sur un fond couleur du métal ; pâlie si accomplie, rien si abandonnée
+  const gainH = (i, st) => { if(st==="annule") return ""; const m = RW[i.recompense] ? i.recompense : "", d = cransH(i.difficulte), got = st==="termine";
+    if(!m && !got) return d ? `<span class="gn nom">${d}</span>` : "";
+    const v = got ? "+"+gainOf(i) : calcGain(i), t = got ? `${gainOf(i)} ${cap(tr("unites"))} gagnées` : `Valeur : ${calcGain(i)} ${tr("unites")} (${lbl(REW,i.recompense)}, ${lbl(DIF,i.difficulte)})`;
+    return `<span class="gn mp ${m||"or"}${got?" got":""}" title="${esc(t)}"><b>${v}</b>${d}</span>`; };
   function row(i){
     const st = stOf(i), c = catOf(i.cat), n = NEXT[st];
-    return `<div class="rowwrap${waitHid(i) ? " wt" : ""}${(mselOn && msel.has(i.id)) || mpreId===i.id ? " mon" : ""}${i.id===justAdded && motion() ? " pin" : ""}${pinF && i.id===pinF.id ? " pinfold"+(pinF.land?" land":"") : ""}" data-id="${esc(i.id)}"><div class="hintR"></div><div class="hintL"></div>
+    return `<div class="rowwrap${waitHid(i) || isSleep(i) ? " wt" : ""}${(mselOn && msel.has(i.id)) || mpreId===i.id ? " mon" : ""}${i.id===justAdded && motion() ? " pin" : ""}${pinF && i.id===pinF.id ? " pinfold"+(pinF.land?" land":"") : ""}" data-id="${esc(i.id)}"><div class="hintR"></div><div class="hintL"></div>
       <div class="row${isOpen(i)?"":" done"}${st==="annule"?" ab":""}" data-id="${esc(i.id)}" role="button" tabindex="0" style="--cc:${c.c}" aria-label="${esc(i.titre)} (${esc(c.l)})">${st==="annule"?'<i class="web w1" aria-hidden="true"></i><i class="web w2" aria-hidden="true"></i><i class="web w3" aria-hidden="true"></i><i class="web w4" aria-hidden="true"></i><i class="web w5" aria-hidden="true"></i><i class="web w6" aria-hidden="true"></i>':""}
-      <i class="nail" aria-hidden="true"></i><span class="mck" aria-hidden="true">✓</span><span class="ti">${st==="termine"?`<span class="seal">${sealOf(metalOf(i.recompense))}</span>`:""}<span>${esc(i.titre)}</span>${subLine(i)}${waitChip(i)}</span><span class="rd">${gainH(i, st)}</span>
-      <span class="c-w">${dateCell(i)}</span>
+      <i class="nail" aria-hidden="true"></i><span class="mck" aria-hidden="true">✓</span><span class="ti">${st==="termine"?`<span class="seal">${sealOf(metalOf(i.recompense))}</span>`:""}<span>${esc(i.titre)}</span>${subLine(i)}${waitChip(i)}${sleepChip(i)}</span><span class="rd">${gainH(i, st)}</span>
+      <span class="c-w">${dateCell(i)}${recB(i)}</span>
       <span class="c-a"><button type="button" class="act ${n.c}" data-move="${n.to}" title="${esc(n.l)}" aria-label="${esc(n.l)}">${actIc(n.to) ? actIc(n.to)+`<span class="alab" aria-hidden="true">${esc(n.l.replace(/\s*[▶✓↺]$/,""))}</span>` : esc(n.l)}</button></span></div>${sqOpen.has(i.id) && (sqOf(i).length || sqForce.has(i.id)) ? sqDrop(i) : ""}</div>`;
   }
   // ---------- Sous-quêtes (champ « etapes » : [{id, t, ok}]) ----------
@@ -2591,18 +2776,25 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
     const ex = nt ? `<span class="nex"><i class="nic" aria-hidden="true"></i>${esc(nt)}</span>` : "";
     return `<span class="sub">${pill}${ex}</span>`;
   }
-  const sqItemH = (e, list) => `<li class="sqli${e.ok?" ok":""}" data-e="${esc(e.id)}"><span class="sqgrip" title="Glisser pour reclasser" aria-hidden="true"><i></i><i></i><i></i></span><button type="button" class="sqck" ${list?"data-sqck":"data-ck"} role="checkbox" aria-checked="${!!e.ok}" aria-label="${esc(e.t)}">✓</button>${list ? `<span class="sqtx">${esc(e.t)}</span>` : `<input class="sqtx" value="${esc(e.t)}" maxlength="140" aria-label="${esc(tr("sq.nom"))}">`}<button type="button" class="sqx" ${list?"data-sqdel":"data-del"} aria-label="Retirer « ${esc(e.t)} »">×</button></li>`;
+  // dans la liste : case alignée sous le titre, poignée ≡ tout à droite ; dans la fiche : poignée à gauche
+  const sqItemH = (e, list) => { const gr = `<span class="sqgrip" title="Glisser pour reclasser" aria-hidden="true"><i></i><i></i><i></i></span>`;
+    return `<li class="sqli${e.ok?" ok":""}" data-e="${esc(e.id)}">${list?"":gr}<button type="button" class="sqck" ${list?"data-sqck":"data-ck"} role="checkbox" aria-checked="${!!e.ok}" aria-label="${esc(e.t)}">✓</button>${list ? `<span class="sqtx">${esc(e.t)}</span>` : `<input class="sqtx" value="${esc(e.t)}" maxlength="140" aria-label="${esc(tr("sq.nom"))}">`}<button type="button" class="sqx" ${list?"data-sqdel":"data-del"} aria-label="Retirer « ${esc(e.t)} »">×</button>${list?gr:""}</li>`; };
   function sqDrop(i){
     const l = sqOf(i), fin = sqAllDone(l) && isOpen(i) && !sqLater.has(i.id);
-    return `<div class="sqdrop" data-id="${esc(i.id)}"><ul class="squl">${l.map(e=>sqItemH(e, true)).join("")}</ul><div class="sqadd"><span class="sqplus" aria-hidden="true">+</span><input data-sqnew placeholder="${esc(tr("sq.add"))}" maxlength="140" enterkeyhint="done" aria-label="${esc(tr("sq.add"))}"></div>${fin ? `<div class="sqfin"><span>${esc(tr("sq.fin"))}</span><button type="button" class="btn" data-sqfin="ok">${esc(NEXT.encours.l)}</button><button type="button" class="ghost" data-sqfin="no">Plus tard</button></div>` : ""}</div>`;
+    return `<div class="sqdrop" data-id="${esc(i.id)}" style="--cc:${catOf(i.cat).c}"><ul class="squl">${l.map(e=>sqItemH(e, true)).join("")}</ul><div class="sqadd"><span class="sqplus" aria-hidden="true">+</span><input data-sqnew placeholder="${esc(tr("sq.add"))}" maxlength="140" enterkeyhint="done" aria-label="${esc(tr("sq.add"))}"></div>${fin ? `<div class="sqfin"><span>${esc(tr("sq.fin"))}</span><button type="button" class="btn" data-sqfin="ok">${esc(NEXT.encours.l)}</button><button type="button" class="ghost" data-sqfin="no">Plus tard</button></div>` : ""}</div>`;
   }
   // ---------- Reclasser les sous-quêtes : glisser la poignée ⠿ (doigt ou souris) ----------
   // l'élément saisi se soulève et suit le doigt, les autres s'écartent ; au lâcher il se pose à sa place
+  // Glisser en cours : rien d'autre ne défile ni ne rafraîchit (liste, fiche, page, tirer-pour-rafraîchir Mercenaire)
+  let sqDragOn = false; window.sqDragging = () => sqDragOn;
   function sqDragInit(root, done){
+    // écouteurs non passifs posés d'avance : le navigateur sait qu'un toucher sur la poignée ne doit jamais faire défiler
+    root.addEventListener("touchstart", e=>{ if(e.target.closest && e.target.closest(".sqgrip") && e.cancelable) e.preventDefault(); }, {passive:false});
+    root.addEventListener("touchmove", e=>{ if(sqDragOn && e.cancelable) e.preventDefault(); }, {passive:false});
     root.addEventListener("pointerdown", e=>{
       const g = e.target.closest(".sqgrip"); if(!g || e.button>0) return;
       const li = g.closest(".sqli"), ul = li && li.parentElement; if(!ul) return;
-      e.preventDefault(); e.stopPropagation();
+      e.preventDefault(); e.stopPropagation(); if(sqDragOn) return; sqDragOn = true;
       const lis = [...ul.children], from = lis.indexOf(li), u0 = ul.getBoundingClientRect().top;
       const tops = lis.map(x => x.getBoundingClientRect().top - u0), hs = lis.map(x => x.offsetHeight), h = hs[from];
       const sp = (()=>{ for(let p = ul.parentElement; p; p = p.parentElement){ const o = getComputedStyle(p).overflowY; if((o==="auto"||o==="scroll") && p.scrollHeight > p.clientHeight) return p; } return document.scrollingElement; })();
@@ -2621,18 +2813,28 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
       // pendant le déplacement, plus rien ne défile (fiche, liste, page) : seul l'élément saisi bouge (demande de Pascal)
       const stopT = ev => { if(ev.cancelable) ev.preventDefault(); };
       document.addEventListener("touchmove", stopT, {passive:false, capture:true});
-      const frz = sp && sp!==document.scrollingElement ? sp : null, ov = frz && frz.style.overflowY; if(frz) frz.style.overflowY = "hidden";
-      const mv = ev => { py = ev.clientY; paint(); };
-      const up = () => {
-        g.removeEventListener("pointermove", mv); g.removeEventListener("pointerup", up); g.removeEventListener("pointercancel", up); cancelAnimationFrame(raf);
-        document.removeEventListener("touchmove", stopT, {capture:true}); if(frz) frz.style.overflowY = ov || "";
+      const frz = sp && sp!==document.scrollingElement ? sp : null, ov = frz && frz.style.overflowY; if(frz) frz.style.overflowY = "hidden"; const tch = e.pointerType!=="mouse"; if(tch) document.documentElement.classList.add("sqgel"); // au doigt : la page entière est figée aussi (élan d'un défilement en cours compris)
+      const sx = frz ? frz.scrollTop : scrollY; // si le navigateur a quand même bougé l'écran, on le remet
+      const hold = () => { if(frz){ if(frz.scrollTop!==sx) frz.scrollTop = sx; } else if(scrollY!==sx) scrollTo(scrollX, sx); };
+      const pid = e.pointerId, mine = ev => ev.pointerId===pid;
+      const mv = ev => { if(!mine(ev)) return; if(ev.cancelable) ev.preventDefault(); py = ev.clientY; hold(); paint(); };
+      let ended = false;
+      const up = ev => {
+        if(ended || (ev && ev.pointerId!=null && !mine(ev))) return; ended = true;
+        window.removeEventListener("pointermove", mv, true); window.removeEventListener("pointerup", up, true); window.removeEventListener("pointercancel", up, true);
+        g.removeEventListener("lostpointercapture", up); window.removeEventListener("blur", up); document.removeEventListener("visibilitychange", up); window.removeEventListener("scroll", hold, true);
+        cancelAnimationFrame(raf);
+        document.removeEventListener("touchmove", stopT, {capture:true}); if(frz) frz.style.overflowY = ov || ""; document.documentElement.classList.remove("sqgel");
+        setTimeout(()=>{ sqDragOn = false; }, 60);
         // l'élément glisse jusqu'à sa nouvelle place, puis la liste est réécrite dans le nouvel ordre
         let fy = 0; if(to>from) for(let i=from+1;i<=to;i++) fy += hs[i]; else for(let i=to;i<from;i++) fy -= hs[i];
         li.style.transition = "transform .16s ease-out"; li.style.transform = `translateY(${fy}px)`;
         setTimeout(()=>{ lis.forEach(x => { x.style.transition = ""; x.style.transform = ""; }); li.classList.remove("sqlift"); ul.classList.remove("sqdragging");
           if(to!==from && moved){ const ids = lis.map(x=>x.dataset.e); ids.splice(to, 0, ids.splice(from, 1)[0]); if(soundOn && themeId!=="fl") pencil(); done(ids, ul); } }, 170);
       };
-      g.addEventListener("pointermove", mv); g.addEventListener("pointerup", up); g.addEventListener("pointercancel", up);
+      // suivi sur toute la fenêtre : le doigt peut sortir de la poignée, de la liste ou de l'écran, ou la liste être réécrite
+      window.addEventListener("pointermove", mv, true); window.addEventListener("pointerup", up, true); window.addEventListener("pointercancel", up, true);
+      g.addEventListener("lostpointercapture", up); window.addEventListener("blur", up); document.addEventListener("visibilitychange", up); window.addEventListener("scroll", hold, true);
     });
     // clavier : Alt + ↑ / ↓ déplace la sous-quête qui a le focus
     root.addEventListener("keydown", e=>{
@@ -2702,8 +2904,9 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
   // ---------- Message, pièces volantes ----------
   let undo = null, toastTimer = null;
   function toast(msg, undoItem){
+    if(recNote && Date.now()-recNote.t < 2500){ msg += recNote.txt; recNote = null; }
     $("#toastMsg").textContent = msg;
-    undo = undoItem ? (Array.isArray(undoItem) ? undoItem.map(x=>Object.assign({}, x)) : Object.assign({}, undoItem)) : null;
+    undo = typeof undoItem==="function" ? undoItem : undoItem ? (Array.isArray(undoItem) ? undoItem.map(x=>Object.assign({}, x)) : Object.assign({}, undoItem)) : null;
     $("#toastUndo").hidden = !undo;
     const t = $("#toast"); t.hidden = false; t.classList.remove("in"); void t.offsetWidth; t.classList.add("in");
     // Le délai d'annulation ne court pas tant qu'un grand écran (rang, citation) couvre le message
@@ -2712,7 +2915,8 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
     toastTimer = setTimeout(tick, 300);
   }
   $("#toastUndo").addEventListener("click", ()=>{ snd("annuler");
-    if(undo){ const us = Array.isArray(undo) ? undo : [undo];
+    if(typeof undo==="function"){ undo(); undo = null; }
+    else if(undo){ const us = Array.isArray(undo) ? undo : [undo];
       // annuler une chronique accomplie : sa capsule (pas encore ouverte) repart, ou sa citation ne vient pas
       us.forEach(u=>{ const cur = items.find(x=>x.id===u.id); if(cur && stOf(cur)==="termine" && stOf(u)!=="termine"){ if(quotePend.has(u.id)) quoteCancel.add(u.id); else CAPS.cancel(u.id); } });
       if(us.length>1) saveMany(us); else save(us[0]); undo = null; }
@@ -3839,7 +4043,7 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
   }
 
   // ---------- Fiche ----------
-  const pillsH = (arr, kind) => arr.map(o=>`<button type="button" class="pill" data-v="${o.id}" aria-pressed="false">${kind==="rw"?coinH(o.id):kind==="dif"?cransH(o.id):kind==="cat"?`<span class="dot" style="background:${o.c}"></span>`:""}${esc(o.l)}</button>`).join("");
+  const pillsH = (arr, kind) => arr.map(o=>kind==="dif" ? `<button type="button" class="pill" data-v="${o.id}" aria-pressed="false" aria-label="${esc(o.l)}" title="${esc(o.l)}">${cransH(o.id)}</button>` : `<button type="button" class="pill" data-v="${o.id}" aria-pressed="false">${kind==="rw"?coinH(o.id):kind==="dif"?cransH(o.id):kind==="cat"?`<span class="dot" style="background:${o.c}"></span>`:""}${esc(o.l)}</button>`).join("");
   const rwTiles = () => { const v = getPill("p_rw"); $("#p_rw").innerHTML = REW.filter(o=>o.id).map(o=>`<button type="button" class="pill rwt-t" data-v="${o.id}" aria-pressed="${o.id===v}" aria-label="${esc(o.l)}, ${plural(REWV[o.id])}">${coinH(o.id)}<span class="rwt-n">${esc(o.l)}</span><span class="rwt-v">+${REWV[o.id]}</span></button>`).join(""); };
   $("#p_dif").innerHTML = pillsH(DIF.filter(o=>o.id),"dif");
   $("#p_st").innerHTML = pillsH(STAT,"st"); $("#p_cat").innerHTML = pillsH(CATS,"cat");
@@ -3887,12 +4091,6 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
   function updGain(){
     sheetRw();
     if(!editing) return;
-    if(!getPill("p_rw") || !getPill("p_dif")){ $("#e_gain").innerHTML = ""; return; }
-    const was = stOf(editing.it)==="termine" && !editing.isNew;
-    const r = getPill("p_rw"), d = getPill("p_dif");
-    const g = setGain({statut:"termine", recompense:r, difficulte:d}, was ? editing.it : null).gain ?? gainOf(editing.it);
-    const eg = $("#e_gain"); eg.classList.add("calc");
-    eg.innerHTML = `<span class="gx" title="${esc(lbl(REW,r))} × ${esc(lbl(DIF,d))}">${coinH(r)}<span class="op">×</span>${cransH(d)}<span class="op">=</span><b>${plural(g)}</b></span>`;
   }
   ["p_rw","p_dif","p_st","p_cat"].forEach(id => $("#"+id).addEventListener("click", e=>{ const b=e.target.closest(".pill"); if(!b) return; setPill(id, b.dataset.v); updGain(); if(id==="p_st"){ closePops(true); if(editing && !editing.isNew){ const to = b.dataset.v; setPill(id, stOf(items.find(x=>x.id===editing.it.id)||editing.it)); return liveMove(to); } syncNext(); } if(id==="p_rw"||id==="p_dif") clearMissing(); }));
   function clearMissing(){ ["w_rw","w_dif"].forEach(w=>{ if(getPill(w==="w_rw"?"p_rw":"p_dif")) $("#"+w).classList.remove("missing"); }); if(getPill("p_rw") && getPill("p_dif")) $("#e_err").hidden = true; }
@@ -3904,12 +4102,55 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
     const on = pop.querySelector('.pill[aria-pressed="true"]') || pop.querySelector(".pill"); if(on) on.focus();
   }));
   document.addEventListener("click", e=>{ if(!e.target.closest(".dd")) closePops(); });
+  // Revient : case ↻ au début des dates, pop-up roulette « tous les N … »
+  let recV = "", recDeV = "ech", rqN = 1, rqU = "s", rqDe = "ech";
+  const RQU = ["j","s","m","a"];
+  function syncRec(){
+    const L = recLbl(recV), b = $("#e_rec"), tg = $("#e_rectg"), nx = $("#recNx");
+    b.classList.toggle("on", !!L); b.setAttribute("aria-label", "Revient : "+(L ? L.l.toLowerCase() : "non"));
+    tg.hidden = !L; tg.textContent = L ? L.c : "";
+    nx.hidden = !L; if(!L) return;
+    const n = recNextDate({rec:recV, recDe:recDeV, echeance:$("#e_d").value});
+    nx.textContent = `↻ ${L.l} · ${TT("revient à l'affiche","revient sur le radar")} le ${fmt(n)}`;
+  }
+  function rqWheel(el, vals, cur){ el.innerHTML = vals.map((v,k)=>`<div role="option" data-k="${k}">${esc(v)}</div>`).join(""); el.scrollTop = cur*42; rqMark(el); }
+  function rqMark(el){ const k = Math.round(el.scrollTop/42); el.querySelectorAll("div").forEach((d,i)=>{ d.classList.toggle("on", i===k); d.setAttribute("aria-selected", i===k); }); return k; }
+  function rqSync(){
+    const one = rqN===1; $("#rq_tl").textContent = rqU==="s" ? "toutes les" : "tous les";
+    $("#rq_u").querySelectorAll("div").forEach((d,i)=>{ d.textContent = RECU[RQU[i]][one ? 0 : 1]; });
+    const d = $("#e_d").value; $("#rq_dep").hidden = !d;
+    $("#rq_fin").textContent = TT("l'accomplissement","le bouclage");
+    document.querySelectorAll("#rq_dep [data-de]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.de===rqDe));
+    const r = rqN+rqU, L = recLbl(r); $("#rq_nx").innerHTML = `${esc(L.l)} · prochaine : <b>${esc(fmt(recNextDate({rec:r, recDe:rqDe, echeance:d})))}</b>`;
+  }
+  function rqSet(n, u, smooth){ rqN = n; rqU = u; [["#rq_n", n-1], ["#rq_u", RQU.indexOf(u)]].forEach(([id,k])=>{ const el = $(id); el.scrollTo({top:k*42, behavior: smooth ? "smooth" : "auto"}); if(!smooth) rqMark(el); }); rqSync(); }
+  function rqOpen(){
+    const L = recLbl(recV); rqDe = recDeV || "ech";
+    $("#rq").hidden = false;
+    rqWheel($("#rq_n"), Array.from({length:30}, (_,i)=>String(i+1)), 0);
+    rqWheel($("#rq_u"), RQU.map(u=>RECU[u][1]), 0);
+    rqSet(L ? Math.min(L.n,30) : 1, L ? L.u : "s");
+    $("#e_rec").setAttribute("aria-expanded","true"); $("#rq_ok").focus({preventScroll:true});
+  }
+  function rqClose(){ if($("#rq").hidden) return; $("#rq").hidden = true; $("#e_rec").setAttribute("aria-expanded","false"); $("#e_rec").focus({preventScroll:true}); }
+  function rqPut(v){ recV = v; recDeV = v ? rqDe : "ech"; syncRec(); rqClose(); snd("clic"); }
+  $("#e_rec").addEventListener("click", rqOpen);
+  [["#rq_n", k=>{ rqN = k+1; }], ["#rq_u", k=>{ rqU = RQU[k]; }]].forEach(([id, f])=>{ const el = $(id); let t;
+    el.addEventListener("scroll", ()=>{ const k = rqMark(el); clearTimeout(t); t = setTimeout(()=>{ f(k); rqSync(); }, 90); }, {passive:true});
+    el.addEventListener("click", e=>{ const d = e.target.closest("[data-k]"); if(d) el.scrollTo({top:+d.dataset.k*42, behavior:"smooth"}); });
+    el.addEventListener("keydown", e=>{ const dk = e.key==="ArrowDown" ? 1 : e.key==="ArrowUp" ? -1 : 0; if(!dk) return; e.preventDefault(); el.scrollTo({top:el.scrollTop+dk*42, behavior:"smooth"}); });
+  });
+  document.querySelectorAll("#rq [data-rq]").forEach(b=>b.addEventListener("click", ()=>{ const v = b.dataset.rq; if(!v) return rqPut(""); const L = recLbl(v); rqSet(L.n, L.u, true); }));
+  document.querySelectorAll("#rq_dep [data-de]").forEach(b=>b.addEventListener("click", ()=>{ rqDe = b.dataset.de; rqSync(); }));
+  $("#rq_ok").addEventListener("click", ()=>rqPut(rqN+rqU));
+  $("#rq_no").addEventListener("click", rqClose);
+  $("#rq").addEventListener("click", e=>{ if(e.target.id==="rq") rqClose(); });
   $("#p_date").addEventListener("click", e=>{ const b=e.target.closest(".pill"); if(!b) return;
     const k = b.dataset.v, d = $("#e_d");
     if(k==="precise"){ datePrecise = true; if(!d.value) d.value = today(); syncDateChips(); d.focus(); try{ d.showPicker(); }catch(err){} return; }
-    datePrecise = false; d.value = dateFor(k); syncDateChips(); });
-  $("#e_d").addEventListener("input", syncDateChips);
-  $("#e_d").addEventListener("change", syncDateChips);
+    datePrecise = false; d.value = dateFor(k); syncDateChips(); syncRec(); });
+  $("#e_d").addEventListener("input", ()=>{ syncDateChips(); syncRec(); });
+  $("#e_d").addEventListener("change", ()=>{ syncDateChips(); syncRec(); });
 
   // Parchemin des notes
   function notesPrev(){
@@ -3937,7 +4178,10 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
     return npAnim.finished.catch(()=>{}).then(()=>{ paper.classList.remove("rolling"); rods.forEach(r=>r.classList.remove("spin")); npAnim = null; });
   }
   let npClosing = false;
-  function openNotes(){ $("#np").hidden = false; npClosing = false; scroll(true); setTimeout(()=>{ const t=$("#e_n"); t.focus({preventScroll:true}); t.setSelectionRange(t.value.length,t.value.length); }, 60); }
+  // Notes visibles dès l'ouverture (demande de Pascal) : sur téléphone le parchemin couvre tout l'écran visible ;
+  // s'il y a déjà du texte, pas de clavier (on lit d'abord, un toucher dans le texte pour écrire), sinon curseur prêt à écrire
+  function openNotes(){ $("#np").hidden = false; npClosing = false; npFit(); const t=$("#e_n"); t.scrollTop = 0; scroll(true);
+    if(!(touchUI() && t.value.trim())) setTimeout(()=>{ t.focus({preventScroll:true}); t.setSelectionRange(t.value.length,t.value.length); }, 60); }
   async function closeNotes(){ if(!npOpen() || npClosing) return; npClosing = true; notesPrev(); await scroll(false); npClosing = false; $("#np").hidden = true; $("#e_nb").focus(); }
   $("#e_nb").addEventListener("click", e=>{
     const c = e.target.closest(".nck");
@@ -3956,16 +4200,6 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
     let mk = m[2]; if(/^\d/.test(mk)) mk = (parseInt(mk)+1)+mk.replace(/^\d+/,""); if(mk==="☑") mk = "☐";
     const ins = "\n"+m[1]+mk+" "; npSet(t, v.slice(0,p)+ins+v.slice(p), p+ins.length);
   });
-  // bouton « ☐ Liste à cocher » : ajoute ou retire la case des lignes sélectionnées (une puce « • » existante devient une case)
-  const NCK = /^(\s*)[☐☑•]\s?/;
-  $("#np_li").addEventListener("pointerdown", e=>e.preventDefault()); // garde le clavier ouvert
-  $("#np_li").addEventListener("click", ()=>{
-    const t = $("#e_n"), v = t.value, a = t.selectionStart, b = t.selectionEnd;
-    const ls = v.lastIndexOf("\n", a-1)+1, le0 = v.indexOf("\n", b), le = le0<0 ? v.length : le0;
-    const lines = v.slice(ls, le).split("\n"), all = lines.some(l => l.trim()) && lines.every(l => /^\s*[☐☑]\s?/.test(l) || !l.trim());
-    const out = lines.map(l => all ? l.replace(/^(\s*)[☐☑]\s?/, "$1") : (/^\s*[☐☑]/.test(l) ? l : l.replace(NCK, "$1").replace(/^(\s*)/, "$1☐ "))).join("\n");
-    const end = ls+out.length; npSet(t, v.slice(0, ls)+out+v.slice(le), a===b ? end : ls, end);
-  });
   // cocher / décocher la ligne n (dans le texte des notes)
   function npTick(v, n){ const L = v.split("\n"); if(L[n]==null) return v; L[n] = L[n].replace(/^(\s*)([☐☑])/, (m, sp, c) => sp+(c==="☐" ? "☑" : "☐")); return L.join("\n"); }
   // dans le journal ouvert : un toucher sur la case (début de ligne) la coche
@@ -3977,10 +4211,18 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
     npSet(t, npTick(v, n), le); vib(8); if(soundOn && themeId!=="fl") pencil();
   });
   // Téléphone : quand le clavier s'ouvre, le parchemin se raccourcit pour que le texte reste visible
-  function npFit(){ const sc = document.querySelector(".np-scroll"); if(!sc) return; sc.style.height = "";
-    if(!npOpen() || !window.visualViewport) return;
-    const vv = visualViewport, r = $("#np").getBoundingClientRect(), avail = vv.height + vv.offsetTop - r.top - 10;
+  const touchUI = () => matchMedia("(pointer:coarse)").matches || innerWidth < 600;
+  function npFit(){ const np = $("#np"), sc = document.querySelector(".np-scroll"); if(!sc) return; sc.style.height = "";
+    np.classList.remove("vv"); np.style.top = np.style.left = np.style.width = np.style.height = "";
+    if(!npOpen()) return;
+    const vv = window.visualViewport, vt = vv ? vv.offsetTop : 0, vh = vv ? vv.height : innerHeight;
+    if(innerWidth < 600){ // téléphone : tout l'écran visible, au-dessus du clavier, même si la fiche commence plus bas
+      const s = np.parentElement.getBoundingClientRect();
+      np.classList.add("vv"); np.style.top = (vt - s.top + 8)+"px"; np.style.left = (8 - s.left)+"px";
+      np.style.width = (innerWidth - 16)+"px"; np.style.height = Math.max(160, vh - 16)+"px"; return; }
+    const r = np.getBoundingClientRect(), avail = vh + vt - r.top - 10;
     if(avail < r.height*.9) sc.style.height = Math.max(150, avail)+"px"; }
+  addEventListener("resize", npFit);
   if(window.visualViewport){ visualViewport.addEventListener("resize", npFit); visualViewport.addEventListener("scroll", npFit); }
   $("#e_n").addEventListener("focus", ()=>setTimeout(npFit, 350));
   $("#np_x").addEventListener("click", closeNotes);
@@ -4019,6 +4261,7 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
     $("#e_t").value = it.titre||"";
     rwTiles(); $("#p_dif").innerHTML = pillsH(DIF.filter(o=>o.id),"dif"); setPill("p_rw", it.recompense||"cuivre"); setPill("p_dif", it.difficulte||"facile"); setPill("p_st", stOf(it)); setPill("p_cat", catOf(it.cat).id); catFold(true);
     $("#e_d").value = it.echeance||""; datePrecise = false; syncDateChips();
+    recV = recLbl(it.rec) ? it.rec : ""; recDeV = it.recDe||"ech"; $("#rq").hidden = true; syncRec();
     wAt = isOpen(it) ? it.attente||"" : ""; $("#e_qui").value = wAt ? it.attQui||"" : ""; $("#e_rel").value = wAt ? it.relance||"" : ""; relPrecise = false; syncWait();
     $("#w_rw").classList.remove("missing"); $("#w_dif").classList.remove("missing"); $("#e_err").hidden = true;
     draft = {}; FKEYS.forEach(k=>{ draft[k] = it[k]||""; }); renderFields(catOf(it.cat).id);
@@ -4478,22 +4721,22 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
   const fades = () => requestAnimationFrame(()=>["p_cat","p_dif","p_date","p_rw"].forEach(id=>edgeFade($("#"+id))));
   // Fermer sans enregistrer : on prévient si quelque chose a changé
   let sig0 = "";
-  function formSig(){ readFields(); return JSON.stringify([$("#e_t").value.trim(), getPill("p_rw"), getPill("p_dif"), getPill("p_st"), getPill("p_cat"), $("#e_d").value, $("#e_n").value, draft, sqDraft.filter(e=>e.t.trim()), $("#sq_new").value.trim()]); }
+  function formSig(){ readFields(); return JSON.stringify([$("#e_t").value.trim(), getPill("p_rw"), getPill("p_dif"), getPill("p_st"), getPill("p_cat"), $("#e_d").value, recV, recV ? recDeV : "", $("#e_n").value, draft, sqDraft.filter(e=>e.t.trim()), $("#sq_new").value.trim()]); }
   // Sous-quêtes dans la fiche
   let sqDraft = [], sqFinNo = false;
   function renderSq(keepFocus){
-    const l = sqDraft, n = sqDone(l);
+    const l = sqDraft.filter(e=>e.t.trim()), n = sqDone(l);
     $("#sq_l").textContent = tr("sq.nom"); $("#sq_new").placeholder = tr("sq.add"); $("#sq_new").setAttribute("aria-label", tr("sq.add"));
     $("#sq_n").textContent = l.length ? `${n}/${l.length}` : ""; $("#sq_bar").parentElement.hidden = !l.length; $("#sq_bar").style.width = l.length ? Math.round(n/l.length*100)+"%" : "0";
-    if(!keepFocus) $("#sq_ul").innerHTML = l.map(e=>sqItemH(e, false)).join("");
+    if(!keepFocus) $("#sq_ul").innerHTML = sqDraft.map(e=>sqItemH(e, false)).join("");
     const st = getPill("p_st")||"backlog", fin = sqAllDone(l) && !sqFinNo && editing && !editing.isNew && (st==="backlog"||st==="encours");
     $("#sq_fin").hidden = !fin; $("#sq_fint").textContent = tr("sq.fin"); $("#sq_finok").textContent = NEXT.encours.l;
   }
   function sqAddDraft(){ const i = $("#sq_new"), t = i.value.trim(); if(!t) return i.focus(); sqDraft.push({id:uid(), t, ok:false}); i.value = ""; sqFinNo = false; renderSq(); i.focus(); liveSave(true); }
   $("#sq_plus").addEventListener("click", sqAddDraft);
   $("#sq_new").addEventListener("keydown", e=>{ if(e.key==="Enter"){ e.preventDefault(); sqAddDraft(); } });
-  $("#sq_ul").addEventListener("keydown", e=>{ if(e.key==="Enter" && e.target.matches("input.sqtx")){ e.preventDefault(); e.target.blur(); } });
-  $("#sq_ul").addEventListener("input", e=>{ const li = e.target.closest(".sqli"); if(!li || !e.target.matches("input.sqtx")) return; const x = sqDraft.find(q=>q.id===li.dataset.e); if(x) x.t = e.target.value; });
+  $("#sq_ul").addEventListener("keydown", e=>{ if(e.key==="Enter" && e.target.matches("input.sqtx")){ e.preventDefault(); const li = e.target.closest(".sqli"); if(e.target.value.trim() && li) sqAddLine(li.dataset.e); else e.target.blur(); } });
+  $("#sq_ul").addEventListener("input", e=>{ const li = e.target.closest(".sqli"); if(!li || !e.target.matches("input.sqtx")) return; const x = sqDraft.find(q=>q.id===li.dataset.e); if(x) x.t = e.target.value; renderSq(true); });
   $("#sq_ul").addEventListener("click", e=>{
     const li = e.target.closest(".sqli"); if(!li) return; const id = li.dataset.e;
     if(e.target.closest("[data-del]")){ sqDraft = sqDraft.filter(x=>x.id!==id); return renderSq(); }
@@ -4533,8 +4776,9 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
       titre:$("#e_t").value.trim() || cur.titre, echeance:$("#e_d").value||"", statut:st, notes:$("#e_n").value, ...fields,
       etapes: sqDraft.map(e=>({id:e.id, t:e.t.trim(), ok:!!e.ok})).filter(e=>e.t), ...wOut(cur),
       fini: CLOSED.includes(st) ? (stOf(cur)===st && cur.fini ? cur.fini : today()) : ""
-    }); setGain(out, cur); return out;
+    }); recOut(out); setGain(out, cur); return out;
   }
+  function recOut(out){ const r = recV; if(r){ out.rec = r; out.recDe = recDeV||"ech"; } else { delete out.rec; delete out.recDe; } }
   const liveSig = o => JSON.stringify(Object.assign({}, o, {gain:0}));
   function liveSync(){ const c = $("#e_close"), sv = $("#e_saved");
     if(!editing || editing.isNew){ c.textContent = "Annuler"; c.disabled = false; return; }
@@ -4554,7 +4798,13 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
   function liveMove(to){ if(!editing) return; liveSave(true); const id = editing.it.id; snd("fermer"); closeSheet(true); setTimeout(()=>cxMove(id, to), 260); }
   ["input","change"].forEach(t=>$("#editForm").addEventListener(t, e=>{ if(editing && !editing.isNew && !e.target.closest("#sq_new")) liveSave(t==="change"); }));
   $("#editForm").addEventListener("click", e=>{ if(editing && !editing.isNew && e.target.closest(".pill,.sqck,#np_x,.np-close")) setTimeout(()=>liveSave(true), 0); });
-  $("#sq_add2").addEventListener("click", ()=>{ const a = $("#sqSec .sqadd"); a.classList.add("on"); $("#sq_new").focus(); });
+  function sqAddLine(after){ const e = {id:uid(), t:"", ok:false}, k = after ? sqDraft.findIndex(q=>q.id===after) : -1;
+    if(k>=0) sqDraft.splice(k+1, 0, e); else sqDraft.push(e); sqFinNo = false; renderSq();
+    const i = $("#sq_ul").querySelector(`.sqli[data-e="${CSS.escape(e.id)}"] input.sqtx`); if(i) i.focus(); }
+  $("#sq_add2").addEventListener("click", ()=>sqAddLine());
+  $("#sq_ul").addEventListener("focusout", e=>{ if(!e.target.matches("input.sqtx")) return; const li = e.target.closest(".sqli"); if(!li) return; const id = li.dataset.e;
+    setTimeout(()=>{ const x = sqDraft.find(q=>q.id===id); if(!x || x.t.trim()) return; if(document.activeElement && document.activeElement.closest && document.activeElement.closest(`.sqli[data-e="${CSS.escape(id)}"]`)) return;
+      sqDraft = sqDraft.filter(q=>q.id!==id); renderSq(); }, 120); });
   $("#sq_new").addEventListener("blur", ()=>{ setTimeout(()=>{ if(document.activeElement!==$("#sq_new") && !$("#sq_new").value.trim()) $("#sqSec .sqadd").classList.remove("on"); }, 150); });
 
   $("#editForm").addEventListener("submit", e=>{
@@ -4576,7 +4826,7 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
       ...fields,
       etapes: sqDraft.map(e=>({id:e.id, t:e.t.trim(), ok:!!e.ok})).concat($("#sq_new").value.trim() ? [{id:uid(), t:$("#sq_new").value.trim(), ok:false}] : []).filter(e=>e.t), ...wOut(isNew ? null : it),
       fini: CLOSED.includes(st) ? (stOf(it)===st && it.fini && !isNew ? it.fini : today()) : ""
-    }); setGain(out, isNew ? null : it);
+    }); recOut(out); setGain(out, isNew ? null : it);
     const accomplished = st==="termine" && (isNew || stOf(it)!=="termine"); lastAct = Date.now();
     const r0 = lvlIdx(xpInfo().tot);
     const sh = $("#editForm"), doFold = isNew && !accomplished && view==="list" && motion();
@@ -4646,7 +4896,7 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
     sheet.addEventListener("touchend", end); sheet.addEventListener("touchcancel", end);
   })();
   document.addEventListener("keydown", e=>{ if(e.key==="Escape" && !$("#qm").hidden){ if(!$("#qm_edit").hidden) qeClose(); else $("#qm").hidden = true; return; } });
-  document.addEventListener("keydown", e=>{ if(e.key!=="Escape" || $("#m").hidden) return; if([...document.querySelectorAll(".pop")].some(p=>!p.hidden)) return closePops(true); if(npOpen()) closeNotes(); else askClose(); });
+  document.addEventListener("keydown", e=>{ if(e.key!=="Escape" || $("#m").hidden) return; if(!$("#rq").hidden) return rqClose(); if([...document.querySelectorAll(".pop")].some(p=>!p.hidden)) return closePops(true); if(npOpen()) closeNotes(); else askClose(); });
 
   // ---------- Réglages : son et animations (mémorisés sur l'appareil) ----------
   function syncPrefs(){
@@ -4844,8 +5094,89 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
   // ---------- Interactions ----------
   $("#addForm").addEventListener("submit", e=>{
     e.preventDefault();
-    openSheet({id:uid(), titre:$("#newTitle").value.trim(), statut: tab==="encours" ? "encours" : "backlog", cat: fcat || DEF_CAT, recompense:"cuivre", difficulte:"facile", cree:today()}, true, e.submitter || $("#addForm .btn"));
+    const mg = mgParse($("#newTitle").value), v = mg.v;
+    const it = {id:uid(), titre:mg.titre, statut: tab==="encours" ? "encours" : "backlog", cat: v.c || fcat || DEF_CAT, recompense: v.r || "cuivre", difficulte: v.f || "facile", cree:today()};
+    if(v.d) it.echeance = v.d;
+    mgHide(); mgIgn.clear();
+    openSheet(it, true, e.submitter || $("#addForm .btn"));
   });
+  // ---------- Saisie magique : les derniers mots du titre (date, récompense, difficulté, #catégorie) remplissent la fiche ----------
+  const MG_R = {cuivre:"cuivre", argent:"argent", or:"or", platine:"platine"};
+  const MG_F = {facile:"facile", moyen:"moyen", difficile:"difficile", inhumain:"combattant", combattant:"combattant", peinard:"facile", turbulences:"moyen", "!":"facile", "!!":"moyen", "!!!":"difficile", "!!!!":"combattant"};
+  const MG_C = {achat:"achats", course:"achats", courses:"achats", papier:"demarches", papiers:"demarches", admin:"demarches", livre:"lire", livres:"lire", lecture:"lire", film:"regarder", films:"regarder", serie:"regarder", series:"regarder", sortie:"sorties", projet:"sorties", projets:"sorties", autre:"divers", travaux:"maison"};
+  const MG_J = ["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+  const mgIgn = new Set();
+  function mgCat(w){ const t = fold(w.slice(1)).replace(/[^a-z]/g,""); if(t.length<2) return "";
+    if(MG_C[t]) return MG_C[t]; const c = CATS.find(c=>fold(c.id).startsWith(t) || fold(c.l).startsWith(t)); return c ? c.id : ""; }
+  // date reconnue sur les k derniers mots (k = 3, 2 puis 1) ; renvoie [k, AAAA-MM-JJ] ou null
+  function mgDate(ws){
+    const t = new Date(), L = ws.length, w = k => ws.slice(L-k).join(" ");
+    if(L>=3){ const m = /^dans (\d{1,3}) (j|jours?|sem|sem\.|semaines?|mois|ans?)$/.exec(w(3)); if(m){ const n = +m[1], u = m[2][0]; return [3, u==="j" ? ymd(addDays(t,n)) : u==="s" ? ymd(addDays(t,7*n)) : recAdd(ymd(t), n+(u==="m"?"m":"a"))]; } }
+    if(L>=2){ const x = w(2);
+      if(x==="semaine prochaine") return [2, ymd(addDays(t, ((8-t.getDay())%7)||7))];
+      if(x==="ce week-end" || x==="ce weekend") return [2, dateFor("weekend")];
+      if(x==="fin mois" || x==="ce mois") return [2, dateFor("month")];
+      const m = /^le (\d{1,2})$/.exec(x); if(m && +m[1]>=1 && +m[1]<=31){ let d = new Date(t.getFullYear(), t.getMonth(), +m[1]); if(ymd(d) < today() || d.getDate()!==+m[1]) d = new Date(t.getFullYear(), t.getMonth()+1, +m[1]); return [2, ymd(d)]; }
+      const j = /^(\S+) prochain$/.exec(x); if(j && MG_J.includes(j[1])){ const g = MG_J.indexOf(j[1]); return [2, ymd(addDays(t, ((g - t.getDay() + 7) % 7) || 7))]; } }
+    const x = w(1);
+    if(x==="aujourd'hui" || x==="aujourd’hui" || x==="auj" || x==="aujourdhui") return [1, today()];
+    if(x==="demain") return [1, ymd(addDays(t,1))];
+    if(x==="apres-demain") return [1, ymd(addDays(t,2))];
+    if(x==="week-end" || x==="weekend") return [1, dateFor("weekend")];
+    if(MG_J.includes(x)){ const g = MG_J.indexOf(x); return [1, ymd(addDays(t, ((g - t.getDay() + 7) % 7) || 7))]; }
+    const m = /^(\d{1,2})[\/.](\d{1,2})(?:[\/.](\d{2,4}))?$/.exec(x);
+    if(m){ const dd = +m[1], mm = +m[2]-1; let y = m[3] ? (+m[3] < 100 ? 2000 + +m[3] : +m[3]) : t.getFullYear();
+      let d = new Date(y, mm, dd); if(d.getMonth()!==mm || d.getDate()!==dd) return null;
+      if(!m[3] && ymd(d) < today()) d = new Date(y+1, mm, dd); return [1, ymd(d)]; }
+    return null;
+  }
+  // analyse depuis la fin : chaque type une seule fois, au moins un mot reste pour le titre
+  function mgParse(txt){
+    const toks = [...txt.matchAll(/\S+/g)].map(m=>({w:m[0], f:fold(m[0]), i:m.index})), v = {}, sp = [];
+    let L = toks.length;
+    while(L > 1){
+      const last = toks[L-1], ws = toks.slice(0, L).map(t=>t.f); let hit = null;
+      if(!v.c && !mgIgn.has("c") && /^#\S/.test(last.w)){ const c = mgCat(last.w); if(c) hit = ["c", c, 1]; }
+      if(!hit && !v.r && !mgIgn.has("r") && MG_R[last.f]) hit = ["r", MG_R[last.f], 1];
+      if(!hit && !v.f && !mgIgn.has("f") && MG_F[last.f]) hit = ["f", MG_F[last.f], 1];
+      if(!hit && !v.d && !mgIgn.has("d")){ const d = mgDate(ws); if(d && d[0] < L) hit = ["d", d[1], d[0]]; }
+      if(!hit) break;
+      v[hit[0]] = hit[1]; const a = toks[L-hit[2]]; sp.push({k:hit[0], s:a.i, e:last.i+last.w.length}); L -= hit[2];
+    }
+    const titre = L < toks.length ? txt.slice(0, toks[L].i).trim() : txt.trim();
+    return {titre, v, sp};
+  }
+  const mgPanel = document.createElement("div"); mgPanel.id = "mg"; mgPanel.hidden = true; mgPanel.setAttribute("role","status");
+  const mgBk = document.createElement("div"); mgBk.className = "mgbk"; mgBk.setAttribute("aria-hidden","true"); mgBk.hidden = true;
+  $("#addForm").append(mgBk); document.body.appendChild(mgPanel);
+  function mgHide(){ mgPanel.hidden = true; mgBk.hidden = true; }
+  function mgShow(){
+    const inp = $("#newTitle"), txt = inp.value, r = mgParse(txt), v = r.v;
+    if(!r.sp.length || document.activeElement!==inp){ mgHide(); return; }
+    const jd = d => { const n = daysTo(d), x = parse(d); return (n===0 ? "Aujourd'hui · " : n===1 ? "Demain · " : "") + JOURS[(x.getDay()+6)%7]+" "+fmtShort(d); };
+    const P = (k, h) => `<button type="button" class="mgp" data-mgx="${k}" title="Ne pas tenir compte">${h}<span class="x" aria-label="Ignorer">✕</span></button>`;
+    const ch = [];
+    if(v.d) ch.push(P("d", `📅 ${esc(jd(v.d))}`));
+    if(v.r) ch.push(P("r", `${coinH(v.r)} ${esc(lbl(REW, v.r))} · ${REWV[v.r]}`));
+    if(v.f) ch.push(P("f", `${cransH(v.f)} ${esc(lbl(DIF, v.f))}`));
+    if(v.c) ch.push(P("c", `<span class="dot" style="background:${catOf(v.c).c}"></span>${esc(catOf(v.c).l)}`));
+    mgPanel.innerHTML = `<div class="mgt">${esc(TT("Compris :","Décodé :"))} « ${esc(r.titre)} »</div><div class="mgc">${ch.join("")}</div><div class="mgh">demain, lundi, 24/12, dans 3 jours · cuivre, argent, or, platine · ! à !!!! · #catégorie</div>`;
+    mgPanel.hidden = false; { const fr = $("#addForm").getBoundingClientRect(); Object.assign(mgPanel.style, {left:Math.max(8, fr.left)+"px", width:Math.min(innerWidth-16, fr.width)+"px", top:(fr.bottom+6)+"px"}); }
+    // surlignage des mots reconnus, calé sur le champ
+    const cs = getComputedStyle(inp);
+    Object.assign(mgBk.style, {left:inp.offsetLeft+"px", top:inp.offsetTop+"px", width:inp.offsetWidth+"px", height:inp.offsetHeight+"px", font:cs.font, letterSpacing:cs.letterSpacing, paddingLeft:cs.paddingLeft, paddingRight:cs.paddingRight, borderWidth:cs.borderTopWidth+" "+cs.borderRightWidth+" "+cs.borderBottomWidth+" "+cs.borderLeftWidth, lineHeight:(inp.clientHeight)+"px", borderRadius:cs.borderRadius});
+    let h = "", p = 0; r.sp.slice().sort((a,b)=>a.s-b.s).forEach(x=>{ h += esc(txt.slice(p, x.s)) + `<span class="mk ${x.k}">${esc(txt.slice(x.s, x.e))}</span>`; p = x.e; }); h += esc(txt.slice(p));
+    mgBk.innerHTML = `<span class="mgin" style="display:inline-block;transform:translateX(${-inp.scrollLeft}px)">${h}</span>`; mgBk.hidden = false;
+  }
+  $("#newTitle").addEventListener("input", ()=>{ if(!$("#newTitle").value.trim()) mgIgn.clear(); mgShow(); });
+  $("#newTitle").addEventListener("focus", mgShow);
+  $("#newTitle").addEventListener("scroll", mgShow);
+  window.addEventListener("scroll", e=>{ if(!mgPanel.hidden && e.target!==$("#newTitle")) mgShow(); }, {capture:true, passive:true});
+  $("#newTitle").addEventListener("keyup", e=>{ if(/^Arrow|Home|End/.test(e.key)) mgShow(); });
+  $("#newTitle").addEventListener("blur", ()=>setTimeout(()=>{ if(document.activeElement!==$("#newTitle")) mgHide(); }, 180));
+  mgPanel.addEventListener("pointerdown", e=>e.preventDefault());   // le champ garde le clavier
+  mgPanel.addEventListener("click", e=>{ const b = e.target.closest("[data-mgx]"); if(!b) return; mgIgn.add(b.dataset.mgx); snd("annuler"); $("#newTitle").focus(); mgShow(); });
+  window.addEventListener("resize", ()=>{ if(!mgPanel.hidden) mgShow(); });
   $("#tabs").addEventListener("click", e=>{ const b=e.target.closest("[data-tab]"); if(!b) return; switchTab(b.dataset.tab); tutoEv("tab", {tab}); });
   // B2 : la liste coulisse dans le sens des statuts et le surlignage glisse jusqu'au nouvel onglet
   const TABS = ["backlog","encours","termine","annule"];
@@ -4940,6 +5271,7 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
   $("#cats").addEventListener("click", e=>{ const b=e.target.closest("[data-cat]"); if(!b) return; fcat = b.dataset.cat; renderCats(); render(); });
   $("#list").addEventListener("click", e=>{
     if(e.target.closest("[data-addvide]")){ $("#addForm").requestSubmit(); return; }
+    if(e.target.closest("[data-ssec]")){ sleepOpen = !sleepOpen; try { localStorage.setItem("pq-sopen", sleepOpen ? "1" : "0"); } catch(e){} snd("page"); return render(); }
     if(e.target.closest("[data-wsec]")){ waitOpen = !waitOpen; try { localStorage.setItem("pq-wopen", waitOpen ? "1" : "0"); } catch(e){} snd("page"); return render(); }
     if(e.target.closest("[data-clear]")){ q = ""; fcat = ""; $("#q").value = ""; renderCats(); return render(); }
     const s = e.target.closest("[data-sort]");
@@ -5082,7 +5414,7 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
   window.addEventListener("scroll", ()=>{ if(swOpen && !sw) swClose(); }, {capture:true, passive:true});
 
   // ---------- Appui long / clic droit sur une ligne : petite liste d'actions ----------
-  let lpT = null, cxAt = 0, cxId = null, cxArm = true; // cxArm : le doigt qui a ouvert la liste est relevé
+  let lpT = null, cxAt = 0, cxId = null, cxArm = true, cxLs = null; // cxLs : menu ouvert sur une petite liste ({l} pastille ou {l, e} article) // cxArm : le doigt qui a ouvert la liste est relevé
   const cxm = document.createElement("div"); cxm.id = "cxm"; cxm.hidden = true; document.body.appendChild(cxm);
   // bouton de la ligne (même dessin que sur la ligne), pour y jouer la vraie animation
   const lpAct = (to, l, c) => `<button type="button" class="act ${c}" data-move="${to}" title="${esc(l)}" aria-label="${esc(l)}">${actIc(to) ? actIc(to)+`<span class="alab" aria-hidden="true">${esc(l.replace(/\s*[▶✓↺]$/,""))}</span>` : esc(l)}</button>`;
@@ -5099,6 +5431,7 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
       h += `<button type="button" class="it" data-cx="ok"><i>${actIc("termine")||"✓"}</i>${esc(TT("Accomplir directement","Boucler directement"))}</button>`;
       if(stOf(it)==="encours") h += `<button type="button" class="it" data-cx="bk"><i>${actIc("backlog")||"↺"}</i>${esc(TT("Remettre à l'affiche","Remettre sur le radar"))}</button>`;
       h += `<button type="button" class="it" data-cx="wait"><i>${waitIc()}</i>${esc(isWait(it) ? TT("Retour reçu : sortir de l'attente","Signal reçu : sortir de l'attente") : TT("Mettre en attente","Attendre un signal"))}</button>`;
+      h += `<button type="button" class="it" data-cx="later" aria-haspopup="true"><i>${IC_LUNE}</i>Plus tard${isSleep(it) ? `<span class="v">${esc(dortTxt(it.dort))}</span>` : ""}${ch}</button>`;
       h += `<button type="button" class="it" data-cx="ab"><i>✗</i>${esc(TT("Abandonner","Larguer"))}</button>`;
     }
     if(!open) h += `<button type="button" class="it" data-cx="bk"><i>${actIc("backlog")||"↺"}</i>${esc(TT("Remettre à l'affiche","Remettre sur le radar"))}</button>`;
@@ -5134,17 +5467,32 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
   // ligne cochée par l'appui long, en attente d'une 2e ligne (le menu peut s'être refermé au défilement)
   function mpreSet(id){ mpreClear(); mpreId = id; const w = document.querySelector(`#list .rowwrap[data-id="${CSS.escape(id)}"]`); if(w) w.classList.add("mon"); document.body.classList.add("mpre"); }
   function mpreClear(){ if(!mpreId) return; const w = document.querySelector(`#list .rowwrap[data-id="${CSS.escape(mpreId)}"]`); if(w && !mselOn) w.classList.remove("mon"); mpreId = null; document.body.classList.remove("mpre"); }
-  function cxClose(keep){ if(!keep) mpreClear(); if(cxm.hidden) return; cxm.hidden = true; cxm.innerHTML = ""; cxId = null; if($("#m").hidden) document.body.classList.remove("lock"); }
+  function cxClose(keep){ if(!keep) mpreClear(); if(cxLs){ cxLs = null; document.querySelectorAll(".lpon").forEach(x=>x.classList.remove("lpon")); } if(cxm.hidden) return; cxm.hidden = true; cxm.innerHTML = ""; cxId = null; if($("#m").hidden) document.body.classList.remove("lock"); }
   function cxPop(kind, btn, it){
     const old = cxm.querySelector("#cxp"); if(old){ const same = old.dataset.k===kind; old.remove(); cxm.querySelectorAll("#cx .sel").forEach(x=>x.classList.remove("sel")); if(same) return; }
     btn.classList.add("sel");
     const p = document.createElement("div"); p.id = "cxp"; p.dataset.k = kind; let g;
     if(kind==="rew") g = `<div class="g">${REW.filter(x=>x.id).map(x=>`<button type="button" class="c${it.recompense===x.id?" on":""}" data-cxv="${x.id}">${coinH(x.id)}<span>${esc(x.l)}</span><small>+${REWV[x.id]}</small></button>`).join("")}</div>`;
     else if(kind==="dif") g = `<div class="g">${DIF.filter(x=>x.id).map(x=>`<button type="button" class="c${it.difficulte===x.id?" on":""}" data-cxv="${x.id}">${cransH(x.id)}<span>${esc(x.l)}</span></button>`).join("")}</div>`;
+    else if(kind==="later") g = `<div class="g cat lt">${laterOpts().map(([v,l,sub])=>`<button type="button" class="c" data-cxv="${v}"><span>${esc(l)}</span><small>${esc(sub)}</small></button>`).join("")}<button type="button" class="c" data-cxdate><span>Choisir une date…</span><input type="date" id="cxDate" min="${ymd(addDays(new Date(),1))}" aria-label="Date du réveil" tabindex="-1"></button>${isSleep(it) ? `<button type="button" class="c wk" data-cxv="wake"><span>Réveiller maintenant</span></button>` : ""}</div>`;
     else g = `<div class="g cat">${CATS.map(x=>`<button type="button" class="c${catOf(it.cat).id===x.id?" on":""}" data-cxv="${x.id}"><span class="dot" style="background:${x.c}"></span>${esc(x.l)}</button>`).join("")}</div>`;
-    p.innerHTML = `<div class="t">${esc(kind==="rew" ? TT("Récompense","Prime") : kind==="dif" ? TT("Difficulté","Danger") : "Catégorie")}</div>${g}`;
+    p.innerHTML = `<div class="t">${esc(kind==="rew" ? TT("Récompense","Prime") : kind==="dif" ? TT("Difficulté","Danger") : kind==="later" ? (isSleep(it) ? sleepL()+" jusqu'à "+dortTxt(it.dort) : TT("Elle revient en tête de liste…","Elle revient sur le radar…")) : "Catégorie")}</div>${g}`;
     p.style.width = Math.min(innerWidth - 16, kind==="cat" ? 340 : 360) + "px";
     cxm.appendChild(p); cxPlace(p, btn, false);
+  }
+  // Choix de « Plus tard » (comme le report de Gmail)
+  function laterOpts(){
+    const t = new Date(), h = t.getHours(), g = t.getDay(), o = [], jr = d => JOURS[(d.getDay()+6)%7];
+    if(h < 17) o.push([ymd(t)+"T19:00", "Ce soir", "19 h"]);
+    const dm = addDays(t, 1); o.push([ymd(dm)+"T08:00", "Demain matin", jr(dm)+" 8 h"]);
+    if(g>=1 && g<=4){ const sa = addDays(t, 6-g); o.push([ymd(sa)+"T09:00", "Ce week-end", "sam. 9 h"]); }
+    const lu = addDays(t, ((8-g)%7) || 7); o.push([ymd(lu)+"T08:00", "La semaine prochaine", "lun. "+lu.getDate()+" "+MOIS[lu.getMonth()]]);
+    return o;
+  }
+  function laterSet(it, v){
+    const out = Object.assign({}, it); if(v) out.dort = v; else delete out.dort;
+    snd(v ? "page" : "ouvrir"); vib(10); save(out);
+    toast(v ? `« ${it.titre} » ${sleepL().toLowerCase()} jusqu'à ${dortTxt(v)}` : `« ${it.titre} » ${TT("est réveillée","sort de veille")}`, it);
   }
   function cxConfirm(btn, label, go){
     const prev = btn.outerHTML, ic = btn.querySelector("i").outerHTML;
@@ -5165,8 +5513,11 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
   cxm.addEventListener("click", e=>{
     if(!cxArm || Date.now()-cxAt < 300){ e.preventDefault(); e.stopPropagation(); return; } // pas de clic fantôme quand on relève le doigt
     if(e.target.closest("[data-cxx]")) return cxClose();
+    if(cxLs) return lsCxClick(e);
     const it = items.find(x=>x.id===cxId); if(!it) return cxClose();
     const v = e.target.closest("[data-cxv]");
+    if(e.target.closest("[data-cxdate]")){ const d = cxm.querySelector("#cxDate"); try { d.showPicker(); } catch(err){ d.focus(); } return; }
+    if(v && cxm.querySelector("#cxp").dataset.k==="later"){ const val = v.dataset.cxv; cxClose(); return laterSet(it, val==="wake" ? "" : val); }
     if(v){ const k = cxm.querySelector("#cxp").dataset.k, val = v.dataset.cxv;
       const key = k==="rew" ? "recompense" : k==="dif" ? "difficulte" : "cat";
       cxClose(); if((key==="cat" ? catOf(it.cat).id : it[key])===val) return;
@@ -5174,7 +5525,7 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
       return toast(key==="cat" ? `Catégorie : ${catOf(val).l}` : key==="recompense" ? `${TT("Récompense","Prime")} : ${lbl(REW,val)}` : `${TT("Difficulté","Danger")} : ${lbl(DIF,val)}`, it); }
     const b = e.target.closest("[data-cx]"); if(!b) return;
     const k = b.dataset.cx;
-    if(k==="rew" || k==="dif" || k==="cat") return cxPop(k, b, it);
+    if(k==="rew" || k==="dif" || k==="cat" || k==="later") return cxPop(k, b, it);
     const p = cxm.querySelector("#cxp"); if(p){ p.remove(); cxm.querySelectorAll("#cx .sel").forEach(x=>x.classList.remove("sel")); }
     if(k==="bk") return cxMove(it.id, "backlog");
     if(k==="dup"){ cxClose();
@@ -5186,6 +5537,7 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
     if(k==="ab") return cxConfirm(b, TT("Abandonner","Larguer"), ()=>cxMove(it.id, "annule"));
     if(k==="del") return cxConfirm(b, TT("Brûler","Pulvériser"), ()=>{ cxClose(); delAnim(it.id, ()=>{ remove(it.id); toast(`« ${it.titre} » ${tr("mv.suppr")}`, it); }); });
   });
+  cxm.addEventListener("change", e=>{ if(e.target.id!=="cxDate" || !e.target.value) return; const it = items.find(x=>x.id===cxId); if(!it) return cxClose(); const v = e.target.value; cxClose(); laterSet(it, v+"T08:00"); });
   window.addEventListener("pointerup", ()=>{ if(!cxArm) setTimeout(()=>{ cxArm = true; }, 80); }, true);
   document.addEventListener("keydown", e=>{ if(e.key==="Escape" && !cxm.hidden){ e.stopPropagation(); const p = cxm.querySelector("#cxp"); if(p){ p.remove(); return; } cxClose(); } }, true);
   window.addEventListener("resize", cxClose);
@@ -5201,6 +5553,97 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
   ["pointerup","pointercancel"].forEach(t=>$("#list").addEventListener(t, lpCancel));
   window.addEventListener("scroll", lpCancel, {capture:true, passive:true});
   $("#list").addEventListener("contextmenu", e=>{ const r = e.target.closest(".row,.ev"); if(!r) return; e.preventDefault(); if(lpT || r.dataset.swiped || !cxm.hidden) return; lpCancel(); cxOpen(r.dataset.id, r, e.pointerType==="mouse" || (!e.pointerType && e.button===2)); });
+
+  // ---------- Petites listes : appui long / clic droit sur une pastille ou un article (même menu que les chroniques) ----------
+  let lsLp = null;
+  const lsSnap = () => JSON.parse(JSON.stringify(lists));
+  const lsBack = (s, o) => () => { lists = s; lsOpen = o; try { localStorage.setItem("pq-lsopen", lsOpen); } catch(e){} saveLists(); renderLists(true); };
+  const lsName = l => (l.ic||"📝")+" "+(l.nom||"Liste");
+  function lsCxItems(){
+    const {l, e} = cxLs, el = l.el||[], nok = el.filter(x=>x.ok).length, ch = `<span class="ch" aria-hidden="true">›</span>`;
+    if(e){ const others = lists.filter(x=>x!==l);
+      return `<button type="button" class="it" data-lcx="edit"><i>✎</i>Modifier</button>`
+        + `<button type="button" class="it" data-lcx="dup"><i>⧉</i>Dupliquer</button>`
+        + `<button type="button" class="it" data-lcx="mv" aria-haspopup="true"${others.length?"":" disabled"}><i>⇄</i>Déplacer vers…${others.length ? ch : `<span class="v">aucune autre liste</span>`}</button>`
+        + `<button type="button" class="it" data-lcx="chr"><i>↗</i>${esc(TT("Passer en chronique","Passer en mission"))}</button>`
+        + `<button type="button" class="it red" data-lcx="del"><i>×</i>Supprimer</button>`; }
+    return `<button type="button" class="it" data-lcx="ren"><i>✎</i>Renommer</button>`
+      + `<button type="button" class="it" data-lcx="clr"${nok?"":" disabled"}><i>✓</i>Retirer les cochés${nok ? `<span class="v">${nok}</span>` : ""}</button>`
+      + `<button type="button" class="it" data-lcx="un"${nok?"":" disabled"}><i>☐</i>Tout décocher</button>`
+      + `<button type="button" class="it" data-lcx="txt"${el.length?"":" disabled"}><i>⎘</i>Copier en texte</button>`
+      + `<button type="button" class="it red" data-lcx="rm"><i>${delIc()}</i>Supprimer la liste</button>`;
+  }
+  function lsCxOpen(node, armed){
+    const lid = node.dataset.lch || lsOpen, l = lists.find(x=>x.id===lid); if(!l || hold) return;
+    const e = node.dataset.le ? (l.el||[]).find(x=>x.id===node.dataset.le) : null; if(node.dataset.le && !e) return;
+    cxClose(); cxLs = {l, e}; cxAt = Date.now(); cxArm = !!armed; vib(15);
+    node.classList.add("lpon");
+    cxm.classList.remove("cxfree"); cxm.innerHTML = `<div class="cxbg ls" data-cxx></div>`;
+    const m = document.createElement("div"); m.id = "cx"; m.setAttribute("role","menu"); m.setAttribute("aria-label", `Actions pour « ${e ? e.t : l.nom||"Liste"} »`);
+    m.innerHTML = lsCxItems(); cxm.appendChild(m);
+    cxm.hidden = false; document.body.classList.add("lock");
+    cxPlace(m, node, !!e);
+    const f = m.querySelector(".it:not(:disabled)"); if(f) f.focus({preventScroll:true});
+  }
+  function lsEdit(id){
+    const li = document.querySelector(`#lists li[data-le="${CSS.escape(id)}"]`), L = lsCur(), x = L && (L.el||[]).find(y=>y.id===id); if(!li || !x) return;
+    const sp = li.querySelector(".ltx"), inp = document.createElement("input");
+    inp.className = "ltx ledit"; inp.value = x.t; inp.maxLength = 120; inp.setAttribute("enterkeyhint","done"); inp.setAttribute("aria-label","Modifier l'article");
+    sp.replaceWith(inp); inp.focus(); inp.select();
+    let done = false; const end = ok => { if(done) return; done = true; const v = inp.value.trim(); if(ok && v && v!==x.t){ x.t = v; snd("enregistrer"); saveLists(); } renderLists(true); };
+    inp.addEventListener("keydown", ev=>{ if(ev.key==="Enter"){ ev.preventDefault(); ev.stopPropagation(); end(true); } else if(ev.key==="Escape"){ ev.preventDefault(); ev.stopPropagation(); end(false); } });
+    inp.addEventListener("blur", ()=>end(true));
+  }
+  async function lsCopy(txt){
+    try { await navigator.clipboard.writeText(txt); return true; } catch(e){}
+    try { const ta = document.createElement("textarea"); ta.value = txt; ta.setAttribute("readonly",""); ta.style.cssText = "position:fixed;opacity:0;left:0;top:0"; document.body.appendChild(ta); ta.select(); const ok = document.execCommand("copy"); ta.remove(); return ok; } catch(e){ return false; }
+  }
+  function lsCxClick(ev){
+    const {l, e} = cxLs, s0 = lsSnap(), o0 = lsOpen;
+    if(!lists.includes(l)) return cxClose();
+    const v = ev.target.closest("[data-cxv]");
+    if(v && e){ const to = lists.find(x=>x.id===v.dataset.cxv); cxClose(); if(!to) return;
+      l.el = (l.el||[]).filter(y=>y!==e); (to.el = to.el||[]).push(e); snd("page"); saveLists(); renderLists(true);
+      return toast(`« ${e.t} » déplacé vers ${lsName(to)}`, lsBack(s0, o0)); }
+    const b = ev.target.closest("[data-lcx]"); if(!b || b.disabled) return;
+    const k = b.dataset.lcx;
+    if(k==="mv"){
+      const old = cxm.querySelector("#cxp"); if(old){ old.remove(); b.classList.remove("sel"); return; }
+      b.classList.add("sel");
+      const p = document.createElement("div"); p.id = "cxp"; p.dataset.k = "mv";
+      p.innerHTML = `<div class="t">Déplacer vers</div><div class="g cat">${lists.filter(x=>x!==l).map(x=>`<button type="button" class="c" data-cxv="${esc(x.id)}"><span class="lic">${esc(x.ic||"📝")}</span>${esc(x.nom||"Liste")}</button>`).join("")}</div>`;
+      p.style.width = Math.min(innerWidth - 16, 340) + "px"; cxm.appendChild(p); cxPlace(p, b, false); return; }
+    const p = cxm.querySelector("#cxp"); if(p){ p.remove(); cxm.querySelectorAll("#cx .sel").forEach(x=>x.classList.remove("sel")); }
+    if(k==="rm") return cxConfirm(b, `Supprimer « ${l.nom||"Liste"} »`, ()=>{ cxClose(); lists = lists.filter(x=>x!==l); if(lsOpen===l.id) lsOpen = ""; try { localStorage.setItem("pq-lsopen", lsOpen); } catch(err){} lsConf = false; snd("supprimer"); saveLists(); renderLists(true); toast(`Liste « ${l.nom||"Liste"} » supprimée`, lsBack(s0, o0)); });
+    cxClose();
+    const el = l.el = l.el||[];
+    if(k==="edit") return lsEdit(e.id);
+    if(k==="dup"){ el.splice(el.indexOf(e)+1, 0, {id:uid(), t:e.t, ok:false}); snd("enregistrer"); saveLists(); renderLists(true); return toast(`« ${e.t} » dupliqué`, lsBack(s0, o0)); }
+    if(k==="del"){ l.el = el.filter(y=>y!==e); snd("annuler"); saveLists(); renderLists(true); return toast(`« ${e.t} » retiré`, lsBack(s0, o0)); }
+    if(k==="chr"){
+      const it = {id:uid(), titre:e.t, statut:"backlog", cat: l.ic==="🛒" ? "achats" : (fcat || DEF_CAT), recompense:"cuivre", difficulte:"facile", cree:today()};
+      l.el = el.filter(y=>y!==e); saveLists(); renderLists(true);
+      tab = "backlog"; savePrefs(); justAdded = view==="list" ? it.id : null; snd("enregistrer"); save(it);
+      const back = lsBack(s0, o0);
+      return toast(`« ${e.t} » ${TT("devient une chronique","devient une mission")}`, ()=>{ back(); remove(it.id); }); }
+    if(k==="ren"){ lsOpen = l.id; lsAdd = false; lsConf = false; try { localStorage.setItem("pq-lsopen", lsOpen); } catch(err){} renderLists(true); const f = $("#lists [data-lnom]"); if(f){ f.focus(); f.select(); } return; }
+    if(k==="clr"){ l.el = el.filter(y=>!y.ok); snd("annuler"); saveLists(); renderLists(true); return toast(`Cochés retirés de « ${l.nom||"Liste"} »`, lsBack(s0, o0)); }
+    if(k==="un"){ el.forEach(y=>{ y.ok = false; }); saveLists(); renderLists(true); return toast(`« ${l.nom||"Liste"} » : tout est décoché`, lsBack(s0, o0)); }
+    if(k==="txt"){ const t = lsName(l) + "\n" + el.map(y=>(y.ok ? "☑ " : "☐ ") + y.t).join("\n");
+      lsCopy(t).then(ok=>toast(ok ? `« ${l.nom||"Liste"} » copiée dans le presse-papiers` : "Copie impossible sur cet appareil")); return; }
+  }
+  const lsLpCancel = () => { if(lsLp){ clearTimeout(lsLp.t); lsLp = null; } };
+  const lsTarget = t => t.closest("input,.lck,.lx,.lchip.add,[data-lpre]") ? null : t.closest("#lists .lchip[data-lch], #lists li[data-le]");
+  $("#lists").addEventListener("pointerdown", e=>{
+    lsLpCancel(); if(e.button>0) return; const n = lsTarget(e.target); if(!n) return;
+    lsLp = {x:e.clientX, y:e.clientY, t:setTimeout(()=>{ lsLp = null; n.dataset.lp = "1"; setTimeout(()=>{ delete n.dataset.lp; }, 900); lsCxOpen(n, false); }, 480)};
+  });
+  $("#lists").addEventListener("pointermove", e=>{ if(lsLp && Math.hypot(e.clientX-lsLp.x, e.clientY-lsLp.y) > 10) lsLpCancel(); });
+  ["pointerup","pointercancel"].forEach(t=>$("#lists").addEventListener(t, lsLpCancel));
+  window.addEventListener("scroll", lsLpCancel, {capture:true, passive:true});
+  $("#lists").addEventListener("contextmenu", e=>{ const n = lsTarget(e.target); if(!n) return; e.preventDefault(); if(lsLp || n.dataset.lp || !cxm.hidden) return; lsCxOpen(n, e.pointerType==="mouse" || (!e.pointerType && e.button===2)); });
+  // le doigt relevé après l'appui long ne doit pas ouvrir/fermer la pastille
+  $("#lists").addEventListener("click", e=>{ const n = e.target.closest("[data-lp]"); if(n){ e.preventDefault(); e.stopImmediatePropagation(); delete n.dataset.lp; } }, true);
 
   // ---------- Sélection multiple : l'appui long ouvre le menu (ligne déjà cochée), toucher une autre ligne passe en sélection ----------
   // en sélection : un toucher coche/décoche, appui long puis glisser coche une plage ; ✕, retour, Échap ou dernière case décochée = sortie
@@ -5255,6 +5698,8 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
   }
   // ----- actions sur toute la sélection -----
   function saveMany(outs){
+    const rcA = [], rcD = []; outs.forEach(o=>{ const rc = recPre(o); rcA.push(...rc.add); rcD.push(...rc.del); });
+    if(rcD.length) removeMany(rcD); if(rcA.length) setTimeout(()=>saveMany(rcA), 0);
     outs.forEach(o=>{ delete o.horizon; const i = items.findIndex(x=>x.id===o.id); if(i>=0) items[i] = o; else items.push(o); });
     render();
     if(local || !col){ try { localStorage.setItem(LS, JSON.stringify(items)); } catch(e){} return; }
@@ -5948,7 +6393,7 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
     sp.style.setProperty("--spt", minT+"ms");
     if(minT>1800) setTimeout(()=>{ if(done) return; const k=document.createElement("div"); k.className="skip"; k.textContent="Toucher pour passer ›"; sp.appendChild(k); }, 1500);
     // la version de l'appli change (nouveau service worker) : la prochaine ouverture rejoue le chargement complet
-    try { caches.keys().then(ks=>{ const v=ks.filter(k=>/^chroniques-v\d+$/.test(k)).sort((a,b)=>parseInt(a.slice(12))-parseInt(b.slice(12))).pop(); if(!v) return; if(localStorage.getItem("pq-splv")!==v){ if(localStorage.getItem("pq-splv")) localStorage.removeItem("pq-splday"); localStorage.setItem("pq-splv",v); } }).catch(()=>{}); } catch(e){}   // Mercenaire : Bloub va jusqu'au scotch final et aux étincelles (7 s) ; un toucher passe
+    try { caches.keys().then(ks=>{ const v=ks.filter(k=>/^chroniques-v\d+$/.test(k)).sort((a,b)=>parseInt(a.slice(12))-parseInt(b.slice(12))).pop(); if(!v) return; if(/chroniques-dev|localhost/.test(location.href)) document.querySelectorAll(".pver").forEach(p=>{ if(!p.dataset.v){ p.dataset.v=1; p.textContent += " · dev "+v.slice(11); } }); if(localStorage.getItem("pq-splv")!==v){ if(localStorage.getItem("pq-splv")) localStorage.removeItem("pq-splday"); localStorage.setItem("pq-splv",v); } }).catch(()=>{}); } catch(e){}   // Mercenaire : Bloub va jusqu'au scotch final et aux étincelles (7 s) ; un toucher passe
     const hide=()=>{ if(done) return; done=true;
       // Mercenaire : le cycle CSS de 7,2 s reboucle sur sa 1re image pendant le fondu de sortie (Bloub réapparaissait) ; on fige la scène de fin, comme le toucher pour passer
       if(H.dataset.theme==="fl" && minT>1800 && sp.getAnimations) sp.getAnimations({subtree:true}).forEach(a=>{ const d=a.effect&&a.effect.getTiming().duration; if(d===7200){ try{ a.currentTime=7080; a.pause(); }catch(e){} } });
@@ -5985,11 +6430,24 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
 (function(){
   var w=document.querySelector('.wrap'),ind=document.getElementById('ptr');if(!w||!ind)return;
   var lab=ind.querySelector('span'),y0=null,d=0,SEUIL=80;
+  /* En Mercenaire la page elle-même ne défile jamais (overflow hidden) : si le navigateur l'a quand même décalée
+     (position restaurée au rechargement, clavier, barre d'adresse, scrollIntoView), l'en-tête restait hors de l'écran
+     sans moyen d'y revenir. On la remet toujours en haut, sauf pendant une saisie (le clavier a besoin de ce décalage). */
+  try{history.scrollRestoration='manual'}catch(e){}
+  function saisie(){var a=document.activeElement;return a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'||a.isContentEditable)}
+  function top0(){if(document.documentElement.getAttribute('data-theme')!=='fl')return;var se=document.scrollingElement||document.documentElement;if(se.scrollTop||se.scrollLeft)se.scrollTop=se.scrollLeft=0;if(document.body.scrollTop)document.body.scrollTop=0;if(window.scrollY||window.scrollX)window.scrollTo(0,0)}
+  function garde(){if(!saisie())top0()}
+  window.addEventListener('scroll',function(e){if(e.target===document||e.target===document.documentElement||e.target===document.body)garde()},true);
+  window.addEventListener('pageshow',top0);window.addEventListener('load',top0);window.addEventListener('resize',garde);
+  document.addEventListener('focusout',function(){setTimeout(garde,350)});
+  if(window.visualViewport)visualViewport.addEventListener('resize',function(){setTimeout(garde,100)});
+  top0();
   function fl(){return document.documentElement.getAttribute('data-theme')==='fl'&&!document.body.classList.contains('lock')}
   function show(v){ind.style.opacity=v?Math.min(1,v/40):0;ind.style.transform=v?'translate(-50%,'+(Math.min(v,SEUIL+30)*.55-10)+'px)':''}
-  w.addEventListener('touchstart',function(e){y0=(fl()&&w.scrollTop<=0&&e.touches.length===1)?e.touches[0].clientY:null;d=0},{passive:true});
+  w.addEventListener('touchstart',function(e){y0=(fl()&&w.scrollTop<=0&&e.touches.length===1&&!(e.target.closest&&e.target.closest('.sqgrip,.sqlift')))?e.touches[0].clientY:null;d=0},{passive:true});
   w.addEventListener('touchmove',function(e){
     if(y0==null)return;
+    if(window.sqDragging&&window.sqDragging()){y0=null;show(0);return}
     if(w.scrollTop>0){y0=null;show(0);return}
     d=e.touches[0].clientY-y0;
     if(d<=0){show(0);return}
@@ -5997,7 +6455,7 @@ if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWo
   },{passive:true});
   function fin(){
     if(y0==null)return;y0=null;
-    if(d>=SEUIL){ind.classList.remove('ok');ind.classList.add('go');lab.textContent='Rafraîchissement…';show(SEUIL);setTimeout(function(){location.reload()},250)}
+    if(d>=SEUIL){ind.classList.remove('ok');ind.classList.add('go');lab.textContent='Rafraîchissement…';show(SEUIL);setTimeout(function(){top0();w.scrollTop=0;location.reload()},250)}
     else{ind.classList.remove('ok');show(0)}
   }
   w.addEventListener('touchend',fin,{passive:true});w.addEventListener('touchcancel',function(){y0=null;show(0)},{passive:true});
